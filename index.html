@@ -14,6 +14,8 @@
       --green: #22b14c;
       --green-dark: #198e3b;
       --blue: #1a73e8;
+      --blue-dark: #1557b0;
+      --red: #d93025;
       --star: #f5a623;
       --border: #e5e7eb;
       --font-scale: 1;
@@ -21,6 +23,23 @@
 
     body.large-font {
       --font-scale: 1.25;
+    }
+
+    body.ny-theme {
+      --bg: #f4f9ff;
+      --surface: #eaf3ff;
+      --card-gray: #e2effc;
+      --border: #c5dcf5;
+    }
+
+    body.ny-theme .top-bar {
+      background: rgba(235, 245, 255, 0.96);
+      border-bottom-color: #b8d4f2;
+    }
+
+    body.ny-theme .shelf,
+    body.ny-theme .detail-screen {
+      background: transparent;
     }
 
     * {
@@ -37,6 +56,7 @@
       font-size: calc(15px * var(--font-scale));
       line-height: 1.4;
       overflow-x: hidden;
+      transition: background 0.25s ease;
     }
 
     .top-bar {
@@ -51,6 +71,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand-title {
@@ -67,6 +88,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .pill-btn {
@@ -92,6 +114,285 @@
 
     .pill-btn.primary:hover {
       background: var(--green-dark);
+    }
+
+    /* Модальное окно в стиле скриншота: Тема Новый год */
+    .ny-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(7px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .ny-overlay.open {
+      display: flex;
+    }
+
+    .ny-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      text-align: center;
+      color: #1c1d1f;
+    }
+
+    .ny-close-x {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 1.15em;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ny-close-x:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .ny-badge-pair {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ny-tile {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .ny-tile.tilted-left {
+      transform: rotate(-8deg);
+    }
+
+    .ny-tile.tilted-right {
+      transform: rotate(8deg);
+    }
+
+    .ny-modal-title {
+      margin: 0 0 8px;
+      font-size: 1.65em;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #111827;
+    }
+
+    .ny-modal-lead {
+      margin: 0 0 18px;
+      font-size: 0.96em;
+      color: #374151;
+      line-height: 1.45;
+    }
+
+    .ny-perks-list {
+      text-align: left;
+      margin: 0 auto 20px;
+      max-width: 350px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.94em;
+      color: #1f2937;
+    }
+
+    .ny-perk-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ny-perk-ico {
+      width: 24px;
+      text-align: center;
+      font-size: 1.1em;
+      flex-shrink: 0;
+    }
+
+    .ny-cta-blue-btn {
+      width: 100%;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 1.02em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .ny-cta-blue-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .ny-secondary-link-btn {
+      margin-top: 10px;
+      background: none;
+      border: none;
+      color: #4b5563;
+      font-size: 0.85em;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .ny-footnote {
+      margin-top: 12px;
+      font-size: 0.78em;
+      color: #6b7280;
+      line-height: 1.35;
+    }
+
+    /* Рамка выбора языка при входе */
+    .lang-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lang-overlay.open {
+      display: flex;
+    }
+
+    .lang-frame {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+      text-align: center;
+    }
+
+    .lang-frame h2 {
+      margin: 0 0 8px;
+      font-size: 1.35em;
+    }
+
+    .lang-frame p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.92em;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .lang-choice-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+
+    .lang-choice-btn:hover {
+      border-color: var(--green);
+      background: #f0fdf4;
+      transform: translateY(-1px);
+    }
+
+    .lang-choice-btn.active {
+      border-color: var(--green);
+      background: #e6f4ea;
+    }
+
+    .lang-flag {
+      font-size: 1.6em;
+    }
+
+    .lang-name {
+      font-weight: 700;
+      font-size: 1em;
+      color: var(--text);
+    }
+
+    .lang-sub {
+      font-size: 0.78em;
+      color: var(--muted);
+    }
+
+    .lang-close-row {
+      margin-top: 14px;
+      display: none;
+      justify-content: center;
+    }
+
+    .lang-close-row.visible {
+      display: flex;
+    }
+
+    /* Панель настроек */
+    .settings-panel {
+      display: none;
+      max-width: 780px;
+      margin: 12px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .settings-panel.open {
+      display: block;
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .settings-row:last-child {
+      border-bottom: none;
     }
 
     .page-wrap {
@@ -165,6 +466,10 @@
       background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 55%, #86efac 100%);
     }
 
+    body.ny-theme .ico-birds {
+      background: linear-gradient(180deg, #93c5fd 0%, #e0f2fe 55%, #bbf7d0 100%);
+    }
+
     .app-label {
       margin-top: 8px;
       font-size: 0.95em;
@@ -224,6 +529,7 @@
       gap: 22px;
       margin-bottom: 18px;
       padding: 4px 0;
+      flex-wrap: wrap;
     }
 
     .stat-block {
@@ -259,7 +565,10 @@
     }
 
     .play-big-btn {
+      display: block;
       width: 100%;
+      text-align: center;
+      text-decoration: none;
       background: var(--green);
       color: #fff;
       border: none;
@@ -500,6 +809,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
+      gap: 8px;
     }
 
     .rev-user {
@@ -525,6 +835,27 @@
       font-weight: 500;
       font-size: 0.98em;
       color: var(--text);
+    }
+
+    .rev-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .delete-own-btn {
+      background: #fff;
+      color: var(--red);
+      border: 1px solid #f3c6c2;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78em;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .delete-own-btn:hover {
+      background: #fce8e6;
     }
 
     .rev-dots {
@@ -634,174 +965,148 @@
     .reply-form.open {
       display: flex;
     }
-
-    /* Игра: Сортировка Птиц 2 Головоломка */
-    .game-screen {
-      display: none;
-      max-width: 780px;
-      margin: 12px auto;
-      background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 100%);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      text-align: center;
-      user-select: none;
-    }
-
-    .level-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .status-box {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-weight: 600;
-      margin: 12px 0 20px;
-    }
-
-    .branches-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 16px;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .branch-slot {
-      background: rgba(255, 255, 255, 0.82);
-      border: 2px solid #cbd5e1;
-      border-radius: 18px;
-      padding: 14px 10px 18px;
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
-      min-height: 155px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .branch-slot:hover {
-      transform: translateY(-2px);
-      border-color: #64748b;
-    }
-
-    .branch-slot.selected {
-      border-color: var(--blue);
-      background: #eff6ff;
-      box-shadow: 0 6px 16px rgba(26, 115, 232, 0.18);
-    }
-
-    .branch-slot.completed {
-      border-color: var(--green);
-      background: #dcfce7;
-    }
-
-    .birds-perch-area {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 68px;
-      flex-wrap: wrap;
-    }
-
-    .bird-item {
-      font-size: clamp(2rem, 4.5vw, 2.7rem);
-      line-height: 1;
-      transition: transform 0.18s ease;
-    }
-
-    .bird-item.lifted {
-      transform: translateY(-12px) scale(1.15);
-    }
-
-    .wood-branch {
-      width: 92%;
-      height: 12px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #78350f 0%, #b45309 50%, #78350f 100%);
-      box-shadow: 0 3px 6px rgba(120, 53, 15, 0.35);
-      margin-top: 6px;
-    }
-
-    .game-actions-row {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 22px;
-    }
-
-    .restart-btn {
-      background: var(--green);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 22px;
-      font-size: 1em;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .restart-btn:hover {
-      background: var(--green-dark);
-    }
-
-    .secondary-game-btn {
-      background: #ffffff;
-      color: var(--text);
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 12px 20px;
-      font-size: 1em;
-      font-weight: 600;
-      cursor: pointer;
-    }
   </style>
 </head>
 <body>
 
+  <!-- Модальное окно «Тема Новый год» при нажатии на «Маркет игр» -->
+  <div class="ny-overlay" id="nyModalOverlay" onclick="handleNyBackdropClick(event)">
+    <div class="ny-modal-card">
+      <button class="ny-close-x" id="nyCloseBtn" onclick="closeNyModal()" aria-label="Close">✕</button>
+
+      <div class="ny-badge-pair">
+        <div class="ny-tile tilted-left">🎄</div>
+        <div class="ny-tile tilted-right">❄️</div>
+      </div>
+
+      <h2 class="ny-modal-title" id="nyModalTitle">Тема Новый год</h2>
+      <p class="ny-modal-lead" id="nyModalLead">
+        Праздничное зимнее оформление для маркета. Включите тему и встречайте Новый год с уютом.
+      </p>
+
+      <div class="ny-perks-list">
+        <div class="ny-perk-item">
+          <span class="ny-perk-ico">❄️</span>
+          <span id="nyPerk1">Зимний светлый фон и морозные акценты</span>
+        </div>
+        <div class="ny-perk-item">
+          <span class="ny-perk-ico">🎄</span>
+          <span id="nyPerk2">Новогоднее настроение для бабушки и всех гостей</span>
+        </div>
+        <div class="ny-perk-item">
+          <span class="ny-perk-ico">✨</span>
+          <span id="nyPerk3">Можно включить или выключить в один клик</span>
+        </div>
+      </div>
+
+      <button class="ny-cta-blue-btn" id="nyEnableBtn" onclick="enableNewYearTheme()">
+        Включить тему Новый год
+      </button>
+
+      <button class="ny-secondary-link-btn" id="nyDisableBtn" onclick="disableNewYearTheme()">
+        Вернуть обычную тему
+      </button>
+
+      <div class="ny-footnote" id="nyFootnote">
+        Выбор темы сохраняется на этом устройстве. Нажмите ✕, чтобы закрыть окно.
+      </div>
+    </div>
+  </div>
+
+  <!-- Рамка выбора языка при входе -->
+  <div class="lang-overlay" id="langOverlay">
+    <div class="lang-frame">
+      <h2 id="langModalTitle">Выберите язык</h2>
+      <p id="langModalSub">Можно будет поменять в настройках</p>
+      <div class="lang-grid">
+        <button class="lang-choice-btn" id="langBtn-ru" onclick="chooseLanguage('ru')">
+          <span class="lang-flag">🇷🇺</span>
+          <span class="lang-name">Русский</span>
+          <span class="lang-sub">По умолчанию</span>
+        </button>
+        <button class="lang-choice-btn" id="langBtn-uk" onclick="chooseLanguage('uk')">
+          <span class="lang-flag">🇺🇦</span>
+          <span class="lang-name">Українська</span>
+          <span class="lang-sub">Українська мова</span>
+        </button>
+        <button class="lang-choice-btn" id="langBtn-kk" onclick="chooseLanguage('kk')">
+          <span class="lang-flag">🇰🇿</span>
+          <span class="lang-name">Қазақша</span>
+          <span class="lang-sub">Қазақ тілі</span>
+        </button>
+        <button class="lang-choice-btn" id="langBtn-en" onclick="chooseLanguage('en')">
+          <span class="lang-flag">🇬🇧</span>
+          <span class="lang-name">English</span>
+          <span class="lang-sub">English language</span>
+        </button>
+      </div>
+      <div class="lang-close-row" id="langCloseRow">
+        <button class="pill-btn" id="langCloseBtn" onclick="closeLanguageModal()">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
   <header class="top-bar">
-    <div class="brand-title" onclick="showHome()">
-      <span>▶</span>
-      <span>Маркет игр</span>
+    <div class="brand-title" onclick="openNyModal()">
+      <span>🎄</span>
+      <span id="brandNameText">Маркет игр</span>
     </div>
     <div class="top-actions">
-      <button class="pill-btn" onclick="toggleFont()">Аа Крупнее</button>
+      <button class="pill-btn" id="settingsBtn" onclick="toggleSettings()">⚙ Настройки</button>
+      <button class="pill-btn" id="fontBtn" onclick="toggleFont()">Аа Крупнее</button>
       <button class="pill-btn primary" id="homeBtn" style="display:none;" onclick="showHome()">← Назад</button>
     </div>
   </header>
 
   <main class="page-wrap">
+    <!-- Настройки (смена языка, темы и шрифта) -->
+    <section id="settingsPanel" class="settings-panel">
+      <div class="settings-row">
+        <div>
+          <strong id="setLangTitle">Язык интерфейса</strong>
+          <div style="font-size:0.85em; color:var(--muted);" id="setLangCurrent">Текущий: Русский</div>
+        </div>
+        <button class="pill-btn primary" id="openLangPickerBtn" onclick="openLanguageModal()">Сменить язык</button>
+      </div>
+      <div class="settings-row">
+        <div>
+          <strong id="setThemeTitle">Тема Новый год</strong>
+          <div style="font-size:0.85em; color:var(--muted);" id="setThemeStatus">Обычная тема</div>
+        </div>
+        <button class="pill-btn" id="setThemeToggleBtn" onclick="toggleNewYearTheme()">🎄 Тема Новый год</button>
+      </div>
+      <div class="settings-row">
+        <div>
+          <strong id="setFontTitle">Размер шрифта</strong>
+          <div style="font-size:0.85em; color:var(--muted);" id="setFontDesc">Крупный текст для удобного чтения</div>
+        </div>
+        <button class="pill-btn" id="setFontToggleBtn" onclick="toggleFont()">Аа Крупнее</button>
+      </div>
+    </section>
+
+    <!-- Главный экран маркета -->
     <section id="homeView" class="shelf">
       <div class="shelf-head">
-        <h1 class="shelf-title">Рекомендовать</h1>
+        <h1 class="shelf-title" id="recommendTitle">Рекомендовать</h1>
         <span class="shelf-arrow" onclick="openDetail()" title="Открыть">›</span>
       </div>
 
       <div class="icon-row">
         <div class="app-card" onclick="openDetail()">
           <div class="app-icon ico-birds">🐦</div>
-          <div class="app-label">Сортировка Птиц 2 Головоломка</div>
+          <div class="app-label" id="gameCardTitle">Сортировка Птиц 2 Головоломка</div>
           <div class="app-rate"><span class="star-icon">★</span> <span id="homeRateNum">0,0</span></div>
         </div>
       </div>
     </section>
 
+    <!-- Карточка игры + ссылка на игру + оценки и отзывы -->
     <section id="detailView" class="detail-screen">
       <div class="detail-top">
         <div class="detail-icon-box ico-birds">🐦</div>
         <div>
-          <h2 style="margin:0 0 4px;">Сортировка Птиц 2 Головоломка</h2>
-          <div style="color:var(--green); font-weight:600; font-size:0.9em;">Головоломка • Семейная коллекция</div>
+          <h2 style="margin:0 0 4px;" id="detailGameTitle">Сортировка Птиц 2 Головоломка</h2>
+          <div style="color:var(--green); font-weight:600; font-size:0.9em;" id="detailCategory">Головоломка • Семейная коллекция</div>
         </div>
       </div>
 
@@ -813,30 +1118,36 @@
         <div class="stat-divider"></div>
         <div class="stat-block">
           <div class="stat-main">0+</div>
-          <div class="stat-sub">Для всех</div>
+          <div class="stat-sub" id="forEveryoneLabel">Для всех</div>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-block">
-          <div class="stat-main">Офлайн</div>
-          <div class="stat-sub">Игра без сети</div>
+          <div class="stat-main" id="webBadgeMain">Онлайн</div>
+          <div class="stat-sub" id="webBadgeSub">Открыть игру</div>
         </div>
       </div>
 
-      <button class="play-big-btn" onclick="startGame()">▶ Играть</button>
+      <a
+        class="play-big-btn"
+        id="playExternalBtn"
+        href="https://denis2610kak-lgtm.github.io/Bird-Sort-2-color-puzzle/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >▶ Играть</a>
 
       <div class="about-block">
-        <h3 style="margin:0 0 8px; font-size:1.1em;">Об игре</h3>
-        <p style="margin:0; color:var(--muted);">
-          Рассаживайте птичек по веточкам так, чтобы на каждой ветке оказались одинаковые птицы. Нажмите на ветку, чтобы выбрать птицу, и на другую ветку, чтобы пересадить её. Никакой спешки!
+        <h3 style="margin:0 0 8px; font-size:1.1em;" id="aboutTitle">Об игре</h3>
+        <p style="margin:0; color:var(--muted);" id="aboutDesc">
+          Рассаживайте птичек по веточкам так, чтобы на каждой ветке оказались одинаковые птицы. Нажмите «Играть», чтобы открыть игру.
         </p>
       </div>
 
       <div class="reviews-section">
         <div class="reviews-header">
-          <h3>Оценки и отзывы</h3>
+          <h3 id="reviewsSectionTitle">Оценки и отзывы</h3>
           <span class="db-status-tag" id="dbStatusTag">Firebase Realtime DB</span>
         </div>
-        <p class="reviews-note">
+        <p class="reviews-note" id="reviewsNoteText">
           Средняя оценка и счётчик формируются только из реальных отзывов пользователей
         </p>
 
@@ -874,8 +1185,8 @@
         </div>
 
         <div class="rate-box">
-          <div class="rate-box-title">Оцените игру</div>
-          <div class="rate-box-sub">Нажмите на звёздочку и напишите отзыв</div>
+          <div class="rate-box-title" id="rateBoxTitle">Оцените игру</div>
+          <div class="rate-box-sub" id="rateBoxSub">Нажмите на звёздочку и напишите отзыв</div>
           <div class="star-picker" id="starPicker">
             <span class="pick-star" data-val="1" onclick="selectStar(1)">★</span>
             <span class="pick-star" data-val="2" onclick="selectStar(2)">★</span>
@@ -885,26 +1196,13 @@
           </div>
 
           <div class="review-form-fields" id="reviewFormFields">
-            <input type="text" id="revNameInput" class="input-clean" placeholder="Ваше имя (например: Бабушка Таня)">
+            <input type="text" id="revNameInput" class="input-clean" placeholder="Ваше имя">
             <textarea id="revTextInput" class="input-clean" rows="3" placeholder="Напишите ваш отзыв об игре..."></textarea>
-            <button class="submit-review-btn" onclick="publishReview()">Опубликовать отзыв</button>
+            <button class="submit-review-btn" id="publishReviewBtn" onclick="publishReview()">Опубликовать отзыв</button>
           </div>
         </div>
 
         <div class="reviews-list" id="reviewsList"></div>
-      </div>
-    </section>
-
-    <section id="gameView" class="game-screen">
-      <h2 style="margin-top:0;">🐦 Сортировка Птиц 2 Головоломка</h2>
-      <div class="level-bar">
-        <span class="pill-btn" id="levelLabel">Уровень 1</span>
-      </div>
-      <div class="status-box" id="birdStatus">Нажмите на ветку, чтобы выбрать птичку</div>
-      <div class="branches-grid" id="branchesGrid"></div>
-      <div class="game-actions-row">
-        <button class="secondary-game-btn" onclick="resetCurrentLevel()">Начать уровень заново</button>
-        <button class="restart-btn" onclick="nextBirdLevel()">Следующий уровень →</button>
       </div>
     </section>
   </main>
@@ -917,36 +1215,412 @@
       push,
       onValue,
       update,
+      remove,
       runTransaction
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyDtl9a9XYgaIIKTzxvkct_kDMOaSb65H30",
-      authDomain: "freegames-bafbc.firebaseapp.com",
-      databaseURL: "https://freegames-bafbc-default-rtdb.firebaseio.com/",
-      projectId: "freegames-bafbc",
-      storageBucket: "freegames-bafbc.firebasestorage.app",
-      messagingSenderId: "79423275039",
-      appId: "1:79423275039:web:6e503c5194e8584240952a",
-      measurementId: "G-703KGR076J"
+      apiKey: "AIzaSyD7BVFAP9K0DFirfWGtqOmALG2SYfp0Lzg",
+      authDomain: "myfr-41299.firebaseapp.com",
+      databaseURL: "https://myfr-41299-default-rtdb.firebaseio.com",
+      projectId: "myfr-41299",
+      storageBucket: "myfr-41299.firebasestorage.app",
+      messagingSenderId: "882795114041",
+      appId: "1:882795114041:web:6e86e628e72e8fa42227e8",
+      measurementId: "G-KK9Z0PNQ35"
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
     const reviewsRef = ref(db, "bird_sort_reviews");
 
+    const PLAYER_KEY_STORAGE = "bird_sort_player_key_v1";
+    function getOrCreatePlayerKey() {
+      let k = localStorage.getItem(PLAYER_KEY_STORAGE);
+      if (!k) {
+        k = "p_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem(PLAYER_KEY_STORAGE, k);
+      }
+      return k;
+    }
+    const myPlayerKey = getOrCreatePlayerKey();
+
+    const THEME_KEY = "grandma_market_ny_theme_v1";
+    let isNewYearTheme = localStorage.getItem(THEME_KEY) === "1";
+
+    const i18n = {
+      ru: {
+        htmlLang: "ru",
+        title: "Маркет игр",
+        brand: "Маркет игр",
+        settingsBtn: "⚙ Настройки",
+        fontBtn: "Аа Крупнее",
+        backBtn: "← Назад",
+        nyModalTitle: "Тема Новый год",
+        nyModalLead: "Праздничное зимнее оформление для маркета. Включите тему и встречайте Новый год с уютом.",
+        nyPerk1: "Зимний светлый фон и морозные акценты",
+        nyPerk2: "Новогоднее настроение для бабушки и всех гостей",
+        nyPerk3: "Можно включить или выключить в один клик",
+        nyEnableBtn: "Включить тему Новый год",
+        nyDisableBtn: "Вернуть обычную тему",
+        nyFootnote: "Выбор темы сохраняется на этом устройстве. Нажмите ✕, чтобы закрыть окно.",
+        setThemeTitle: "Тема Новый год",
+        setThemeOn: "Включена тема «Новый год»",
+        setThemeOff: "Обычная тема",
+        setThemeBtn: "🎄 Тема Новый год",
+        langModalTitle: "Выберите язык",
+        langModalSub: "Можно будет поменять в настройках",
+        closeBtn: "Закрыть",
+        setLangTitle: "Язык интерфейса",
+        setLangCurrentPrefix: "Текущий: ",
+        langDisplayName: "Русский",
+        changeLangBtn: "Сменить язык",
+        setFontTitle: "Размер шрифта",
+        setFontDesc: "Крупный текст для удобного чтения",
+        recommend: "Рекомендовать",
+        gameTitle: "Сортировка Птиц 2 Головоломка",
+        category: "Головоломка • Семейная коллекция",
+        forEveryone: "Для всех",
+        webBadgeMain: "Онлайн",
+        webBadgeSub: "Открыть игру",
+        playBtn: "▶ Играть",
+        aboutTitle: "Об игре",
+        aboutDesc: "Рассаживайте птичек по веточкам так, чтобы на каждой ветке оказались одинаковые птицы. Нажмите «Играть», чтобы открыть игру.",
+        reviewsTitle: "Оценки и отзывы",
+        reviewsNote: "Средняя оценка и счётчик формируются только из реальных отзывов пользователей",
+        rateTitle: "Оцените игру",
+        rateSub: "Нажмите на звёздочку и напишите отзыв",
+        namePlaceholder: "Ваше имя",
+        textPlaceholder: "Напишите ваш отзыв об игре...",
+        publishBtn: "Опубликовать отзыв",
+        emptyReviews: "Отзывов пока нет. Нажмите на звёздочку выше, чтобы оставить первый отзыв.",
+        helpfulQuestion: "Полезен ли этот отзыв?",
+        replyBtn: "Ответить",
+        deleteOwnBtn: "Удалить",
+        confirmDeleteOwn: "Удалить ваш отзыв?",
+        cantDeleteOther: "Удалить можно только свой отзыв.",
+        replyPlaceholder: "Написать ответ на отзыв...",
+        sendReplyBtn: "Отправить",
+        defaultAuthor: "Пользователь",
+        defaultText: "Хорошая игра!",
+        defaultReplyAuthor: "Ответ",
+        reviewsWord: (n) => {
+          const m10 = n % 10, m100 = n % 100;
+          if (m10 === 1 && m100 !== 11) return `${n} отзыв`;
+          if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return `${n} отзыва`;
+          return `${n} отзывов`;
+        }
+      },
+      uk: {
+        htmlLang: "uk",
+        title: "Маркет ігор",
+        brand: "Маркет ігор",
+        settingsBtn: "⚙ Налаштування",
+        fontBtn: "Аа Більший",
+        backBtn: "← Назад",
+        nyModalTitle: "Тема Новий рік",
+        nyModalLead: "Святкове зимове оформлення для маркету. Увімкніть тему та зустрічайте Новий рік затишно.",
+        nyPerk1: "Зимовий світлий фон і морозні акценти",
+        nyPerk2: "Новорічний настрій для бабусі та всіх гостей",
+        nyPerk3: "Можна ввімкнути або вимкнути в один клік",
+        nyEnableBtn: "Увімкнути тему Новий рік",
+        nyDisableBtn: "Повернути звичайну тему",
+        nyFootnote: "Вибір теми зберігається на цьому пристрої. Натисніть ✕, щоб закрити вікно.",
+        setThemeTitle: "Тема Новий рік",
+        setThemeOn: "Увімкнено тему «Новий рік»",
+        setThemeOff: "Звичайна тема",
+        setThemeBtn: "🎄 Тема Новий рік",
+        langModalTitle: "Оберіть мову",
+        langModalSub: "Можна змінити пізніше в налаштуваннях",
+        closeBtn: "Закрити",
+        setLangTitle: "Мова інтерфейсу",
+        setLangCurrentPrefix: "Поточна: ",
+        langDisplayName: "Українська",
+        changeLangBtn: "Змінити мову",
+        setFontTitle: "Розмір шрифту",
+        setFontDesc: "Великий текст для зручного читання",
+        recommend: "Рекомендуємо",
+        gameTitle: "Сортування Птахів 2 Головоломка",
+        category: "Головоломка • Сімейна колекція",
+        forEveryone: "Для всіх",
+        webBadgeMain: "Онлайн",
+        webBadgeSub: "Відкрити гру",
+        playBtn: "▶ Грати",
+        aboutTitle: "Про гру",
+        aboutDesc: "Розсаджуйте пташок по гілочках так, щоб на кожній гілочці були однакові птахи. Натисніть «Грати», щоб відкрити гру.",
+        reviewsTitle: "Оцінки та відгуки",
+        reviewsNote: "Середня оцінка та лічильник формуються лише з реальних відгуків користувачів",
+        rateTitle: "Оцініть гру",
+        rateSub: "Натисніть на зірочку та напишіть відгук",
+        namePlaceholder: "Ваше ім'я",
+        textPlaceholder: "Напишіть ваш відгук про гру...",
+        publishBtn: "Опублікувати відгук",
+        emptyReviews: "Відгуків поки немає. Натисніть на зірочку вище, щоб залишити перший відгук.",
+        helpfulQuestion: "Чи корисний цей відгук?",
+        replyBtn: "Відповісти",
+        deleteOwnBtn: "Видалити",
+        confirmDeleteOwn: "Видалити ваш відгук?",
+        cantDeleteOther: "Видалити можна лише свій відгук.",
+        replyPlaceholder: "Написати відповідь на відгук...",
+        sendReplyBtn: "Надіслати",
+        defaultAuthor: "Користувач",
+        defaultText: "Гарна гра!",
+        defaultReplyAuthor: "Відповідь",
+        reviewsWord: (n) => {
+          const m10 = n % 10, m100 = n % 100;
+          if (m10 === 1 && m100 !== 11) return `${n} відгук`;
+          if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return `${n} відгуки`;
+          return `${n} відгуків`;
+        }
+      },
+      kk: {
+        htmlLang: "kk",
+        title: "Ойындар маркеті",
+        brand: "Ойындар маркеті",
+        settingsBtn: "⚙ Баптаулар",
+        fontBtn: "Аа Үлкенірек",
+        backBtn: "← Артқа",
+        nyModalTitle: "Жаңа жыл тақырыбы",
+        nyModalLead: "Маркетке арналған мерекелік қысқы безендіру. Тақырыпты қосып, Жаңа жылды қарсы алыңыз.",
+        nyPerk1: "Қысқы ашық фон және аязды екпіндер",
+        nyPerk2: "Әжеге және барлық қонақтарға мерекелік көңіл күй",
+        nyPerk3: "Бір басумен қосуға немесе өшіруге болады",
+        nyEnableBtn: "Жаңа жыл тақырыбын қосу",
+        nyDisableBtn: "Қалыпты тақырыпқа оралу",
+        nyFootnote: "Таңдау осы құрылғыда сақталады. Терезені жабу үшін ✕ басыңыз.",
+        setThemeTitle: "Жаңа жыл тақырыбы",
+        setThemeOn: "«Жаңа жыл» тақырыбы қосулы",
+        setThemeOff: "Қалыпты тақырып",
+        setThemeBtn: "🎄 Жаңа жыл тақырыбы",
+        langModalTitle: "Тілді таңдаңыз",
+        langModalSub: "Кейін баптаулардан өзгертуге болады",
+        closeBtn: "Жабу",
+        setLangTitle: "Интерфейс тілі",
+        setLangCurrentPrefix: "Ағымдағы: ",
+        langDisplayName: "Қазақша",
+        changeLangBtn: "Тілді өзгерту",
+        setFontTitle: "Қаріп өлшемі",
+        setFontDesc: "Ыңғайлы оқу үшін ірі мәтін",
+        recommend: "Ұсынылатындар",
+        gameTitle: "Құстарды Сұрыптау 2 Басқатырғыш",
+        category: "Басқатырғыш • Отбасылық топтама",
+        forEveryone: "Барлығына",
+        webBadgeMain: "Онлайн",
+        webBadgeSub: "Ойынды ашу",
+        playBtn: "▶ Ойнау",
+        aboutTitle: "Ойын туралы",
+        aboutDesc: "Бірдей құстар бір бұтаққа жиналуы үшін оларды бұтақтарға орналастырыңыз. Ойынды ашу үшін «Ойнау» түймесін басыңыз.",
+        reviewsTitle: "Бағалар мен пікірлер",
+        reviewsNote: "Орташа баға мен санауыш тек нақты қолданушы пікірлерінен құралады",
+        rateTitle: "Ойынды бағалаңыз",
+        rateSub: "Жұлдызшаны басып, пікір жазыңыз",
+        namePlaceholder: "Атыңыз",
+        textPlaceholder: "Ойын туралы пікіріңізді жазыңыз...",
+        publishBtn: "Пікірді жариялау",
+        emptyReviews: "Әзірге пікірлер жоқ. Алғашқы пікір қалдыру үшін жоғарыдағы жұлдызшаны басыңыз.",
+        helpfulQuestion: "Бұл пікір пайдалы болды ма?",
+        replyBtn: "Жауап беру",
+        deleteOwnBtn: "Жою",
+        confirmDeleteOwn: "Пікіріңізді жою керек пе?",
+        cantDeleteOther: "Тек өз пікіріңізді жоюға болады.",
+        replyPlaceholder: "Пікірге жауап жазу...",
+        sendReplyBtn: "Жіберу",
+        defaultAuthor: "Қолданушы",
+        defaultText: "Жақсы ойын!",
+        defaultReplyAuthor: "Жауап",
+        reviewsWord: (n) => `${n} пікір`
+      },
+      en: {
+        htmlLang: "en",
+        title: "Game Market",
+        brand: "Game Market",
+        settingsBtn: "⚙ Settings",
+        fontBtn: "Aa Larger",
+        backBtn: "← Back",
+        nyModalTitle: "New Year Theme",
+        nyModalLead: "Festive winter styling for the market. Turn on the theme and celebrate the New Year.",
+        nyPerk1: "Crisp winter backdrop and frosty accents",
+        nyPerk2: "Holiday spirit for Grandma and every visitor",
+        nyPerk3: "Switch on or off in a single tap",
+        nyEnableBtn: "Turn on New Year Theme",
+        nyDisableBtn: "Use standard theme",
+        nyFootnote: "Your theme choice is saved on this device. Tap ✕ to close.",
+        setThemeTitle: "New Year Theme",
+        setThemeOn: "New Year theme is active",
+        setThemeOff: "Standard theme",
+        setThemeBtn: "🎄 New Year Theme",
+        langModalTitle: "Choose language",
+        langModalSub: "You can change it later in Settings",
+        closeBtn: "Close",
+        setLangTitle: "Interface language",
+        setLangCurrentPrefix: "Current: ",
+        langDisplayName: "English",
+        changeLangBtn: "Change language",
+        setFontTitle: "Font size",
+        setFontDesc: "Larger text for comfortable reading",
+        recommend: "Recommended",
+        gameTitle: "Bird Sort 2 Color Puzzle",
+        category: "Puzzle • Family Collection",
+        forEveryone: "Everyone",
+        webBadgeMain: "Online",
+        webBadgeSub: "Open game",
+        playBtn: "▶ Play",
+        aboutTitle: "About this game",
+        aboutDesc: "Sort the birds onto branches so each branch has matching birds. Tap Play to open the game.",
+        reviewsTitle: "Ratings and reviews",
+        reviewsNote: "Average rating and count are based only on real user reviews",
+        rateTitle: "Rate this game",
+        rateSub: "Tap a star and write a review",
+        namePlaceholder: "Your name",
+        textPlaceholder: "Write your review about the game...",
+        publishBtn: "Post review",
+        emptyReviews: "No reviews yet. Tap a star above to leave the first review.",
+        helpfulQuestion: "Did you find this review helpful?",
+        replyBtn: "Reply",
+        deleteOwnBtn: "Delete",
+        confirmDeleteOwn: "Delete your review?",
+        cantDeleteOther: "You can only delete your own review.",
+        replyPlaceholder: "Write a reply to this review...",
+        sendReplyBtn: "Send",
+        defaultAuthor: "Player",
+        defaultText: "Nice game!",
+        defaultReplyAuthor: "Reply",
+        reviewsWord: (n) => (n === 1 ? "1 review" : `${n} reviews`)
+      }
+    };
+
+    const LANG_KEY = "grandma_market_lang_v1";
+    let currentLang = localStorage.getItem(LANG_KEY) || "ru";
     let reviews = [];
     let selectedStars = 0;
 
-    function formatReviewsWord(n) {
-      const mod10 = n % 10;
-      const mod100 = n % 100;
-      if (mod10 === 1 && mod100 !== 11) return `${n} отзыв`;
-      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return `${n} отзыва`;
-      return `${n} отзывов`;
+    function t() {
+      return i18n[currentLang] || i18n.ru;
     }
 
+    function applyThemeState() {
+      const tr = t();
+      document.body.classList.toggle("ny-theme", isNewYearTheme);
+      document.getElementById("setThemeStatus").textContent = isNewYearTheme ? tr.setThemeOn : tr.setThemeOff;
+    }
+
+    window.openNyModal = function () {
+      document.getElementById("nyModalOverlay").classList.add("open");
+    };
+
+    window.closeNyModal = function () {
+      document.getElementById("nyModalOverlay").classList.remove("open");
+    };
+
+    window.handleNyBackdropClick = function (event) {
+      if (event.target && event.target.id === "nyModalOverlay") {
+        closeNyModal();
+      }
+    };
+
+    window.enableNewYearTheme = function () {
+      isNewYearTheme = true;
+      localStorage.setItem(THEME_KEY, "1");
+      applyThemeState();
+      closeNyModal();
+    };
+
+    window.disableNewYearTheme = function () {
+      isNewYearTheme = false;
+      localStorage.setItem(THEME_KEY, "0");
+      applyThemeState();
+      closeNyModal();
+    };
+
+    window.toggleNewYearTheme = function () {
+      isNewYearTheme = !isNewYearTheme;
+      localStorage.setItem(THEME_KEY, isNewYearTheme ? "1" : "0");
+      applyThemeState();
+    };
+
+    function applyTranslations() {
+      const tr = t();
+      document.documentElement.lang = tr.htmlLang;
+      document.title = tr.title;
+      document.getElementById("brandNameText").textContent = tr.brand;
+      document.getElementById("settingsBtn").textContent = tr.settingsBtn;
+      document.getElementById("fontBtn").textContent = tr.fontBtn;
+      document.getElementById("setFontToggleBtn").textContent = tr.fontBtn;
+      document.getElementById("homeBtn").textContent = tr.backBtn;
+
+      document.getElementById("nyModalTitle").textContent = tr.nyModalTitle;
+      document.getElementById("nyModalLead").textContent = tr.nyModalLead;
+      document.getElementById("nyPerk1").textContent = tr.nyPerk1;
+      document.getElementById("nyPerk2").textContent = tr.nyPerk2;
+      document.getElementById("nyPerk3").textContent = tr.nyPerk3;
+      document.getElementById("nyEnableBtn").textContent = tr.nyEnableBtn;
+      document.getElementById("nyDisableBtn").textContent = tr.nyDisableBtn;
+      document.getElementById("nyFootnote").textContent = tr.nyFootnote;
+
+      document.getElementById("setThemeTitle").textContent = tr.setThemeTitle;
+      document.getElementById("setThemeToggleBtn").textContent = tr.setThemeBtn;
+      applyThemeState();
+
+      document.getElementById("langModalTitle").textContent = tr.langModalTitle;
+      document.getElementById("langModalSub").textContent = tr.langModalSub;
+      document.getElementById("langCloseBtn").textContent = tr.closeBtn;
+
+      document.getElementById("setLangTitle").textContent = tr.setLangTitle;
+      document.getElementById("setLangCurrent").textContent = tr.setLangCurrentPrefix + tr.langDisplayName;
+      document.getElementById("openLangPickerBtn").textContent = tr.changeLangBtn;
+      document.getElementById("setFontTitle").textContent = tr.setFontTitle;
+      document.getElementById("setFontDesc").textContent = tr.setFontDesc;
+
+      document.getElementById("recommendTitle").textContent = tr.recommend;
+      document.getElementById("gameCardTitle").textContent = tr.gameTitle;
+      document.getElementById("detailGameTitle").textContent = tr.gameTitle;
+      document.getElementById("detailCategory").textContent = tr.category;
+      document.getElementById("forEveryoneLabel").textContent = tr.forEveryone;
+      document.getElementById("webBadgeMain").textContent = tr.webBadgeMain;
+      document.getElementById("webBadgeSub").textContent = tr.webBadgeSub;
+      document.getElementById("playExternalBtn").textContent = tr.playBtn;
+      document.getElementById("aboutTitle").textContent = tr.aboutTitle;
+      document.getElementById("aboutDesc").textContent = tr.aboutDesc;
+      document.getElementById("reviewsSectionTitle").textContent = tr.reviewsTitle;
+      document.getElementById("reviewsNoteText").textContent = tr.reviewsNote;
+      document.getElementById("rateBoxTitle").textContent = tr.rateTitle;
+      document.getElementById("rateBoxSub").textContent = tr.rateSub;
+      document.getElementById("revNameInput").placeholder = tr.namePlaceholder;
+      document.getElementById("revTextInput").placeholder = tr.textPlaceholder;
+      document.getElementById("publishReviewBtn").textContent = tr.publishBtn;
+
+      ["ru", "uk", "kk", "en"].forEach(code => {
+        const btn = document.getElementById("langBtn-" + code);
+        if (btn) btn.classList.toggle("active", code === currentLang);
+      });
+
+      recalculateRatingUI();
+      renderReviews();
+    }
+
+    window.openLanguageModal = function () {
+      document.getElementById("langCloseRow").classList.add("visible");
+      document.getElementById("langOverlay").classList.add("open");
+    };
+
+    window.closeLanguageModal = function () {
+      document.getElementById("langOverlay").classList.remove("open");
+    };
+
+    window.chooseLanguage = function (langCode) {
+      if (!i18n[langCode]) return;
+      currentLang = langCode;
+      localStorage.setItem(LANG_KEY, langCode);
+      applyTranslations();
+      document.getElementById("langOverlay").classList.remove("open");
+    };
+
+    window.toggleSettings = function () {
+      document.getElementById("settingsPanel").classList.toggle("open");
+    };
+
     function recalculateRatingUI() {
+      const tr = t();
       const count = reviews.length;
       const countsByStar = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
       let sum = 0;
@@ -964,7 +1638,7 @@
       document.getElementById("topScoreText").textContent = avgFormatted;
       document.getElementById("bigScoreNum").textContent = avgFormatted;
 
-      const wordStr = formatReviewsWord(count);
+      const wordStr = tr.reviewsWord(count);
       document.getElementById("topReviewsCount").textContent = wordStr;
       document.getElementById("exactTotalCount").textContent = wordStr;
 
@@ -990,11 +1664,12 @@
 
     window.publishReview = async function () {
       if (selectedStars === 0) return;
+      const tr = t();
 
       const nameRaw = document.getElementById("revNameInput").value.trim();
       const textRaw = document.getElementById("revTextInput").value.trim();
-      const author = nameRaw || "Пользователь";
-      const text = textRaw || "Хорошая игра!";
+      const author = nameRaw || tr.defaultAuthor;
+      const text = textRaw || tr.defaultText;
       const colors = ["#0b57d0", "#1e8e3e", "#d93025", "#e37400", "#8430ce"];
       const color = colors[reviews.length % colors.length];
 
@@ -1005,6 +1680,7 @@
 
       await push(reviewsRef, {
         author,
+        authorKey: myPlayerKey,
         letter: author.charAt(0).toUpperCase(),
         color,
         stars: selectedStars,
@@ -1020,6 +1696,17 @@
       document.getElementById("reviewFormFields").classList.remove("open");
       selectedStars = 0;
       document.querySelectorAll(".pick-star").forEach(el => el.classList.remove("active"));
+    };
+
+    window.deleteOwnReview = async function (id) {
+      const tr = t();
+      const target = reviews.find(r => r.id === id);
+      if (!target || !target.authorKey || target.authorKey !== myPlayerKey) {
+        alert(tr.cantDeleteOther);
+        return;
+      }
+      if (!confirm(tr.confirmDeleteOwn)) return;
+      await remove(ref(db, `bird_sort_reviews/${id}`));
     };
 
     window.voteReview = async function (id, dir) {
@@ -1042,9 +1729,10 @@
       const txt = inp.value.trim();
       if (!txt) return;
 
+      const tr = t();
       const item = reviews.find(r => r.id === id);
       const existingReplies = Array.isArray(item?.replies) ? item.replies : [];
-      existingReplies.push({ author: "Ответ", text: txt });
+      existingReplies.push({ author: tr.defaultReplyAuthor, text: txt });
 
       await update(ref(db, `bird_sort_reviews/${id}`), {
         replies: existingReplies
@@ -1061,15 +1749,17 @@
     }
 
     function renderReviews() {
+      const tr = t();
       const list = document.getElementById("reviewsList");
       list.innerHTML = "";
 
       if (reviews.length === 0) {
-        list.innerHTML = `<div class="empty-reviews-msg">Отзывов пока нет. Нажмите на звёздочку выше, чтобы оставить первый отзыв.</div>`;
+        list.innerHTML = `<div class="empty-reviews-msg">${escapeHtml(tr.emptyReviews)}</div>`;
         return;
       }
 
       reviews.forEach(rev => {
+        const isMine = Boolean(rev.authorKey && rev.authorKey === myPlayerKey);
         const sCount = Math.min(5, Math.max(1, Number(rev.stars) || 5));
         const starsStr = "★".repeat(sCount) + "☆".repeat(5 - sCount);
         const repliesArr = Array.isArray(rev.replies) ? rev.replies : [];
@@ -1082,13 +1772,17 @@
               .map(
                 rep => `
               <div class="reply-item">
-                <div class="reply-author"><span>${escapeHtml(rep.author || "Ответ")}</span></div>
+                <div class="reply-author"><span>${escapeHtml(rep.author || tr.defaultReplyAuthor)}</span></div>
                 <div>${escapeHtml(rep.text || "")}</div>
               </div>`
               )
               .join("") +
             `</div>`;
         }
+
+        const deleteBtnHtml = isMine
+          ? `<button class="delete-own-btn" onclick="deleteOwnReview('${rev.id}')">${escapeHtml(tr.deleteOwnBtn)}</button>`
+          : "";
 
         const card = document.createElement("div");
         card.className = "review-card";
@@ -1098,7 +1792,10 @@
               <div class="rev-avatar" style="background:${escapeHtml(rev.color || "#0b57d0")};">${escapeHtml(rev.letter || "П")}</div>
               <div class="rev-author-name">${escapeHtml(rev.author)}</div>
             </div>
-            <div class="rev-dots" title="Ответить" onclick="toggleReplyBox('${rev.id}')">⋮</div>
+            <div class="rev-head-actions">
+              ${deleteBtnHtml}
+              <div class="rev-dots" title="${escapeHtml(tr.replyBtn)}" onclick="toggleReplyBox('${rev.id}')">⋮</div>
+            </div>
           </div>
 
           <div class="rev-meta-line">
@@ -1109,20 +1806,20 @@
           <p class="rev-text">${escapeHtml(rev.text)}</p>
 
           <div class="rev-footer">
-            <span>Полезен ли этот отзыв?</span>
+            <span>${escapeHtml(tr.helpfulQuestion)}</span>
             <div class="helpful-actions">
               <button class="thumb-btn" onclick="voteReview('${rev.id}', 'up')">
                 👍 <span>${Number(rev.likes) || 0}</span>
               </button>
-              <button class="reply-toggle-btn" onclick="toggleReplyBox('${rev.id}')">Ответить</button>
+              <button class="reply-toggle-btn" onclick="toggleReplyBox('${rev.id}')">${escapeHtml(tr.replyBtn)}</button>
             </div>
           </div>
 
           ${repliesHtml}
 
           <div class="reply-form" id="reply-form-${rev.id}">
-            <input type="text" class="input-clean" placeholder="Написать ответ на отзыв...">
-            <button class="submit-review-btn" onclick="addReply('${rev.id}')">Отправить</button>
+            <input type="text" class="input-clean" placeholder="${escapeHtml(tr.replyPlaceholder)}">
+            <button class="submit-review-btn" onclick="addReply('${rev.id}')">${escapeHtml(tr.sendReplyBtn)}</button>
           </div>
         `;
         list.appendChild(card);
@@ -1141,182 +1838,29 @@
       renderReviews();
     });
 
-    /* Навигация и шрифт */
     window.toggleFont = function () {
       document.body.classList.toggle("large-font");
     };
 
-    function hideViews() {
-      document.getElementById("homeView").style.display = "none";
-      document.getElementById("detailView").style.display = "none";
-      document.getElementById("gameView").style.display = "none";
-    }
-
     window.showHome = function () {
-      hideViews();
+      document.getElementById("detailView").style.display = "none";
       document.getElementById("homeView").style.display = "block";
       document.getElementById("homeBtn").style.display = "none";
       window.scrollTo(0, 0);
     };
 
     window.openDetail = function () {
-      hideViews();
-      recalculateRatingUI();
-      renderReviews();
+      document.getElementById("homeView").style.display = "none";
       document.getElementById("detailView").style.display = "block";
       document.getElementById("homeBtn").style.display = "inline-block";
+      recalculateRatingUI();
+      renderReviews();
       window.scrollTo(0, 0);
     };
 
-    window.startGame = function () {
-      hideViews();
-      document.getElementById("gameView").style.display = "block";
-      document.getElementById("homeBtn").style.display = "inline-block";
-      window.scrollTo(0, 0);
-      initBirdSort(birdLevel);
-    };
-
-    /* Игра: Сортировка Птиц 2 Головоломка */
-    const MAX_PER_BRANCH = 3;
-    const birdTypes = ["🐥", "🐦", "🦉", "🐧", "🦆", "🦩"];
-    let birdLevel = 1;
-    let branches = [];
-    let selectedBranch = null;
-
-    function buildBirdLevel(lvl) {
-      const speciesCount = Math.min(3 + Math.floor((lvl - 1) / 2), birdTypes.length);
-      const chosen = birdTypes.slice(0, speciesCount);
-      const pool = [];
-      chosen.forEach(b => {
-        for (let i = 0; i < MAX_PER_BRANCH; i++) pool.push(b);
-      });
-
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-      }
-
-      const result = [];
-      for (let s = 0; s < speciesCount; s++) {
-        result.push(pool.slice(s * MAX_PER_BRANCH, (s + 1) * MAX_PER_BRANCH));
-      }
-      result.push([]);
-      result.push([]);
-      return result;
-    }
-
-    function initBirdSort(lvl) {
-      birdLevel = lvl;
-      selectedBranch = null;
-      branches = buildBirdLevel(birdLevel);
-      document.getElementById("levelLabel").textContent = "Уровень " + birdLevel;
-      document.getElementById("birdStatus").textContent = "Нажмите на ветку, чтобы выбрать птичку";
-      renderBranches();
-    }
-
-    window.resetCurrentLevel = function () {
-      initBirdSort(birdLevel);
-    };
-
-    window.nextBirdLevel = function () {
-      initBirdSort(birdLevel + 1);
-    };
-
-    function isBranchCompleted(b) {
-      return b.length === MAX_PER_BRANCH && b.every(x => x === b[0]);
-    }
-
-    function checkAllSorted() {
-      const nonEmpty = branches.filter(b => b.length > 0);
-      return nonEmpty.length > 0 && nonEmpty.every(b => isBranchCompleted(b));
-    }
-
-    function onBranchClick(idx) {
-      if (checkAllSorted()) return;
-
-      if (selectedBranch === null) {
-        if (branches[idx].length === 0) {
-          document.getElementById("birdStatus").textContent = "Эта ветка пустая — выберите ветку с птичкой";
-          return;
-        }
-        selectedBranch = idx;
-        document.getElementById("birdStatus").textContent = "Теперь нажмите на ветку, куда пересадить птичку";
-        renderBranches();
-        return;
-      }
-
-      if (selectedBranch === idx) {
-        selectedBranch = null;
-        document.getElementById("birdStatus").textContent = "Выбор отменён. Нажмите на ветку с птичкой";
-        renderBranches();
-        return;
-      }
-
-      const src = branches[selectedBranch];
-      const dst = branches[idx];
-      const movingBird = src[src.length - 1];
-
-      const canMove =
-        dst.length < MAX_PER_BRANCH &&
-        (dst.length === 0 || dst[dst.length - 1] === movingBird);
-
-      if (!canMove) {
-        document.getElementById("birdStatus").textContent = "Туда пересадить нельзя — выберите ветку пустую или с такой же птичкой";
-        selectedBranch = null;
-        renderBranches();
-        return;
-      }
-
-      while (
-        src.length > 0 &&
-        dst.length < MAX_PER_BRANCH &&
-        src[src.length - 1] === movingBird &&
-        (dst.length === 0 || dst[dst.length - 1] === movingBird)
-      ) {
-        dst.push(src.pop());
-      }
-
-      selectedBranch = null;
-      renderBranches();
-
-      if (checkAllSorted()) {
-        document.getElementById("birdStatus").textContent = "🎉 Отлично! Все птички рассажены по своим веткам!";
-      } else {
-        document.getElementById("birdStatus").textContent = "Птичка пересажена! Продолжайте сортировку";
-      }
-    }
-
-    function renderBranches() {
-      const grid = document.getElementById("branchesGrid");
-      grid.innerHTML = "";
-
-      branches.forEach((b, idx) => {
-        const slot = document.createElement("div");
-        slot.className = "branch-slot";
-        if (selectedBranch === idx) slot.classList.add("selected");
-        if (isBranchCompleted(b)) slot.classList.add("completed");
-        slot.onclick = () => onBranchClick(idx);
-
-        const perchArea = document.createElement("div");
-        perchArea.className = "birds-perch-area";
-
-        b.forEach((birdEmoji, bIdx) => {
-          const span = document.createElement("span");
-          span.className = "bird-item";
-          if (selectedBranch === idx && bIdx === b.length - 1) {
-            span.classList.add("lifted");
-          }
-          span.textContent = birdEmoji;
-          perchArea.appendChild(span);
-        });
-
-        const wood = document.createElement("div");
-        wood.className = "wood-branch";
-
-        slot.appendChild(perchArea);
-        slot.appendChild(wood);
-        grid.appendChild(slot);
-      });
+    applyTranslations();
+    if (!localStorage.getItem(LANG_KEY)) {
+      document.getElementById("langOverlay").classList.add("open");
     }
   </script>
 </body>
