@@ -909,19 +909,26 @@
 
     .thumb-btn {
       background: none;
-      border: none;
+      border: 1px solid transparent;
       color: var(--text);
       font-size: 1em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 6px;
+      padding: 4px 8px;
       border-radius: 8px;
+      font-weight: 600;
     }
 
     .thumb-btn:hover {
       background: rgba(0, 0, 0, 0.05);
+    }
+
+    .thumb-btn.liked {
+      color: var(--blue);
+      background: rgba(26, 115, 232, 0.12);
+      border-color: rgba(26, 115, 232, 0.35);
     }
 
     .reply-toggle-btn {
@@ -1498,6 +1505,17 @@
       return i18n[currentLang] || i18n.ru;
     }
 
+    function getLikesCount(rev) {
+      if (rev.likedBy && typeof rev.likedBy === "object") {
+        return Object.values(rev.likedBy).filter(Boolean).length;
+      }
+      return Math.max(0, Number(rev.likes) || 0);
+    }
+
+    function hasPlayerLiked(rev) {
+      return Boolean(rev.likedBy && rev.likedBy[myPlayerKey]);
+    }
+
     function applyThemeState() {
       const tr = t();
       document.body.classList.toggle("ny-theme", isNewYearTheme);
@@ -1687,6 +1705,7 @@
         date: `${dd}.${mm}.${yyyy}`,
         text,
         likes: 0,
+        likedBy: {},
         replies: [],
         createdAt: Date.now()
       });
@@ -1711,8 +1730,21 @@
 
     window.voteReview = async function (id, dir) {
       if (dir !== "up") return;
-      const likesRef = ref(db, `bird_sort_reviews/${id}/likes`);
-      await runTransaction(likesRef, currentLikes => (Number(currentLikes) || 0) + 1);
+      const reviewNodeRef = ref(db, `bird_sort_reviews/${id}`);
+      await runTransaction(reviewNodeRef, currentData => {
+        if (!currentData) return currentData;
+        const likedBy = (currentData.likedBy && typeof currentData.likedBy === "object")
+          ? { ...currentData.likedBy }
+          : {};
+        if (likedBy[myPlayerKey]) {
+          delete likedBy[myPlayerKey];
+        } else {
+          likedBy[myPlayerKey] = true;
+        }
+        currentData.likedBy = likedBy;
+        currentData.likes = Object.values(likedBy).filter(Boolean).length;
+        return currentData;
+      });
     };
 
     window.toggleReplyBox = function (id) {
@@ -1760,6 +1792,8 @@
 
       reviews.forEach(rev => {
         const isMine = Boolean(rev.authorKey && rev.authorKey === myPlayerKey);
+        const likedByMe = hasPlayerLiked(rev);
+        const likesTotal = getLikesCount(rev);
         const sCount = Math.min(5, Math.max(1, Number(rev.stars) || 5));
         const starsStr = "★".repeat(sCount) + "☆".repeat(5 - sCount);
         const repliesArr = Array.isArray(rev.replies) ? rev.replies : [];
@@ -1808,8 +1842,8 @@
           <div class="rev-footer">
             <span>${escapeHtml(tr.helpfulQuestion)}</span>
             <div class="helpful-actions">
-              <button class="thumb-btn" onclick="voteReview('${rev.id}', 'up')">
-                👍 <span>${Number(rev.likes) || 0}</span>
+              <button class="thumb-btn ${likedByMe ? "liked" : ""}" onclick="voteReview('${rev.id}', 'up')">
+                👍 <span>${likesTotal}</span>
               </button>
               <button class="reply-toggle-btn" onclick="toggleReplyBox('${rev.id}')">${escapeHtml(tr.replyBtn)}</button>
             </div>
