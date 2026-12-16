@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Маркет игр</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --card-gray: #f0f3f8;
+      --text: #1c1d1f;
+      --muted: #5f6368;
+      --green: #22b14c;
+      --green-dark: #198e3b;
+      --blue: #1a73e8;
+      --star: #f5a623;
+      --border: #e5e7eb;
+      --font-scale: 1;
+    }
+
+    body.large-font {
+      --font-scale: 1.25;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.1em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85em;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn:hover {
+      background: #eceef2;
+    }
+
+    .pill-btn.primary {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .pill-btn.primary:hover {
+      background: var(--green-dark);
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 16px 48px;
+    }
+
+    .shelf {
+      background: var(--bg);
+      padding: 6px 0 18px;
+    }
+
+    .shelf-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px 14px;
+    }
+
+    .shelf-title {
+      margin: 0;
+      font-size: 1.25em;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .shelf-arrow {
+      font-size: 1.5em;
+      color: #666;
+      line-height: 1;
+      padding: 0 4px;
+      cursor: pointer;
+    }
+
+    .icon-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 138px));
+      gap: 18px;
+    }
+
+    .app-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      cursor: pointer;
+      min-width: 0;
+      user-select: none;
+    }
+
+    .app-icon {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .app-card:hover .app-icon {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .ico-birds {
+      background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 55%, #86efac 100%);
+    }
+
+    .app-label {
+      margin-top: 8px;
+      font-size: 0.95em;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .app-rate {
+      margin-top: 3px;
+      font-size: 0.82em;
+      color: #8a8f98;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-weight: 600;
+    }
+
+    .star-icon {
+      color: var(--star);
+      font-size: 0.95em;
+    }
+
+    .detail-screen {
+      display: none;
+      max-width: 780px;
+      margin: 8px auto;
+      background: var(--bg);
+      padding: 8px 4px 30px;
+    }
+
+    .detail-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .detail-icon-box {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+
+    .detail-stats-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 18px;
+      padding: 4px 0;
+    }
+
+    .stat-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .stat-main {
+      font-size: 1.05em;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .blue-star {
+      color: var(--blue);
+    }
+
+    .stat-sub {
+      font-size: 0.8em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--border);
+    }
+
+    .play-big-btn {
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-size: 1.05em;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    .play-big-btn:hover {
+      background: var(--green-dark);
+    }
+
+    .about-block {
+      margin-bottom: 26px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reviews-section {
+      margin-top: 8px;
+    }
+
+    .reviews-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .reviews-header h3 {
+      margin: 0;
+      font-size: 1.25em;
+      font-weight: 600;
+    }
+
+    .db-status-tag {
+      font-size: 0.78em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e6f4ea;
+      color: #137333;
+      font-weight: 600;
+    }
+
+    .reviews-note {
+      margin: 0 0 18px;
+      font-size: 0.82em;
+      color: var(--muted);
+    }
+
+    .rating-overview {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .rating-big-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 115px;
+    }
+
+    .rating-huge-num {
+      font-size: 3.3em;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--blue);
+      letter-spacing: -1px;
+    }
+
+    .rating-blue-stars {
+      margin-top: 8px;
+      display: flex;
+      gap: 2px;
+      font-size: 1.05em;
+      color: #dadce0;
+    }
+
+    .rating-blue-stars .lit {
+      color: var(--blue);
+    }
+
+    .rating-total-count {
+      margin-top: 6px;
+      font-size: 0.82em;
+      color: var(--muted);
+    }
+
+    .rating-bars-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82em;
+      color: var(--text);
+    }
+
+    .bar-num {
+      width: 10px;
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      background: #e8eaed;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .rate-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 22px;
+      background: #fff;
+    }
+
+    .rate-box-title {
+      font-weight: 600;
+      font-size: 1.02em;
+      margin: 0 0 4px;
+    }
+
+    .rate-box-sub {
+      font-size: 0.84em;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .star-picker {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pick-star {
+      font-size: 2em;
+      color: #dadce0;
+      cursor: pointer;
+      transition: transform 0.1s, color 0.15s;
+      user-select: none;
+    }
+
+    .pick-star.active {
+      color: var(--blue);
+    }
+
+    .pick-star:hover {
+      transform: scale(1.12);
+    }
+
+    .review-form-fields {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .review-form-fields.open {
+      display: flex;
+    }
+
+    .input-clean {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95em;
+      outline: none;
+    }
+
+    .input-clean:focus {
+      border-color: var(--blue);
+    }
+
+    .submit-review-btn {
+      align-self: flex-start;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-weight: 600;
+      font-size: 0.92em;
+      cursor: pointer;
+    }
+
+    .submit-review-btn:hover {
+      background: #1557b0;
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .empty-reviews-msg {
+      background: var(--card-gray);
+      border-radius: 16px;
+      padding: 18px;
+      color: var(--muted);
+      font-size: 0.92em;
+    }
+
+    .review-card {
+      background: var(--card-gray);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .rev-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .rev-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rev-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rev-author-name {
+      font-weight: 500;
+      font-size: 0.98em;
+      color: var(--text);
+    }
+
+    .rev-dots {
+      color: var(--muted);
+      font-size: 1.2em;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+
+    .rev-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .rev-stars {
+      color: var(--blue);
+      font-size: 0.9em;
+      letter-spacing: 1px;
+    }
+
+    .rev-date {
+      font-size: 0.84em;
+      color: var(--muted);
+    }
+
+    .rev-text {
+      margin: 0 0 14px;
+      color: #202124;
+      font-size: 0.96em;
+      line-height: 1.45;
+    }
+
+    .rev-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85em;
+      color: var(--muted);
+    }
+
+    .helpful-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .thumb-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+
+    .thumb-btn:hover {
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    .reply-toggle-btn {
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 0.95em;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .replies-container {
+      margin-top: 12px;
+      padding-left: 12px;
+      border-left: 3px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reply-item {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9em;
+    }
+
+    .reply-author {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .reply-form {
+      display: none;
+      margin-top: 10px;
+      gap: 8px;
+    }
+
+    .reply-form.open {
+      display: flex;
+    }
+
+    /* Игра: Сортировка Птиц 2 Головоломка */
+    .game-screen {
+      display: none;
+      max-width: 780px;
+      margin: 12px auto;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      user-select: none;
+    }
+
+    .level-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .status-box {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 600;
+      margin: 12px 0 20px;
+    }
+
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .branch-slot {
+      background: rgba(255, 255, 255, 0.82);
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 14px 10px 18px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .branch-slot:hover {
+      transform: translateY(-2px);
+      border-color: #64748b;
+    }
+
+    .branch-slot.selected {
+      border-color: var(--blue);
+      background: #eff6ff;
+      box-shadow: 0 6px 16px rgba(26, 115, 232, 0.18);
+    }
+
+    .branch-slot.completed {
+      border-color: var(--green);
+      background: #dcfce7;
+    }
+
+    .birds-perch-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 68px;
+      flex-wrap: wrap;
+    }
+
+    .bird-item {
+      font-size: clamp(2rem, 4.5vw, 2.7rem);
+      line-height: 1;
+      transition: transform 0.18s ease;
+    }
+
+    .bird-item.lifted {
+      transform: translateY(-12px) scale(1.15);
+    }
+
+    .wood-branch {
+      width: 92%;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #78350f 0%, #b45309 50%, #78350f 100%);
+      box-shadow: 0 3px 6px rgba(120, 53, 15, 0.35);
+      margin-top: 6px;
+    }
+
+    .game-actions-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .restart-btn {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 1em;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .restart-btn:hover {
+      background: var(--green-dark);
+    }
+
+    .secondary-game-btn {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="brand-title" onclick="showHome()">
+      <span>▶</span>
+      <span>Маркет игр</span>
+    </div>
+    <div class="top-actions">
+      <button class="pill-btn" onclick="toggleFont()">Аа Крупнее</button>
+      <button class="pill-btn primary" id="homeBtn" style="display:none;" onclick="showHome()">← Назад</button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section id="homeView" class="shelf">
+      <div class="shelf-head">
+        <h1 class="shelf-title">Рекомендовать</h1>
+        <span class="shelf-arrow" onclick="openDetail()" title="Открыть">›</span>
+      </div>
+
+      <div class="icon-row">
+        <div class="app-card" onclick="openDetail()">
+          <div class="app-icon ico-birds">🐦</div>
+          <div class="app-label">Сортировка Птиц 2 Головоломка</div>
+          <div class="app-rate"><span class="star-icon">★</span> <span id="homeRateNum">0,0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="detailView" class="detail-screen">
+      <div class="detail-top">
+        <div class="detail-icon-box ico-birds">🐦</div>
+        <div>
+          <h2 style="margin:0 0 4px;">Сортировка Птиц 2 Головоломка</h2>
+          <div style="color:var(--green); font-weight:600; font-size:0.9em;">Головоломка • Семейная коллекция</div>
+        </div>
+      </div>
+
+      <div class="detail-stats-row">
+        <div class="stat-block">
+          <div class="stat-main"><span id="topScoreText">0,0</span> <span class="blue-star">★</span></div>
+          <div class="stat-sub" id="topReviewsCount">0 отзывов</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-block">
+          <div class="stat-main">0+</div>
+          <div class="stat-sub">Для всех</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-block">
+          <div class="stat-main">Офлайн</div>
+          <div class="stat-sub">Игра без сети</div>
+        </div>
+      </div>
+
+      <button class="play-big-btn" onclick="startGame()">▶ Играть</button>
+
+      <div class="about-block">
+        <h3 style="margin:0 0 8px; font-size:1.1em;">Об игре</h3>
+        <p style="margin:0; color:var(--muted);">
+          Рассаживайте птичек по веточкам так, чтобы на каждой ветке оказались одинаковые птицы. Нажмите на ветку, чтобы выбрать птицу, и на другую ветку, чтобы пересадить её. Никакой спешки!
+        </p>
+      </div>
+
+      <div class="reviews-section">
+        <div class="reviews-header">
+          <h3>Оценки и отзывы</h3>
+          <span class="db-status-tag" id="dbStatusTag">Firebase Realtime DB</span>
+        </div>
+        <p class="reviews-note">
+          Средняя оценка и счётчик формируются только из реальных отзывов пользователей
+        </p>
+
+        <div class="rating-overview">
+          <div class="rating-big-col">
+            <div class="rating-huge-num" id="bigScoreNum">0,0</div>
+            <div class="rating-blue-stars" id="overviewStars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <div class="rating-total-count" id="exactTotalCount">0 отзывов</div>
+          </div>
+
+          <div class="rating-bars-col">
+            <div class="bar-row">
+              <span class="bar-num">5</span>
+              <div class="bar-track"><div class="bar-fill" id="bar-5"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-num">4</span>
+              <div class="bar-track"><div class="bar-fill" id="bar-4"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-num">3</span>
+              <div class="bar-track"><div class="bar-fill" id="bar-3"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-num">2</span>
+              <div class="bar-track"><div class="bar-fill" id="bar-2"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-num">1</span>
+              <div class="bar-track"><div class="bar-fill" id="bar-1"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rate-box">
+          <div class="rate-box-title">Оцените игру</div>
+          <div class="rate-box-sub">Нажмите на звёздочку и напишите отзыв</div>
+          <div class="star-picker" id="starPicker">
+            <span class="pick-star" data-val="1" onclick="selectStar(1)">★</span>
+            <span class="pick-star" data-val="2" onclick="selectStar(2)">★</span>
+            <span class="pick-star" data-val="3" onclick="selectStar(3)">★</span>
+            <span class="pick-star" data-val="4" onclick="selectStar(4)">★</span>
+            <span class="pick-star" data-val="5" onclick="selectStar(5)">★</span>
+          </div>
+
+          <div class="review-form-fields" id="reviewFormFields">
+            <input type="text" id="revNameInput" class="input-clean" placeholder="Ваше имя (например: Бабушка Таня)">
+            <textarea id="revTextInput" class="input-clean" rows="3" placeholder="Напишите ваш отзыв об игре..."></textarea>
+            <button class="submit-review-btn" onclick="publishReview()">Опубликовать отзыв</button>
+          </div>
+        </div>
+
+        <div class="reviews-list" id="reviewsList"></div>
+      </div>
+    </section>
+
+    <section id="gameView" class="game-screen">
+      <h2 style="margin-top:0;">🐦 Сортировка Птиц 2 Головоломка</h2>
+      <div class="level-bar">
+        <span class="pill-btn" id="levelLabel">Уровень 1</span>
+      </div>
+      <div class="status-box" id="birdStatus">Нажмите на ветку, чтобы выбрать птичку</div>
+      <div class="branches-grid" id="branchesGrid"></div>
+      <div class="game-actions-row">
+        <button class="secondary-game-btn" onclick="resetCurrentLevel()">Начать уровень заново</button>
+        <button class="restart-btn" onclick="nextBirdLevel()">Следующий уровень →</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      push,
+      onValue,
+      update,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDtl9a9XYgaIIKTzxvkct_kDMOaSb65H30",
+      authDomain: "freegames-bafbc.firebaseapp.com",
+      databaseURL: "https://freegames-bafbc-default-rtdb.firebaseio.com/",
+      projectId: "freegames-bafbc",
+      storageBucket: "freegames-bafbc.firebasestorage.app",
+      messagingSenderId: "79423275039",
+      appId: "1:79423275039:web:6e503c5194e8584240952a",
+      measurementId: "G-703KGR076J"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const reviewsRef = ref(db, "bird_sort_reviews");
+
+    let reviews = [];
+    let selectedStars = 0;
+
+    function formatReviewsWord(n) {
+      const mod10 = n % 10;
+      const mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return `${n} отзыв`;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return `${n} отзыва`;
+      return `${n} отзывов`;
+    }
+
+    function recalculateRatingUI() {
+      const count = reviews.length;
+      const countsByStar = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      let sum = 0;
+
+      reviews.forEach(r => {
+        const s = Math.min(5, Math.max(1, Number(r.stars) || 5));
+        countsByStar[s] += 1;
+        sum += s;
+      });
+
+      const avg = count > 0 ? (sum / count) : 0;
+      const avgFormatted = avg.toFixed(1).replace(".", ",");
+
+      document.getElementById("homeRateNum").textContent = avgFormatted;
+      document.getElementById("topScoreText").textContent = avgFormatted;
+      document.getElementById("bigScoreNum").textContent = avgFormatted;
+
+      const wordStr = formatReviewsWord(count);
+      document.getElementById("topReviewsCount").textContent = wordStr;
+      document.getElementById("exactTotalCount").textContent = wordStr;
+
+      const starSpans = document.querySelectorAll("#overviewStars span");
+      const rounded = Math.round(avg);
+      starSpans.forEach((sp, idx) => {
+        sp.classList.toggle("lit", idx < rounded);
+      });
+
+      [5, 4, 3, 2, 1].forEach(starVal => {
+        const pct = count > 0 ? Math.round((countsByStar[starVal] / count) * 100) : 0;
+        document.getElementById("bar-" + starVal).style.width = pct + "%";
+      });
+    }
+
+    window.selectStar = function (val) {
+      selectedStars = val;
+      document.querySelectorAll(".pick-star").forEach(el => {
+        el.classList.toggle("active", parseInt(el.dataset.val, 10) <= val);
+      });
+      document.getElementById("reviewFormFields").classList.add("open");
+    };
+
+    window.publishReview = async function () {
+      if (selectedStars === 0) return;
+
+      const nameRaw = document.getElementById("revNameInput").value.trim();
+      const textRaw = document.getElementById("revTextInput").value.trim();
+      const author = nameRaw || "Пользователь";
+      const text = textRaw || "Хорошая игра!";
+      const colors = ["#0b57d0", "#1e8e3e", "#d93025", "#e37400", "#8430ce"];
+      const color = colors[reviews.length % colors.length];
+
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+
+      await push(reviewsRef, {
+        author,
+        letter: author.charAt(0).toUpperCase(),
+        color,
+        stars: selectedStars,
+        date: `${dd}.${mm}.${yyyy}`,
+        text,
+        likes: 0,
+        replies: [],
+        createdAt: Date.now()
+      });
+
+      document.getElementById("revNameInput").value = "";
+      document.getElementById("revTextInput").value = "";
+      document.getElementById("reviewFormFields").classList.remove("open");
+      selectedStars = 0;
+      document.querySelectorAll(".pick-star").forEach(el => el.classList.remove("active"));
+    };
+
+    window.voteReview = async function (id, dir) {
+      if (dir !== "up") return;
+      const likesRef = ref(db, `bird_sort_reviews/${id}/likes`);
+      await runTransaction(likesRef, currentLikes => (Number(currentLikes) || 0) + 1);
+    };
+
+    window.toggleReplyBox = function (id) {
+      const form = document.getElementById("reply-form-" + id);
+      if (!form) return;
+      form.classList.toggle("open");
+      const inp = form.querySelector("input");
+      if (inp && form.classList.contains("open")) inp.focus();
+    };
+
+    window.addReply = async function (id) {
+      const form = document.getElementById("reply-form-" + id);
+      const inp = form.querySelector("input");
+      const txt = inp.value.trim();
+      if (!txt) return;
+
+      const item = reviews.find(r => r.id === id);
+      const existingReplies = Array.isArray(item?.replies) ? item.replies : [];
+      existingReplies.push({ author: "Ответ", text: txt });
+
+      await update(ref(db, `bird_sort_reviews/${id}`), {
+        replies: existingReplies
+      });
+      inp.value = "";
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderReviews() {
+      const list = document.getElementById("reviewsList");
+      list.innerHTML = "";
+
+      if (reviews.length === 0) {
+        list.innerHTML = `<div class="empty-reviews-msg">Отзывов пока нет. Нажмите на звёздочку выше, чтобы оставить первый отзыв.</div>`;
+        return;
+      }
+
+      reviews.forEach(rev => {
+        const sCount = Math.min(5, Math.max(1, Number(rev.stars) || 5));
+        const starsStr = "★".repeat(sCount) + "☆".repeat(5 - sCount);
+        const repliesArr = Array.isArray(rev.replies) ? rev.replies : [];
+
+        let repliesHtml = "";
+        if (repliesArr.length > 0) {
+          repliesHtml =
+            `<div class="replies-container">` +
+            repliesArr
+              .map(
+                rep => `
+              <div class="reply-item">
+                <div class="reply-author"><span>${escapeHtml(rep.author || "Ответ")}</span></div>
+                <div>${escapeHtml(rep.text || "")}</div>
+              </div>`
+              )
+              .join("") +
+            `</div>`;
+        }
+
+        const card = document.createElement("div");
+        card.className = "review-card";
+        card.innerHTML = `
+          <div class="rev-head">
+            <div class="rev-user">
+              <div class="rev-avatar" style="background:${escapeHtml(rev.color || "#0b57d0")};">${escapeHtml(rev.letter || "П")}</div>
+              <div class="rev-author-name">${escapeHtml(rev.author)}</div>
+            </div>
+            <div class="rev-dots" title="Ответить" onclick="toggleReplyBox('${rev.id}')">⋮</div>
+          </div>
+
+          <div class="rev-meta-line">
+            <span class="rev-stars">${starsStr}</span>
+            <span class="rev-date">${escapeHtml(rev.date || "")}</span>
+          </div>
+
+          <p class="rev-text">${escapeHtml(rev.text)}</p>
+
+          <div class="rev-footer">
+            <span>Полезен ли этот отзыв?</span>
+            <div class="helpful-actions">
+              <button class="thumb-btn" onclick="voteReview('${rev.id}', 'up')">
+                👍 <span>${Number(rev.likes) || 0}</span>
+              </button>
+              <button class="reply-toggle-btn" onclick="toggleReplyBox('${rev.id}')">Ответить</button>
+            </div>
+          </div>
+
+          ${repliesHtml}
+
+          <div class="reply-form" id="reply-form-${rev.id}">
+            <input type="text" class="input-clean" placeholder="Написать ответ на отзыв...">
+            <button class="submit-review-btn" onclick="addReply('${rev.id}')">Отправить</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    onValue(reviewsRef, snapshot => {
+      const val = snapshot.val();
+      if (!val) {
+        reviews = [];
+      } else {
+        reviews = Object.entries(val).map(([id, data]) => ({ id, ...data }));
+        reviews.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+      recalculateRatingUI();
+      renderReviews();
+    });
+
+    /* Навигация и шрифт */
+    window.toggleFont = function () {
+      document.body.classList.toggle("large-font");
+    };
+
+    function hideViews() {
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("detailView").style.display = "none";
+      document.getElementById("gameView").style.display = "none";
+    }
+
+    window.showHome = function () {
+      hideViews();
+      document.getElementById("homeView").style.display = "block";
+      document.getElementById("homeBtn").style.display = "none";
+      window.scrollTo(0, 0);
+    };
+
+    window.openDetail = function () {
+      hideViews();
+      recalculateRatingUI();
+      renderReviews();
+      document.getElementById("detailView").style.display = "block";
+      document.getElementById("homeBtn").style.display = "inline-block";
+      window.scrollTo(0, 0);
+    };
+
+    window.startGame = function () {
+      hideViews();
+      document.getElementById("gameView").style.display = "block";
+      document.getElementById("homeBtn").style.display = "inline-block";
+      window.scrollTo(0, 0);
+      initBirdSort(birdLevel);
+    };
+
+    /* Игра: Сортировка Птиц 2 Головоломка */
+    const MAX_PER_BRANCH = 3;
+    const birdTypes = ["🐥", "🐦", "🦉", "🐧", "🦆", "🦩"];
+    let birdLevel = 1;
+    let branches = [];
+    let selectedBranch = null;
+
+    function buildBirdLevel(lvl) {
+      const speciesCount = Math.min(3 + Math.floor((lvl - 1) / 2), birdTypes.length);
+      const chosen = birdTypes.slice(0, speciesCount);
+      const pool = [];
+      chosen.forEach(b => {
+        for (let i = 0; i < MAX_PER_BRANCH; i++) pool.push(b);
+      });
+
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      const result = [];
+      for (let s = 0; s < speciesCount; s++) {
+        result.push(pool.slice(s * MAX_PER_BRANCH, (s + 1) * MAX_PER_BRANCH));
+      }
+      result.push([]);
+      result.push([]);
+      return result;
+    }
+
+    function initBirdSort(lvl) {
+      birdLevel = lvl;
+      selectedBranch = null;
+      branches = buildBirdLevel(birdLevel);
+      document.getElementById("levelLabel").textContent = "Уровень " + birdLevel;
+      document.getElementById("birdStatus").textContent = "Нажмите на ветку, чтобы выбрать птичку";
+      renderBranches();
+    }
+
+    window.resetCurrentLevel = function () {
+      initBirdSort(birdLevel);
+    };
+
+    window.nextBirdLevel = function () {
+      initBirdSort(birdLevel + 1);
+    };
+
+    function isBranchCompleted(b) {
+      return b.length === MAX_PER_BRANCH && b.every(x => x === b[0]);
+    }
+
+    function checkAllSorted() {
+      const nonEmpty = branches.filter(b => b.length > 0);
+      return nonEmpty.length > 0 && nonEmpty.every(b => isBranchCompleted(b));
+    }
+
+    function onBranchClick(idx) {
+      if (checkAllSorted()) return;
+
+      if (selectedBranch === null) {
+        if (branches[idx].length === 0) {
+          document.getElementById("birdStatus").textContent = "Эта ветка пустая — выберите ветку с птичкой";
+          return;
+        }
+        selectedBranch = idx;
+        document.getElementById("birdStatus").textContent = "Теперь нажмите на ветку, куда пересадить птичку";
+        renderBranches();
+        return;
+      }
+
+      if (selectedBranch === idx) {
+        selectedBranch = null;
+        document.getElementById("birdStatus").textContent = "Выбор отменён. Нажмите на ветку с птичкой";
+        renderBranches();
+        return;
+      }
+
+      const src = branches[selectedBranch];
+      const dst = branches[idx];
+      const movingBird = src[src.length - 1];
+
+      const canMove =
+        dst.length < MAX_PER_BRANCH &&
+        (dst.length === 0 || dst[dst.length - 1] === movingBird);
+
+      if (!canMove) {
+        document.getElementById("birdStatus").textContent = "Туда пересадить нельзя — выберите ветку пустую или с такой же птичкой";
+        selectedBranch = null;
+        renderBranches();
+        return;
+      }
+
+      while (
+        src.length > 0 &&
+        dst.length < MAX_PER_BRANCH &&
+        src[src.length - 1] === movingBird &&
+        (dst.length === 0 || dst[dst.length - 1] === movingBird)
+      ) {
+        dst.push(src.pop());
+      }
+
+      selectedBranch = null;
+      renderBranches();
+
+      if (checkAllSorted()) {
+        document.getElementById("birdStatus").textContent = "🎉 Отлично! Все птички рассажены по своим веткам!";
+      } else {
+        document.getElementById("birdStatus").textContent = "Птичка пересажена! Продолжайте сортировку";
+      }
+    }
+
+    function renderBranches() {
+      const grid = document.getElementById("branchesGrid");
+      grid.innerHTML = "";
+
+      branches.forEach((b, idx) => {
+        const slot = document.createElement("div");
+        slot.className = "branch-slot";
+        if (selectedBranch === idx) slot.classList.add("selected");
+        if (isBranchCompleted(b)) slot.classList.add("completed");
+        slot.onclick = () => onBranchClick(idx);
+
+        const perchArea = document.createElement("div");
+        perchArea.className = "birds-perch-area";
+
+        b.forEach((birdEmoji, bIdx) => {
+          const span = document.createElement("span");
+          span.className = "bird-item";
+          if (selectedBranch === idx && bIdx === b.length - 1) {
+            span.classList.add("lifted");
+          }
+          span.textContent = birdEmoji;
+          perchArea.appendChild(span);
+        });
+
+        const wood = document.createElement("div");
+        wood.className = "wood-branch";
+
+        slot.appendChild(perchArea);
+        slot.appendChild(wood);
+        grid.appendChild(slot);
+      });
+    }
+  </script>
+</body>
+</html>
