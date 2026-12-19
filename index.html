@@ -582,16 +582,6 @@
       gap: 4px;
     }
 
-    .demo-chip {
-      display: inline-block;
-      font-size: 0.74em;
-      font-weight: 700;
-      color: #0f766e;
-      background: #ccfbf1;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
     .pre-chip {
       display: inline-block;
       font-size: 0.75em;
@@ -660,17 +650,6 @@
       box-shadow: 0 3px 10px rgba(0,0,0,0.08);
     }
 
-    .demo-tag-inline {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 0.8em;
-      font-weight: 700;
-      color: #0f766e;
-      background: #ccfbf1;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
     .detail-stats-row {
       display: flex;
       align-items: center;
@@ -725,7 +704,7 @@
       font-size: 1.05em;
       font-weight: 700;
       cursor: pointer;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .play-big-btn:hover {
@@ -1315,7 +1294,6 @@
           </div>
           <div class="app-label" id="selfcareCardTitle">Уход за собой</div>
           <div class="card-badges">
-            <span class="demo-chip" id="demo-chip-selfcare">Демо версия</span>
             <span class="pre-chip" id="chip-selfcare">Предзаказ</span>
           </div>
         </div>
@@ -1325,9 +1303,7 @@
             <div class="app-icon ico-ny-tree">🎄</div>
           </div>
           <div class="app-label" id="nyTreeCardTitle">Зимняя Ёлочка</div>
-          <div class="card-badges">
-            <span class="pre-chip" id="chip-ny_tree">Предзаказ</span>
-          </div>
+          <div class="app-rate"><span class="star-icon">★</span> <span id="homeNyTreeRateNum">0,0</span></div>
         </div>
 
         <div class="app-card" onclick="openDetail('ny_tea')">
@@ -1458,14 +1434,13 @@
       </div>
     </section>
 
-    <!-- Универсальный экран предзаказа / демо -->
+    <!-- Универсальный экран предзаказа / игр -->
     <section id="detailPreRegView" class="detail-screen">
       <div class="detail-top">
         <div class="detail-icon-box" id="preRegIconBox">🧴</div>
         <div>
           <h2 style="margin:0 0 4px;" id="preRegDetailTitle">Уход за собой</h2>
           <div style="color:var(--blue); font-weight:700; font-size:0.9em;" id="preRegCategory">Симулятор • Предзаказ</div>
-          <span class="demo-tag-inline" id="preRegDemoTag" style="display:none;">Демо версия • 7 день</span>
         </div>
       </div>
 
@@ -1483,12 +1458,12 @@
 
       <a
         class="play-big-btn"
-        id="preRegDemoPlayBtn"
-        href="https://denis2610kak-lgtm.github.io/HelptoDog7Days/"
+        id="preRegPlayBtn"
+        href="https://denis2610kak-lgtm.github.io/Winter-Christmas-Tree/"
         target="_blank"
         rel="noopener noreferrer"
         style="display:none;"
-      >▶ Играть (Демо версия — 7 день)</a>
+      >▶ Играть</a>
 
       <button class="prereg-big-btn" id="preRegActionBtn" onclick="toggleCurrentPreReg()">
         Предзаказ
@@ -1501,6 +1476,55 @@
       <div class="about-block">
         <h3 style="margin:0 0 8px; font-size:1.1em;" id="preRegAboutTitle">Об игре</h3>
         <p style="margin:0; color:var(--muted);" id="preRegAboutDesc"></p>
+      </div>
+
+      <!-- Комментарии и оценки для игры Зимняя Ёлочка -->
+      <div class="reviews-section" id="preRegReviewsSection" style="display:none;">
+        <div class="reviews-header">
+          <h3 id="preRegReviewsTitle">Комментарии и оценки</h3>
+          <span class="db-status-tag">Firebase Realtime DB</span>
+        </div>
+        <p class="reviews-note" id="preRegReviewsNote">
+          Можно написать комментарий и поставить оценку игре
+        </p>
+
+        <div class="rating-overview">
+          <div class="rating-big-col">
+            <div class="rating-huge-num" id="preRegBigScoreNum">0,0</div>
+            <div class="rating-blue-stars" id="preRegOverviewStars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <div class="rating-total-count" id="preRegTotalCount">0 отзывов</div>
+          </div>
+
+          <div class="rating-bars-col">
+            <div class="bar-row"><span class="bar-num">5</span><div class="bar-track"><div class="bar-fill" id="preReg-bar-5"></div></div></div>
+            <div class="bar-row"><span class="bar-num">4</span><div class="bar-track"><div class="bar-fill" id="preReg-bar-4"></div></div></div>
+            <div class="bar-row"><span class="bar-num">3</span><div class="bar-track"><div class="bar-fill" id="preReg-bar-3"></div></div></div>
+            <div class="bar-row"><span class="bar-num">2</span><div class="bar-track"><div class="bar-fill" id="preReg-bar-2"></div></div></div>
+            <div class="bar-row"><span class="bar-num">1</span><div class="bar-track"><div class="bar-fill" id="preReg-bar-1"></div></div></div>
+          </div>
+        </div>
+
+        <div class="rate-box">
+          <div class="rate-box-title" id="preRegRateBoxTitle">Написать комментарий</div>
+          <div class="rate-box-sub" id="preRegRateBoxSub">Выберите звёздочку и оставьте комментарий</div>
+          <div class="star-picker" id="preRegStarPicker">
+            <span class="pick-star" data-val="1" onclick="selectPreRegStar(1)">★</span>
+            <span class="pick-star" data-val="2" onclick="selectPreRegStar(2)">★</span>
+            <span class="pick-star" data-val="3" onclick="selectPreRegStar(3)">★</span>
+            <span class="pick-star" data-val="4" onclick="selectPreRegStar(4)">★</span>
+            <span class="pick-star" data-val="5" onclick="selectPreRegStar(5)">★</span>
+          </div>
+
+          <div class="review-form-fields" id="preRegReviewFormFields">
+            <input type="text" id="preRegRevNameInput" class="input-clean" placeholder="Ваше имя">
+            <textarea id="preRegRevTextInput" class="input-clean" rows="3" placeholder="Напишите комментарий об игре..."></textarea>
+            <button class="submit-review-btn" id="preRegPublishBtn" onclick="publishPreRegReview()">Опубликовать комментарий</button>
+          </div>
+        </div>
+
+        <div class="reviews-list" id="preRegReviewsList"></div>
       </div>
     </section>
   </main>
@@ -1531,6 +1555,7 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
     const reviewsRef = ref(db, "bird_sort_reviews");
+    const nyTreeReviewsRef = ref(db, "winter_tree_reviews");
 
     const PLAYER_KEY_STORAGE = "bird_sort_player_key_v1";
     function getOrCreatePlayerKey() {
@@ -1637,19 +1662,24 @@
       selfcare: {
         icon: "🧴",
         iconClass: "ico-selfcare",
-        demoUrl: "https://denis2610kak-lgtm.github.io/HelptoDog7Days/"
+        hasPlay: false
       },
       ny_tree: {
         icon: "🎄",
-        iconClass: "ico-ny-tree"
+        iconClass: "ico-ny-tree",
+        hasPlay: true,
+        releaseDate: "19 декабря 2026",
+        playUrl: "https://denis2610kak-lgtm.github.io/Winter-Christmas-Tree/"
       },
       ny_tea: {
         icon: "🫖",
-        iconClass: "ico-ny-tea"
+        iconClass: "ico-ny-tea",
+        hasPlay: false
       },
       ny_frost: {
         icon: "❄️",
-        iconClass: "ico-ny-frost"
+        iconClass: "ico-ny-frost",
+        hasPlay: false
       }
     };
 
@@ -1691,29 +1721,36 @@
         playBtn: "▶ Играть",
         aboutTitle: "Об игре",
         aboutDesc: "Рассаживайте птичек по веточкам так, чтобы на каждой ветке оказались одинаковые птицы. Нажмите «Играть», чтобы открыть игру.",
-        demoChip: "Демо версия",
-        demoTagInline: "Демо версия • 7 день",
-        demoPlayBtn: "▶ Играть (Демо версия — 7 день)",
         chipPreReg: "Предзаказ",
         chipPreRegDone: "Предзаказ ✓",
         preRegBtn: "Предзаказ",
         preRegBtnDone: "✓ Предзаказ оформлен (нажмите для отмены)",
         preRegStatMain: "Предзаказ",
         preRegStatSub: "Скоро выход",
+        releaseDateLabel: "Дата",
         preRegAgeSub: "Для всех",
         preRegAboutTitle: "Об игре",
         preRegBannerOff: (name) => `Оформите предзаказ на «${name}», чтобы записаться на выход игры.`,
         preRegBannerOn: (name) => `Предзаказ на «${name}» оформлен!`,
+        nyTreeBanner: (name, date) => `«${name}» • ${date}. Нажмите «Играть», чтобы открыть.`,
+        commentSectionTitle: "Комментарии и оценки",
+        commentSectionNote: "Можно написать комментарий и поставить оценку игре",
+        commentBoxTitle: "Написать комментарий",
+        commentBoxSub: "Выберите звёздочку и оставьте комментарий",
+        commentNamePlaceholder: "Ваше имя",
+        commentTextPlaceholder: "Напишите комментарий об игре...",
+        commentPublishBtn: "Опубликовать комментарий",
+        emptyComments: "Комментариев пока нет. Нажмите на звёздочку выше, чтобы написать первый.",
         games: {
           selfcare: {
             title: "Уход за собой",
-            cat: "Симулятор • Демо версия (7 день) • Предзаказ",
-            desc: "Это Демо версия (7 день) — можно поиграть уже сейчас. Спокойная игра про уход за собой, спа-уход, маски и уютный отдых."
+            cat: "Симулятор • Предзаказ",
+            desc: "Спокойная игра про уход за собой, спа-уход, маски и уютный отдых. Нажмите «Предзаказ», чтобы записаться на выход."
           },
           ny_tree: {
             title: "Зимняя Ёлочка",
-            cat: "Новый год • Предзаказ",
-            desc: "Новогодняя игра: наряжайте ёлочку шариками, звёздочками и огоньками для праздничного настроения."
+            cat: "Новый год • 19 декабря 2026",
+            desc: "«Зимняя Ёлочка» • 19 декабря 2026. Наряжайте ёлочку шариками, звёздочками и огоньками — нажмите «Играть»."
           },
           ny_tea: {
             title: "Новогодний Чай и Пряники",
@@ -1788,29 +1825,36 @@
         playBtn: "▶ Грати",
         aboutTitle: "Про гру",
         aboutDesc: "Розсаджуйте пташок по гілочках так, щоб на кожній гілочці були однакові птахи. Натисніть «Грати», щоб відкрити гру.",
-        demoChip: "Демо версія",
-        demoTagInline: "Демо версія • 7 день",
-        demoPlayBtn: "▶ Грати (Демо версія — 7 день)",
         chipPreReg: "Передзамовлення",
         chipPreRegDone: "Оформлено ✓",
         preRegBtn: "Передзамовлення",
         preRegBtnDone: "✓ Передзамовлення оформлено (натисніть для скасування)",
         preRegStatMain: "Передзаказ",
         preRegStatSub: "Скоро вихід",
+        releaseDateLabel: "Дата",
         preRegAgeSub: "Для всіх",
         preRegAboutTitle: "Про гру",
         preRegBannerOff: (name) => `Оформіть передзамовлення на «${name}», щоб записатися на вихід гри.`,
         preRegBannerOn: (name) => `Передзамовлення на «${name}» оформлено!`,
+        nyTreeBanner: (name, date) => `«${name}» • ${date}. Натисніть «Грати».`,
+        commentSectionTitle: "Коментарі та оцінки",
+        commentSectionNote: "Можна написати коментар та поставити оцінку грі",
+        commentBoxTitle: "Написати коментар",
+        commentBoxSub: "Оберіть зірочку та залиште коментар",
+        commentNamePlaceholder: "Ваше ім'я",
+        commentTextPlaceholder: "Напишіть коментар про гру...",
+        commentPublishBtn: "Опублікувати коментар",
+        emptyComments: "Коментарів поки немає. Натисніть на зірочку вище, щоб написати перший.",
         games: {
           selfcare: {
             title: "Догляд за собою",
-            cat: "Симулятор • Демо версія (7 день) • Передзамовлення",
-            desc: "Це Демо версія (7 день) — можна пограти вже зараз. Спокійна гра про догляд за собою та відпочинок."
+            cat: "Симулятор • Передзамовлення",
+            desc: "Спокійна гра про догляд за собою та відпочинок. Натисніть «Передзамовлення», щоб записатися на вихід."
           },
           ny_tree: {
             title: "Зимова Ялинка",
-            cat: "Новий рік • Передзамовлення",
-            desc: "Новорічна гра: прикрашайте ялинку кульками та вогниками для святкового настрою."
+            cat: "Новий рік • 19 грудня 2026",
+            desc: "«Зимова Ялинка» • 19 грудня 2026. Прикрашайте ялинку кульками та вогниками."
           },
           ny_tea: {
             title: "Новорічний Чай і Пряники",
@@ -1885,29 +1929,36 @@
         playBtn: "▶ Ойнау",
         aboutTitle: "Ойын туралы",
         aboutDesc: "Бірдей құстар бір бұтаққа жиналуы үшін оларды бұтақтарға орналастырыңыз. Ойынды ашу үшін «Ойнау» түймесін басыңыз.",
-        demoChip: "Демо нұсқа",
-        demoTagInline: "Демо нұсқа • 7-күн",
-        demoPlayBtn: "▶ Ойнау (Демо нұсқа — 7-күн)",
         chipPreReg: "Алдын ала",
         chipPreRegDone: "Рәсімделді ✓",
         preRegBtn: "Алдын ала тапсырыс",
         preRegBtnDone: "✓ Алдын ала тапсырыс рәсімделді (бас тарту үшін басыңыз)",
         preRegStatMain: "Алдын ала",
         preRegStatSub: "Жақында шығады",
+        releaseDateLabel: "Күні",
         preRegAgeSub: "Барлығына",
         preRegAboutTitle: "Ойын туралы",
         preRegBannerOff: (name) => `«${name}» ойынына алдын ала тапсырыс беріңіз.`,
         preRegBannerOn: (name) => `«${name}» ойынына алдын ала тапсырыс рәсімделді!`,
+        nyTreeBanner: (name, date) => `«${name}» • ${date}.`,
+        commentSectionTitle: "Пікірлер мен бағалар",
+        commentSectionNote: "Пікір жазып, ойынға баға қоюға болады",
+        commentBoxTitle: "Пікір жазу",
+        commentBoxSub: "Жұлдызшаны таңдап, пікір қалдырыңыз",
+        commentNamePlaceholder: "Атыңыз",
+        commentTextPlaceholder: "Ойын туралы пікір жазыңыз...",
+        commentPublishBtn: "Пікірді жариялау",
+        emptyComments: "Әзірге пікірлер жоқ. Бірінші пікірді қалдырыңыз.",
         games: {
           selfcare: {
             title: "Өзіне күтім жасау",
-            cat: "Симулятор • Демо нұсқа (7-күн) • Алдын ала тапсырыс",
-            desc: "Бұл Демо нұсқа (7-күн) — қазір ойнауға болады. Өзіне күтім жасау мен демалу туралы ойын."
+            cat: "Симулятор • Алдын ала тапсырыс",
+            desc: "Өзіне күтім жасау мен демалу туралы ойын. Шығуына жазылу үшін «Алдын ала тапсырыс» түймесін басыңыз."
           },
           ny_tree: {
             title: "Қысқы Шырша",
-            cat: "Жаңа жыл • Алдын ала тапсырыс",
-            desc: "Жаңа жылдық ойын: шыршаны ойыншықтармен безендіріңіз."
+            cat: "Жаңа жыл • 19 декабря 2026",
+            desc: "«Қысқы Шырша» • 19 декабря 2026. Шыршаны ойыншықтармен безендіріңіз."
           },
           ny_tea: {
             title: "Жаңа жылдық Шай және Пряниктер",
@@ -1977,29 +2028,36 @@
         playBtn: "▶ Play",
         aboutTitle: "About this game",
         aboutDesc: "Sort the birds onto branches so each branch has matching birds. Tap Play to open the game.",
-        demoChip: "Demo version",
-        demoTagInline: "Demo version • Day 7",
-        demoPlayBtn: "▶ Play (Demo version — Day 7)",
         chipPreReg: "Pre-register",
         chipPreRegDone: "Registered ✓",
         preRegBtn: "Pre-register",
         preRegBtnDone: "✓ Pre-registered (tap to cancel)",
         preRegStatMain: "Pre-order",
         preRegStatSub: "Coming soon",
+        releaseDateLabel: "Date",
         preRegAgeSub: "Everyone",
         preRegAboutTitle: "About this game",
         preRegBannerOff: (name) => `Pre-register for "${name}" to get notified at launch.`,
         preRegBannerOn: (name) => `Pre-registered for "${name}"!`,
+        nyTreeBanner: (name, date) => `"${name}" • ${date}. Tap Play to open.`,
+        commentSectionTitle: "Comments and ratings",
+        commentSectionNote: "Write a comment and rate the game",
+        commentBoxTitle: "Write a comment",
+        commentBoxSub: "Pick a star and leave a comment",
+        commentNamePlaceholder: "Your name",
+        commentTextPlaceholder: "Write a comment about the game...",
+        commentPublishBtn: "Post comment",
+        emptyComments: "No comments yet. Tap a star above to leave the first one.",
         games: {
           selfcare: {
             title: "Self-Care",
-            cat: "Simulation • Demo version (Day 7) • Pre-register",
-            desc: "This is the Demo version (Day 7) — playable now. A cozy self-care game with spa moments, masks, and relaxation."
+            cat: "Simulation • Pre-register",
+            desc: "A cozy self-care game with spa moments, masks, and relaxation. Tap Pre-register to save it for launch."
           },
           ny_tree: {
             title: "Winter Christmas Tree",
-            cat: "New Year • Pre-register",
-            desc: "A New Year game: decorate the tree with ornaments and lights for holiday cheer."
+            cat: "New Year • 19 декабря 2026",
+            desc: "Winter Christmas Tree • 19 декабря 2026. Decorate the tree with ornaments and lights — tap Play."
           },
           ny_tea: {
             title: "New Year Tea & Cookies",
@@ -2037,7 +2095,9 @@
     const LANG_KEY = "grandma_market_lang_v1";
     let currentLang = localStorage.getItem(LANG_KEY) || "ru";
     let reviews = [];
+    let nyTreeReviews = [];
     let selectedStars = 0;
+    let selectedPreRegStars = 0;
 
     function t() {
       return i18n[currentLang] || i18n.ru;
@@ -2063,21 +2123,19 @@
 
     function renderPreRegState() {
       const tr = t();
-      const demoChip = document.getElementById("demo-chip-selfcare");
-      if (demoChip) demoChip.textContent = tr.demoChip;
 
       Object.keys(preRegGamesMeta).forEach(id => {
-        const isReg = Boolean(preRegMap[id]);
+        const meta = preRegGamesMeta[id];
+        if (meta.hasPlay) return;
         const chip = document.getElementById("chip-" + id);
-        if (chip) {
-          chip.textContent = isReg ? tr.chipPreRegDone : tr.chipPreReg;
-          chip.classList.toggle("registered", isReg);
-        }
+        if (!chip) return;
+        const isReg = Boolean(preRegMap[id]);
+        chip.textContent = isReg ? tr.chipPreRegDone : tr.chipPreReg;
+        chip.className = isReg ? "pre-chip registered" : "pre-chip";
       });
 
       const meta = preRegGamesMeta[activePreRegGameId] || preRegGamesMeta.selfcare;
       const gInfo = tr.games[activePreRegGameId] || tr.games.selfcare;
-      const isReg = Boolean(preRegMap[activePreRegGameId]);
 
       const iconBox = document.getElementById("preRegIconBox");
       iconBox.textContent = meta.icon;
@@ -2085,32 +2143,39 @@
 
       document.getElementById("preRegDetailTitle").textContent = gInfo.title;
       document.getElementById("preRegCategory").textContent = gInfo.cat;
-      document.getElementById("preRegStatStatus").textContent = tr.preRegStatMain;
-      document.getElementById("preRegStatSub").textContent = tr.preRegStatSub;
       document.getElementById("preRegAgeSub").textContent = tr.preRegAgeSub;
       document.getElementById("preRegAboutTitle").textContent = tr.preRegAboutTitle;
       document.getElementById("preRegAboutDesc").textContent = gInfo.desc;
 
-      const demoTag = document.getElementById("preRegDemoTag");
-      const demoPlayBtn = document.getElementById("preRegDemoPlayBtn");
-      if (meta.demoUrl) {
-        demoTag.textContent = tr.demoTagInline;
-        demoTag.style.display = "inline-block";
-        demoPlayBtn.href = meta.demoUrl;
-        demoPlayBtn.textContent = tr.demoPlayBtn;
-        demoPlayBtn.style.display = "block";
-      } else {
-        demoTag.style.display = "none";
-        demoPlayBtn.style.display = "none";
-      }
-
-      const btn = document.getElementById("preRegActionBtn");
-      btn.textContent = isReg ? tr.preRegBtnDone : tr.preRegBtn;
-      btn.classList.toggle("registered", isReg);
-
+      const playBtn = document.getElementById("preRegPlayBtn");
+      const preRegBtn = document.getElementById("preRegActionBtn");
       const banner = document.getElementById("preRegBanner");
-      banner.textContent = isReg ? tr.preRegBannerOn(gInfo.title) : tr.preRegBannerOff(gInfo.title);
-      banner.classList.toggle("registered", isReg);
+      const commentsSec = document.getElementById("preRegReviewsSection");
+
+      if (meta.hasPlay) {
+        document.getElementById("preRegStatStatus").textContent = tr.releaseDateLabel;
+        document.getElementById("preRegStatSub").textContent = meta.releaseDate;
+        playBtn.href = meta.playUrl;
+        playBtn.textContent = tr.playBtn;
+        playBtn.style.display = "block";
+        preRegBtn.style.display = "none";
+        banner.textContent = tr.nyTreeBanner(gInfo.title, meta.releaseDate);
+        banner.className = "prereg-info-banner registered";
+        commentsSec.style.display = "block";
+        recalculateNyTreeRatingUI();
+        renderNyTreeReviews();
+      } else {
+        const isReg = Boolean(preRegMap[activePreRegGameId]);
+        document.getElementById("preRegStatStatus").textContent = tr.preRegStatMain;
+        document.getElementById("preRegStatSub").textContent = tr.preRegStatSub;
+        playBtn.style.display = "none";
+        preRegBtn.style.display = "block";
+        preRegBtn.textContent = isReg ? tr.preRegBtnDone : tr.preRegBtn;
+        preRegBtn.className = isReg ? "prereg-big-btn registered" : "prereg-big-btn";
+        banner.textContent = isReg ? tr.preRegBannerOn(gInfo.title) : tr.preRegBannerOff(gInfo.title);
+        banner.className = isReg ? "prereg-info-banner registered" : "prereg-info-banner";
+        commentsSec.style.display = "none";
+      }
     }
 
     window.toggleCurrentPreReg = function () {
@@ -2214,6 +2279,14 @@
       document.getElementById("revTextInput").placeholder = tr.textPlaceholder;
       document.getElementById("publishReviewBtn").textContent = tr.publishBtn;
 
+      document.getElementById("preRegReviewsTitle").textContent = tr.commentSectionTitle;
+      document.getElementById("preRegReviewsNote").textContent = tr.commentSectionNote;
+      document.getElementById("preRegRateBoxTitle").textContent = tr.commentBoxTitle;
+      document.getElementById("preRegRateBoxSub").textContent = tr.commentBoxSub;
+      document.getElementById("preRegRevNameInput").placeholder = tr.commentNamePlaceholder;
+      document.getElementById("preRegRevTextInput").placeholder = tr.commentTextPlaceholder;
+      document.getElementById("preRegPublishBtn").textContent = tr.commentPublishBtn;
+
       ["ru", "uk", "kk", "en"].forEach(code => {
         const btn = document.getElementById("langBtn-" + code);
         if (btn) btn.classList.toggle("active", code === currentLang);
@@ -2221,6 +2294,8 @@
 
       recalculateRatingUI();
       renderReviews();
+      recalculateNyTreeRatingUI();
+      renderNyTreeReviews();
     }
 
     window.openLanguageModal = function () {
@@ -2279,12 +2354,52 @@
       });
     }
 
+    function recalculateNyTreeRatingUI() {
+      const tr = t();
+      const count = nyTreeReviews.length;
+      const countsByStar = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      let sum = 0;
+
+      nyTreeReviews.forEach(r => {
+        const s = Math.min(5, Math.max(1, Number(r.stars) || 5));
+        countsByStar[s] += 1;
+        sum += s;
+      });
+
+      const avg = count > 0 ? (sum / count) : 0;
+      const avgFormatted = avg.toFixed(1).replace(".", ",");
+
+      const homeRate = document.getElementById("homeNyTreeRateNum");
+      if (homeRate) homeRate.textContent = avgFormatted;
+      document.getElementById("preRegBigScoreNum").textContent = avgFormatted;
+      document.getElementById("preRegTotalCount").textContent = tr.reviewsWord(count);
+
+      const starSpans = document.querySelectorAll("#preRegOverviewStars span");
+      const rounded = Math.round(avg);
+      starSpans.forEach((sp, idx) => {
+        sp.classList.toggle("lit", idx < rounded);
+      });
+
+      [5, 4, 3, 2, 1].forEach(starVal => {
+        const pct = count > 0 ? Math.round((countsByStar[starVal] / count) * 100) : 0;
+        document.getElementById("preReg-bar-" + starVal).style.width = pct + "%";
+      });
+    }
+
     window.selectStar = function (val) {
       selectedStars = val;
-      document.querySelectorAll(".pick-star").forEach(el => {
+      document.querySelectorAll("#starPicker .pick-star").forEach(el => {
         el.classList.toggle("active", parseInt(el.dataset.val, 10) <= val);
       });
       document.getElementById("reviewFormFields").classList.add("open");
+    };
+
+    window.selectPreRegStar = function (val) {
+      selectedPreRegStars = val;
+      document.querySelectorAll("#preRegStarPicker .pick-star").forEach(el => {
+        el.classList.toggle("active", parseInt(el.dataset.val, 10) <= val);
+      });
+      document.getElementById("preRegReviewFormFields").classList.add("open");
     };
 
     window.publishReview = async function () {
@@ -2321,23 +2436,61 @@
       document.getElementById("revTextInput").value = "";
       document.getElementById("reviewFormFields").classList.remove("open");
       selectedStars = 0;
-      document.querySelectorAll(".pick-star").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll("#starPicker .pick-star").forEach(el => el.classList.remove("active"));
     };
 
-    window.deleteOwnReview = async function (id) {
+    window.publishPreRegReview = async function () {
+      if (selectedPreRegStars === 0) return;
       const tr = t();
-      const target = reviews.find(r => r.id === id);
+
+      const nameRaw = document.getElementById("preRegRevNameInput").value.trim();
+      const textRaw = document.getElementById("preRegRevTextInput").value.trim();
+      const author = nameRaw || tr.defaultAuthor;
+      const text = textRaw || tr.defaultText;
+      const colors = ["#0b57d0", "#1e8e3e", "#d93025", "#e37400", "#8430ce"];
+      const color = colors[nyTreeReviews.length % colors.length];
+
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+
+      await push(nyTreeReviewsRef, {
+        author,
+        authorKey: myPlayerKey,
+        letter: author.charAt(0).toUpperCase(),
+        color,
+        stars: selectedPreRegStars,
+        date: `${dd}.${mm}.${yyyy}`,
+        text,
+        likes: 0,
+        likedBy: {},
+        replies: [],
+        createdAt: Date.now()
+      });
+
+      document.getElementById("preRegRevNameInput").value = "";
+      document.getElementById("preRegRevTextInput").value = "";
+      document.getElementById("preRegReviewFormFields").classList.remove("open");
+      selectedPreRegStars = 0;
+      document.querySelectorAll("#preRegStarPicker .pick-star").forEach(el => el.classList.remove("active"));
+    };
+
+    window.deleteOwnReview = async function (id, dbPath = "bird_sort_reviews") {
+      const tr = t();
+      const pool = dbPath === "winter_tree_reviews" ? nyTreeReviews : reviews;
+      const target = pool.find(r => r.id === id);
       if (!target || !target.authorKey || target.authorKey !== myPlayerKey) {
         alert(tr.cantDeleteOther);
         return;
       }
       if (!confirm(tr.confirmDeleteOwn)) return;
-      await remove(ref(db, `bird_sort_reviews/${id}`));
+      await remove(ref(db, `${dbPath}/${id}`));
     };
 
-    window.voteReview = async function (id, dir) {
+    window.voteReview = async function (id, dir, dbPath = "bird_sort_reviews") {
       if (dir !== "up") return;
-      const reviewNodeRef = ref(db, `bird_sort_reviews/${id}`);
+      const reviewNodeRef = ref(db, `${dbPath}/${id}`);
       await runTransaction(reviewNodeRef, currentData => {
         if (!currentData) return currentData;
         const likedBy = (currentData.likedBy && typeof currentData.likedBy === "object")
@@ -2362,18 +2515,19 @@
       if (inp && form.classList.contains("open")) inp.focus();
     };
 
-    window.addReply = async function (id) {
+    window.addReply = async function (id, dbPath = "bird_sort_reviews") {
       const form = document.getElementById("reply-form-" + id);
       const inp = form.querySelector("input");
       const txt = inp.value.trim();
       if (!txt) return;
 
       const tr = t();
-      const item = reviews.find(r => r.id === id);
+      const pool = dbPath === "winter_tree_reviews" ? nyTreeReviews : reviews;
+      const item = pool.find(r => r.id === id);
       const existingReplies = Array.isArray(item?.replies) ? item.replies : [];
       existingReplies.push({ author: tr.defaultReplyAuthor, text: txt });
 
-      await update(ref(db, `bird_sort_reviews/${id}`), {
+      await update(ref(db, `${dbPath}/${id}`), {
         replies: existingReplies
       });
       inp.value = "";
@@ -2387,17 +2541,17 @@
         .replace(/"/g, "&quot;");
     }
 
-    function renderReviews() {
+    function renderReviewsInto(containerId, items, dbPath, emptyMsg) {
       const tr = t();
-      const list = document.getElementById("reviewsList");
+      const list = document.getElementById(containerId);
       list.innerHTML = "";
 
-      if (reviews.length === 0) {
-        list.innerHTML = `<div class="empty-reviews-msg">${escapeHtml(tr.emptyReviews)}</div>`;
+      if (items.length === 0) {
+        list.innerHTML = `<div class="empty-reviews-msg">${escapeHtml(emptyMsg)}</div>`;
         return;
       }
 
-      reviews.forEach(rev => {
+      items.forEach(rev => {
         const isMine = Boolean(rev.authorKey && rev.authorKey === myPlayerKey);
         const likedByMe = hasPlayerLiked(rev);
         const likesTotal = getLikesCount(rev);
@@ -2422,7 +2576,7 @@
         }
 
         const deleteBtnHtml = isMine
-          ? `<button class="delete-own-btn" onclick="deleteOwnReview('${rev.id}')">${escapeHtml(tr.deleteOwnBtn)}</button>`
+          ? `<button class="delete-own-btn" onclick="deleteOwnReview('${rev.id}', '${dbPath}')">${escapeHtml(tr.deleteOwnBtn)}</button>`
           : "";
 
         const card = document.createElement("div");
@@ -2449,7 +2603,7 @@
           <div class="rev-footer">
             <span>${escapeHtml(tr.helpfulQuestion)}</span>
             <div class="helpful-actions">
-              <button class="thumb-btn ${likedByMe ? "liked" : ""}" onclick="voteReview('${rev.id}', 'up')">
+              <button class="thumb-btn ${likedByMe ? "liked" : ""}" onclick="voteReview('${rev.id}', 'up', '${dbPath}')">
                 👍 <span>${likesTotal}</span>
               </button>
               <button class="reply-toggle-btn" onclick="toggleReplyBox('${rev.id}')">${escapeHtml(tr.replyBtn)}</button>
@@ -2460,11 +2614,19 @@
 
           <div class="reply-form" id="reply-form-${rev.id}">
             <input type="text" class="input-clean" placeholder="${escapeHtml(tr.replyPlaceholder)}">
-            <button class="submit-review-btn" onclick="addReply('${rev.id}')">${escapeHtml(tr.sendReplyBtn)}</button>
+            <button class="submit-review-btn" onclick="addReply('${rev.id}', '${dbPath}')">${escapeHtml(tr.sendReplyBtn)}</button>
           </div>
         `;
         list.appendChild(card);
       });
+    }
+
+    function renderReviews() {
+      renderReviewsInto("reviewsList", reviews, "bird_sort_reviews", t().emptyReviews);
+    }
+
+    function renderNyTreeReviews() {
+      renderReviewsInto("preRegReviewsList", nyTreeReviews, "winter_tree_reviews", t().emptyComments);
     }
 
     onValue(reviewsRef, snapshot => {
@@ -2477,6 +2639,18 @@
       }
       recalculateRatingUI();
       renderReviews();
+    });
+
+    onValue(nyTreeReviewsRef, snapshot => {
+      const val = snapshot.val();
+      if (!val) {
+        nyTreeReviews = [];
+      } else {
+        nyTreeReviews = Object.entries(val).map(([id, data]) => ({ id, ...data }));
+        nyTreeReviews.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+      recalculateNyTreeRatingUI();
+      renderNyTreeReviews();
     });
 
     window.toggleFont = function () {
