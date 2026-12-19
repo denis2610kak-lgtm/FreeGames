@@ -59,7 +59,6 @@
       transition: background 0.25s ease;
     }
 
-    /* Холст падающего снега в новогодней теме */
     #nySnowCanvas {
       position: fixed;
       inset: 0;
@@ -74,7 +73,6 @@
       display: block;
     }
 
-    /* Мягкая гирлянда в новогодней теме */
     .ny-garland {
       display: none;
       justify-content: space-around;
@@ -102,16 +100,8 @@
     .ny-bulb:nth-child(4n+4) { background: #f59e0b; animation-delay: 1.2s; }
 
     @keyframes nyBulbPulse {
-      0%, 100% {
-        opacity: 0.45;
-        transform: scale(0.9);
-        box-shadow: 0 0 2px currentColor;
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.15);
-        box-shadow: 0 0 8px currentColor;
-      }
+      0%, 100% { opacity: 0.45; transform: scale(0.9); box-shadow: 0 0 2px currentColor; }
+      50% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 8px currentColor; }
     }
 
     @keyframes nyFloatLeft {
@@ -125,15 +115,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #nySnowCanvas,
-      .ny-bulb,
-      .ny-tile.tilted-left,
-      .ny-tile.tilted-right {
-        animation: none !important;
-      }
-      #nySnowCanvas {
-        display: none !important;
-      }
+      #nySnowCanvas, .ny-bulb, .ny-tile.tilted-left, .ny-tile.tilted-right { animation: none !important; }
+      #nySnowCanvas { display: none !important; }
     }
 
     .top-bar {
@@ -179,25 +162,13 @@
       cursor: pointer;
     }
 
-    .pill-btn:hover {
-      background: #eceef2;
-    }
+    .pill-btn:hover { background: #eceef2; }
+    .pill-btn.primary { background: var(--green); color: #fff; border-color: var(--green); }
+    .pill-btn.primary:hover { background: var(--green-dark); }
 
-    .pill-btn.primary {
-      background: var(--green);
-      color: #fff;
-      border-color: var(--green);
-    }
-
-    .pill-btn.primary:hover {
-      background: var(--green-dark);
-    }
-
-    /* Модальное окно в стиле скриншота: Тема Новый год */
-    .ny-overlay {
+    .ny-overlay, .lang-overlay {
       position: fixed;
       inset: 0;
-      z-index: 250;
       background: rgba(15, 23, 42, 0.45);
       backdrop-filter: blur(7px);
       display: none;
@@ -206,9 +177,9 @@
       padding: 18px;
     }
 
-    .ny-overlay.open {
-      display: flex;
-    }
+    .ny-overlay { z-index: 250; }
+    .lang-overlay { z-index: 200; background: rgba(17, 24, 39, 0.55); backdrop-filter: blur(4px); }
+    .ny-overlay.open, .lang-overlay.open { display: flex; }
 
     .ny-modal-card {
       position: relative;
@@ -240,19 +211,7 @@
       justify-content: center;
     }
 
-    .ny-close-x:hover {
-      background: #e2e8f0;
-      color: #0f172a;
-    }
-
-    .ny-badge-pair {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
+    .ny-badge-pair { display: inline-flex; gap: 10px; margin-bottom: 14px; }
     .ny-tile {
       width: 64px;
       height: 64px;
@@ -266,961 +225,176 @@
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
     }
 
-    .ny-tile.tilted-left {
-      transform: rotate(-8deg);
-      animation: nyFloatLeft 3.2s ease-in-out infinite;
-    }
-
-    .ny-tile.tilted-right {
-      transform: rotate(8deg);
-      animation: nyFloatRight 3.2s ease-in-out infinite;
-    }
-
-    .ny-modal-title {
-      margin: 0 0 8px;
-      font-size: 1.65em;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #111827;
-    }
-
-    .ny-modal-lead {
-      margin: 0 0 18px;
-      font-size: 0.96em;
-      color: #374151;
-      line-height: 1.45;
-    }
-
-    .ny-perks-list {
-      text-align: left;
-      margin: 0 auto 20px;
-      max-width: 350px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.94em;
-      color: #1f2937;
-    }
-
-    .ny-perk-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .ny-perk-ico {
-      width: 24px;
-      text-align: center;
-      font-size: 1.1em;
-      flex-shrink: 0;
-    }
-
-    .ny-cta-blue-btn {
-      width: 100%;
-      background: #2563eb;
-      color: #ffffff;
-      border: none;
-      border-radius: 14px;
-      padding: 13px 18px;
-      font-size: 1.02em;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .ny-cta-blue-btn:hover {
-      background: #1d4ed8;
-    }
-
-    .ny-secondary-link-btn {
-      margin-top: 10px;
-      background: none;
-      border: none;
-      color: #4b5563;
-      font-size: 0.85em;
-      text-decoration: underline;
-      cursor: pointer;
-      padding: 4px 8px;
-    }
-
-    .ny-footnote {
-      margin-top: 12px;
-      font-size: 0.78em;
-      color: #6b7280;
-      line-height: 1.35;
-    }
-
-    /* Рамка выбора языка при входе */
-    .lang-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(17, 24, 39, 0.55);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .lang-overlay.open {
-      display: flex;
-    }
-
-    .lang-frame {
-      width: 100%;
-      max-width: 440px;
-      background: #ffffff;
-      border: 2px solid var(--border);
-      border-radius: 22px;
-      padding: 24px 20px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
-      text-align: center;
-    }
-
-    .lang-frame h2 {
-      margin: 0 0 8px;
-      font-size: 1.35em;
-    }
-
-    .lang-frame p {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 0.92em;
-    }
-
-    .lang-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .lang-choice-btn {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      font-family: inherit;
-      transition: border-color 0.15s, background 0.15s, transform 0.12s;
-    }
-
-    .lang-choice-btn:hover {
-      border-color: var(--green);
-      background: #f0fdf4;
-      transform: translateY(-1px);
-    }
-
-    .lang-choice-btn.active {
-      border-color: var(--green);
-      background: #e6f4ea;
-    }
-
-    .lang-flag {
-      font-size: 1.6em;
-    }
-
-    .lang-name {
-      font-weight: 700;
-      font-size: 1em;
-      color: var(--text);
-    }
-
-    .lang-sub {
-      font-size: 0.78em;
-      color: var(--muted);
-    }
-
-    .lang-close-row {
-      margin-top: 14px;
-      display: none;
-      justify-content: center;
-    }
-
-    .lang-close-row.visible {
-      display: flex;
-    }
-
-    /* Панель настроек */
-    .settings-panel {
-      display: none;
-      max-width: 780px;
-      margin: 12px auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-    }
-
-    .settings-panel.open {
-      display: block;
-    }
-
-    .settings-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .settings-row:last-child {
-      border-bottom: none;
-    }
-
-    .page-wrap {
-      width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 14px 16px 48px;
-    }
-
-    .shelf {
-      background: var(--bg);
-      padding: 6px 0 18px;
-    }
-
-    .shelf-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 2px 14px;
-    }
-
-    .shelf-title {
-      margin: 0;
-      font-size: 1.25em;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .shelf-arrow {
-      font-size: 1.5em;
-      color: #666;
-      line-height: 1;
-      padding: 0 4px;
-      cursor: pointer;
-    }
-
-    .icon-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(125px, 152px));
-      gap: 18px;
-    }
-
-    .app-card {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      cursor: pointer;
-      min-width: 0;
-      user-select: none;
-    }
-
-    .app-icon-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-    }
-
-    .app-icon {
-      width: 100%;
-      height: 100%;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: clamp(2.4rem, 4vw, 3.4rem);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      border: 1px solid rgba(0, 0, 0, 0.05);
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
-    }
-
-    .app-card:hover .app-icon {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
-    }
-
-    .ico-birds {
-      background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 55%, #86efac 100%);
-    }
-
-    .ico-selfcare {
-      background: linear-gradient(180deg, #fbcfe8 0%, #f5d0fe 55%, #e0e7ff 100%);
-    }
-
-    .ico-ny-tree {
-      background: linear-gradient(180deg, #bbf7d0 0%, #dcfce7 55%, #fef08a 100%);
-    }
-
-    .ico-ny-tea {
-      background: linear-gradient(180deg, #fed7aa 0%, #ffedd5 55%, #fecaca 100%);
-    }
-
-    .ico-ny-frost {
-      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 55%, #ddd6fe 100%);
-    }
-
-    body.ny-theme .ico-birds {
-      background: linear-gradient(180deg, #93c5fd 0%, #e0f2fe 55%, #bbf7d0 100%);
-    }
-
-    body.ny-theme .ico-selfcare {
-      background: linear-gradient(180deg, #f9a8d4 0%, #ede9fe 55%, #dbeafe 100%);
-    }
-
-    .card-badges {
-      margin-top: 4px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .pre-chip {
-      display: inline-block;
-      font-size: 0.75em;
-      font-weight: 700;
-      color: var(--blue);
-      background: #e8f0fe;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .pre-chip.registered {
-      color: #137333;
-      background: #e6f4ea;
-    }
-
-    .app-label {
-      margin-top: 8px;
-      font-size: 0.95em;
-      font-weight: 500;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      width: 100%;
-    }
-
-    .app-rate {
-      margin-top: 3px;
-      font-size: 0.82em;
-      color: #8a8f98;
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      font-weight: 600;
-    }
-
-    .star-icon {
-      color: var(--star);
-      font-size: 0.95em;
-    }
-
-    .detail-screen {
-      display: none;
-      max-width: 780px;
-      margin: 8px auto;
-      background: var(--bg);
-      padding: 8px 4px 30px;
-    }
-
-    .detail-top {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 18px;
-    }
-
-    .detail-icon-box {
-      width: 82px;
-      height: 82px;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.8rem;
-      flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-    }
-
-    .detail-stats-row {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      margin-bottom: 18px;
-      padding: 4px 0;
-      flex-wrap: wrap;
-    }
-
-    .stat-block {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .stat-main {
-      font-size: 1.05em;
-      font-weight: 700;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .blue-star {
-      color: var(--blue);
-    }
-
-    .stat-sub {
-      font-size: 0.8em;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .stat-divider {
-      width: 1px;
-      height: 28px;
-      background: var(--border);
-    }
-
-    .play-big-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      background: var(--green);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 20px;
-      font-size: 1.05em;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 16px;
-    }
-
-    .play-big-btn:hover {
-      background: var(--green-dark);
-    }
-
-    .prereg-big-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: var(--blue);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 20px;
-      font-size: 1.05em;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 10px;
-      transition: background 0.15s;
-    }
-
-    .prereg-big-btn:hover {
-      background: var(--blue-dark);
-    }
-
-    .prereg-big-btn.registered {
-      background: #e6f4ea;
-      color: #137333;
-      border: 1.5px solid #34a853;
-    }
-
-    .prereg-big-btn.registered:hover {
-      background: #d7efe0;
-    }
-
-    .prereg-info-banner {
-      background: #f0f4ff;
-      border: 1px solid #d2e3fc;
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 20px;
-      font-size: 0.88em;
-      color: #1e3a8a;
-    }
-
-    .prereg-info-banner.registered {
-      background: #e6f4ea;
-      border-color: #ceead6;
-      color: #137333;
-    }
-
-    .about-block {
-      margin-bottom: 26px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .reviews-section {
-      margin-top: 8px;
-    }
-
-    .reviews-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .reviews-header h3 {
-      margin: 0;
-      font-size: 1.25em;
-      font-weight: 600;
-    }
-
-    .db-status-tag {
-      font-size: 0.78em;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: #e6f4ea;
-      color: #137333;
-      font-weight: 600;
-    }
-
-    .reviews-note {
-      margin: 0 0 18px;
-      font-size: 0.82em;
-      color: var(--muted);
-    }
-
-    .rating-overview {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      margin-bottom: 22px;
-    }
-
-    .rating-big-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      min-width: 115px;
-    }
-
-    .rating-huge-num {
-      font-size: 3.3em;
-      font-weight: 500;
-      line-height: 1;
-      color: var(--blue);
-      letter-spacing: -1px;
-    }
-
-    .rating-blue-stars {
-      margin-top: 8px;
-      display: flex;
-      gap: 2px;
-      font-size: 1.05em;
-      color: #dadce0;
-    }
-
-    .rating-blue-stars .lit {
-      color: var(--blue);
-    }
-
-    .rating-total-count {
-      margin-top: 6px;
-      font-size: 0.82em;
-      color: var(--muted);
-    }
-
-    .rating-bars-col {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .bar-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.82em;
-      color: var(--text);
-    }
-
-    .bar-num {
-      width: 10px;
-      text-align: right;
-      font-weight: 500;
-    }
-
-    .bar-track {
-      flex: 1;
-      height: 8px;
-      background: #e8eaed;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: var(--blue);
-      border-radius: 999px;
-      width: 0%;
-      transition: width 0.3s ease;
-    }
-
-    .rate-box {
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 22px;
-      background: #fff;
-    }
-
-    .rate-box-title {
-      font-weight: 600;
-      font-size: 1.02em;
-      margin: 0 0 4px;
-    }
-
-    .rate-box-sub {
-      font-size: 0.84em;
-      color: var(--muted);
-      margin: 0 0 12px;
-    }
-
-    .star-picker {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .pick-star {
-      font-size: 2em;
-      color: #dadce0;
-      cursor: pointer;
-      transition: transform 0.1s, color 0.15s;
-      user-select: none;
-    }
-
-    .pick-star.active {
-      color: var(--blue);
-    }
-
-    .pick-star:hover {
-      transform: scale(1.12);
-    }
-
-    .review-form-fields {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .review-form-fields.open {
-      display: flex;
-    }
-
-    .input-clean {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #dadce0;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.95em;
-      outline: none;
-    }
-
-    .input-clean:focus {
-      border-color: var(--blue);
-    }
-
-    .submit-review-btn {
-      align-self: flex-start;
-      background: var(--blue);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 9px 20px;
-      font-weight: 600;
-      font-size: 0.92em;
-      cursor: pointer;
-    }
-
-    .submit-review-btn:hover {
-      background: #1557b0;
-    }
-
-    .reviews-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .empty-reviews-msg {
-      background: var(--card-gray);
-      border-radius: 16px;
-      padding: 18px;
-      color: var(--muted);
-      font-size: 0.92em;
-    }
-
-    .review-card {
-      background: var(--card-gray);
-      border-radius: 20px;
-      padding: 18px;
-    }
-
-    .rev-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-
-    .rev-user {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .rev-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      color: #fff;
-      font-weight: 600;
-      font-size: 1em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .rev-author-name {
-      font-weight: 500;
-      font-size: 0.98em;
-      color: var(--text);
-    }
-
-    .rev-head-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .delete-own-btn {
-      background: #fff;
-      color: var(--red);
-      border: 1px solid #f3c6c2;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.78em;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .delete-own-btn:hover {
-      background: #fce8e6;
-    }
-
-    .rev-dots {
-      color: var(--muted);
-      font-size: 1.2em;
-      padding: 2px 6px;
-      cursor: pointer;
-    }
-
-    .rev-meta-line {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .rev-stars {
-      color: var(--blue);
-      font-size: 0.9em;
-      letter-spacing: 1px;
-    }
-
-    .rev-date {
-      font-size: 0.84em;
-      color: var(--muted);
-    }
-
-    .rev-text {
-      margin: 0 0 14px;
-      color: #202124;
-      font-size: 0.96em;
-      line-height: 1.45;
-    }
-
-    .rev-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.85em;
-      color: var(--muted);
-    }
-
-    .helpful-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .thumb-btn {
-      background: none;
-      border: 1px solid transparent;
-      color: var(--text);
-      font-size: 1em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-weight: 600;
-    }
-
-    .thumb-btn:hover {
-      background: rgba(0, 0, 0, 0.05);
-    }
-
-    .thumb-btn.liked {
-      color: var(--blue);
-      background: rgba(26, 115, 232, 0.12);
-      border-color: rgba(26, 115, 232, 0.35);
-    }
-
-    .reply-toggle-btn {
-      background: none;
-      border: none;
-      color: var(--blue);
-      font-weight: 600;
-      font-size: 0.95em;
-      cursor: pointer;
-      padding: 4px 6px;
-    }
-
-    .replies-container {
-      margin-top: 12px;
-      padding-left: 12px;
-      border-left: 3px solid #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .reply-item {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.9em;
-    }
-
-    .reply-author {
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 3px;
-    }
-
-    .reply-form {
-      display: none;
-      margin-top: 10px;
-      gap: 8px;
-    }
-
-    .reply-form.open {
-      display: flex;
-    }
+    .ny-tile.tilted-left { transform: rotate(-8deg); animation: nyFloatLeft 3.2s ease-in-out infinite; }
+    .ny-tile.tilted-right { transform: rotate(8deg); animation: nyFloatRight 3.2s ease-in-out infinite; }
+    .ny-modal-title { margin: 0 0 8px; font-size: 1.65em; font-weight: 800; color: #111827; }
+    .ny-modal-lead { margin: 0 0 18px; font-size: 0.96em; color: #374151; }
+    .ny-perks-list { text-align: left; margin: 0 auto 20px; max-width: 350px; display: flex; flex-direction: column; gap: 10px; font-size: 0.94em; }
+    .ny-perk-item { display: flex; align-items: center; gap: 10px; }
+    .ny-perk-ico { width: 24px; text-align: center; font-size: 1.1em; flex-shrink: 0; }
+    .ny-cta-blue-btn { width: 100%; background: #2563eb; color: #fff; border: none; border-radius: 14px; padding: 13px 18px; font-size: 1.02em; font-weight: 700; cursor: pointer; }
+    .ny-cta-blue-btn:hover { background: #1d4ed8; }
+    .ny-secondary-link-btn { margin-top: 10px; background: none; border: none; color: #4b5563; font-size: 0.85em; text-decoration: underline; cursor: pointer; padding: 4px 8px; }
+    .ny-footnote { margin-top: 12px; font-size: 0.78em; color: #6b7280; }
+
+    .lang-frame { width: 100%; max-width: 440px; background: #fff; border: 2px solid var(--border); border-radius: 22px; padding: 24px 20px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22); text-align: center; }
+    .lang-frame h2 { margin: 0 0 8px; font-size: 1.35em; }
+    .lang-frame p { margin: 0 0 18px; color: var(--muted); font-size: 0.92em; }
+    .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .lang-choice-btn { background: var(--surface); border: 2px solid var(--border); border-radius: 16px; padding: 14px 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: inherit; }
+    .lang-choice-btn.active { border-color: var(--green); background: #e6f4ea; }
+    .lang-flag { font-size: 1.6em; }
+    .lang-name { font-weight: 700; font-size: 1em; }
+    .lang-sub { font-size: 0.78em; color: var(--muted); }
+    .lang-close-row { margin-top: 14px; display: none; justify-content: center; }
+    .lang-close-row.visible { display: flex; }
+
+    .settings-panel { display: none; max-width: 780px; margin: 12px auto; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+    .settings-panel.open { display: block; }
+    .settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .settings-row:last-child { border-bottom: none; }
+
+    .page-wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 14px 16px 48px; }
+    .shelf { padding: 6px 0 18px; }
+    .shelf-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px 14px; }
+    .shelf-title { margin: 0; font-size: 1.25em; font-weight: 600; }
+    .shelf-arrow { font-size: 1.5em; color: #666; cursor: pointer; }
+
+    .icon-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 152px)); gap: 18px; }
+    .app-card { display: flex; flex-direction: column; align-items: flex-start; cursor: pointer; min-width: 0; user-select: none; }
+    .app-icon-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; }
+    .app-icon { width: 100%; height: 100%; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: clamp(2.4rem, 4vw, 3.4rem); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); border: 1px solid rgba(0, 0, 0, 0.05); transition: transform 0.14s ease, box-shadow 0.14s ease; }
+    .app-card:hover .app-icon { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12); }
+
+    .ico-birds { background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 55%, #86efac 100%); }
+    .ico-selfcare { background: linear-gradient(180deg, #fbcfe8 0%, #f5d0fe 55%, #e0e7ff 100%); }
+    .ico-ny-tree { background: linear-gradient(180deg, #bbf7d0 0%, #dcfce7 55%, #fef08a 100%); }
+    .ico-ny-tea { background: linear-gradient(180deg, #fed7aa 0%, #ffedd5 55%, #fecaca 100%); }
+    .ico-ny-frost { background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 55%, #ddd6fe 100%); }
+
+    body.ny-theme .ico-birds { background: linear-gradient(180deg, #93c5fd 0%, #e0f2fe 55%, #bbf7d0 100%); }
+    body.ny-theme .ico-selfcare { background: linear-gradient(180deg, #f9a8d4 0%, #ede9fe 55%, #dbeafe 100%); }
+
+    .card-badges { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; }
+    .pre-chip { display: inline-block; font-size: 0.75em; font-weight: 700; color: var(--blue); background: #e8f0fe; padding: 2px 8px; border-radius: 999px; }
+    .pre-chip.registered { color: #137333; background: #e6f4ea; }
+    .app-label { margin-top: 8px; font-size: 0.95em; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+    .app-rate { margin-top: 3px; font-size: 0.82em; color: #8a8f98; display: flex; align-items: center; gap: 3px; font-weight: 600; }
+    .star-icon { color: var(--star); }
+
+    .detail-screen { display: none; max-width: 780px; margin: 8px auto; padding: 8px 4px 30px; }
+    .detail-top { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+    .detail-icon-box { width: 82px; height: 82px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.8rem; flex-shrink: 0; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+    .detail-stats-row { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; padding: 4px 0; flex-wrap: wrap; }
+    .stat-block { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .stat-main { font-size: 1.05em; font-weight: 700; display: flex; align-items: center; gap: 3px; }
+    .blue-star { color: var(--blue); }
+    .stat-sub { font-size: 0.8em; color: var(--muted); margin-top: 2px; }
+    .stat-divider { width: 1px; height: 28px; background: var(--border); }
+
+    .play-big-btn { display: block; width: 100%; text-align: center; text-decoration: none; background: var(--green); color: #fff; border: none; border-radius: 999px; padding: 13px 20px; font-size: 1.05em; font-weight: 700; cursor: pointer; margin-bottom: 12px; }
+    .play-big-btn:hover { background: var(--green-dark); }
+
+    .prereg-big-btn { display: block; width: 100%; text-align: center; background: var(--blue); color: #fff; border: none; border-radius: 999px; padding: 13px 20px; font-size: 1.05em; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+    .prereg-big-btn.registered { background: #e6f4ea; color: #137333; border: 1.5px solid #34a853; }
+
+    .prereg-info-banner { background: #f0f4ff; border: 1px solid #d2e3fc; border-radius: 14px; padding: 12px 14px; margin-bottom: 20px; font-size: 0.88em; color: #1e3a8a; }
+    .prereg-info-banner.registered { background: #e6f4ea; border-color: #ceead6; color: #137333; }
+
+    .about-block { margin-bottom: 26px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .reviews-section { margin-top: 8px; }
+    .reviews-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 10px; flex-wrap: wrap; }
+    .reviews-header h3 { margin: 0; font-size: 1.25em; font-weight: 600; }
+    .db-status-tag { font-size: 0.78em; padding: 3px 9px; border-radius: 999px; background: #e6f4ea; color: #137333; font-weight: 600; }
+    .reviews-note { margin: 0 0 18px; font-size: 0.82em; color: var(--muted); }
+
+    .rating-overview { display: flex; align-items: center; gap: 24px; margin-bottom: 22px; }
+    .rating-big-col { display: flex; flex-direction: column; align-items: flex-start; min-width: 115px; }
+    .rating-huge-num { font-size: 3.3em; font-weight: 500; line-height: 1; color: var(--blue); }
+    .rating-blue-stars { margin-top: 8px; display: flex; gap: 2px; font-size: 1.05em; color: #dadce0; }
+    .rating-blue-stars .lit { color: var(--blue); }
+    .rating-total-count { margin-top: 6px; font-size: 0.82em; color: var(--muted); }
+    .rating-bars-col { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+    .bar-row { display: flex; align-items: center; gap: 10px; font-size: 0.82em; }
+    .bar-num { width: 10px; text-align: right; font-weight: 500; }
+    .bar-track { flex: 1; height: 8px; background: #e8eaed; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--blue); border-radius: 999px; width: 0%; transition: width 0.3s ease; }
+
+    .rate-box { border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 22px; background: #fff; }
+    .rate-box-title { font-weight: 600; font-size: 1.02em; margin: 0 0 4px; }
+    .rate-box-sub { font-size: 0.84em; color: var(--muted); margin: 0 0 12px; }
+    .star-picker { display: flex; gap: 10px; margin-bottom: 12px; }
+    .pick-star { font-size: 2em; color: #dadce0; cursor: pointer; user-select: none; }
+    .pick-star.active { color: var(--blue); }
+
+    .review-form-fields { display: none; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .review-form-fields.open { display: flex; }
+    .input-clean { width: 100%; padding: 10px 12px; border: 1px solid #dadce0; border-radius: 10px; font-family: inherit; font-size: 0.95em; outline: none; }
+    .input-clean:focus { border-color: var(--blue); }
+    .submit-review-btn { align-self: flex-start; background: var(--blue); color: #fff; border: none; border-radius: 999px; padding: 9px 20px; font-weight: 600; font-size: 0.92em; cursor: pointer; }
+    .submit-review-btn:hover { background: var(--blue-dark); }
+
+    .reviews-list { display: flex; flex-direction: column; gap: 14px; }
+    .empty-reviews-msg { background: var(--card-gray); border-radius: 16px; padding: 18px; color: var(--muted); font-size: 0.92em; }
+    .review-card { background: var(--card-gray); border-radius: 20px; padding: 18px; }
+    .rev-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
+    .rev-user { display: flex; align-items: center; gap: 12px; }
+    .rev-avatar { width: 36px; height: 36px; border-radius: 50%; color: #fff; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .rev-author-name { font-weight: 500; font-size: 0.98em; }
+    .rev-head-actions { display: flex; align-items: center; gap: 6px; }
+    .delete-own-btn { background: #fff; color: var(--red); border: 1px solid #f3c6c2; border-radius: 999px; padding: 4px 10px; font-size: 0.78em; font-weight: 600; cursor: pointer; }
+    .rev-dots { color: var(--muted); font-size: 1.2em; padding: 2px 6px; cursor: pointer; }
+    .rev-meta-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .rev-stars { color: var(--blue); font-size: 0.9em; letter-spacing: 1px; }
+    .rev-date { font-size: 0.84em; color: var(--muted); }
+    .rev-text { margin: 0 0 14px; color: #202124; font-size: 0.96em; }
+    .rev-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85em; color: var(--muted); }
+    .helpful-actions { display: flex; align-items: center; gap: 14px; }
+    .thumb-btn { background: none; border: 1px solid transparent; color: var(--text); font-size: 1em; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 8px; font-weight: 600; }
+    .thumb-btn.liked { color: var(--blue); background: rgba(26, 115, 232, 0.12); border-color: rgba(26, 115, 232, 0.35); }
+    .reply-toggle-btn { background: none; border: none; color: var(--blue); font-weight: 600; font-size: 0.95em; cursor: pointer; padding: 4px 6px; }
+    .replies-container { margin-top: 12px; padding-left: 12px; border-left: 3px solid #cbd5e1; display: flex; flex-direction: column; gap: 8px; }
+    .reply-item { background: #fff; border-radius: 12px; padding: 10px 12px; font-size: 0.9em; }
+    .reply-author { font-weight: 600; margin-bottom: 3px; }
+    .reply-form { display: none; margin-top: 10px; gap: 8px; }
+    .reply-form.open { display: flex; }
   </style>
 </head>
 <body>
 
   <canvas id="nySnowCanvas" aria-hidden="true"></canvas>
 
-  <!-- Модальное окно «Тема Новый год» при нажатии на «Маркет игр» -->
+  <!-- Модальное окно «Тема Новый год» -->
   <div class="ny-overlay" id="nyModalOverlay" onclick="handleNyBackdropClick(event)">
     <div class="ny-modal-card">
-      <button class="ny-close-x" id="nyCloseBtn" onclick="closeNyModal()" aria-label="Close">✕</button>
-
+      <button class="ny-close-x" onclick="closeNyModal()" aria-label="Close">✕</button>
       <div class="ny-badge-pair">
         <div class="ny-tile tilted-left">🎄</div>
         <div class="ny-tile tilted-right">❄️</div>
       </div>
-
       <h2 class="ny-modal-title" id="nyModalTitle">Тема Новый год</h2>
-      <p class="ny-modal-lead" id="nyModalLead">
-        Праздничное зимнее оформление для маркета. Включите тему и встречайте Новый год с уютом.
-      </p>
-
+      <p class="ny-modal-lead" id="nyModalLead">Праздничное зимнее оформление для маркета. Включите тему и встречайте Новый год с уютом.</p>
       <div class="ny-perks-list">
-        <div class="ny-perk-item">
-          <span class="ny-perk-ico">❄️</span>
-          <span id="nyPerk1">Зимний светлый фон и морозные акценты</span>
-        </div>
-        <div class="ny-perk-item">
-          <span class="ny-perk-ico">🎄</span>
-          <span id="nyPerk2">Новогоднее настроение для всех гостей</span>
-        </div>
-        <div class="ny-perk-item">
-          <span class="ny-perk-ico">✨</span>
-          <span id="nyPerk3">Можно включить или выключить</span>
-        </div>
+        <div class="ny-perk-item"><span class="ny-perk-ico">❄️</span><span id="nyPerk1">Зимний светлый фон и морозные акценты</span></div>
+        <div class="ny-perk-item"><span class="ny-perk-ico">🎄</span><span id="nyPerk2">Новогоднее настроение для всех гостей</span></div>
+        <div class="ny-perk-item"><span class="ny-perk-ico">✨</span><span id="nyPerk3">Можно включить или выключить</span></div>
       </div>
-
-      <button class="ny-cta-blue-btn" id="nyEnableBtn" onclick="enableNewYearTheme()">
-        Включить тему Новый год
-      </button>
-
-      <button class="ny-secondary-link-btn" id="nyDisableBtn" onclick="disableNewYearTheme()">
-        Вернуть обычную тему
-      </button>
-
-      <div class="ny-footnote" id="nyFootnote">
-        Выбор темы сохраняется на этом устройстве. Нажмите ✕, чтобы закрыть окно.
-      </div>
+      <button class="ny-cta-blue-btn" id="nyEnableBtn" onclick="enableNewYearTheme()">Включить тему Новый год</button>
+      <button class="ny-secondary-link-btn" id="nyDisableBtn" onclick="disableNewYearTheme()">Вернуть обычную тему</button>
+      <div class="ny-footnote" id="nyFootnote">Выбор темы сохраняется на этом устройстве. Нажмите ✕, чтобы закрыть окно.</div>
     </div>
   </div>
 
-  <!-- Рамка выбора языка при входе -->
+  <!-- Рамка выбора языка -->
   <div class="lang-overlay" id="langOverlay">
     <div class="lang-frame">
       <h2 id="langModalTitle">Выберите язык</h2>
       <p id="langModalSub">Можно будет поменять в настройках</p>
       <div class="lang-grid">
-        <button class="lang-choice-btn" id="langBtn-ru" onclick="chooseLanguage('ru')">
-          <span class="lang-flag">🇷🇺</span>
-          <span class="lang-name">Русский</span>
-          <span class="lang-sub">По умолчанию</span>
-        </button>
-        <button class="lang-choice-btn" id="langBtn-uk" onclick="chooseLanguage('uk')">
-          <span class="lang-flag">🇺🇦</span>
-          <span class="lang-name">Українська</span>
-          <span class="lang-sub">Українська мова</span>
-        </button>
-        <button class="lang-choice-btn" id="langBtn-kk" onclick="chooseLanguage('kk')">
-          <span class="lang-flag">🇰🇿</span>
-          <span class="lang-name">Қазақша</span>
-          <span class="lang-sub">Қазақ тілі</span>
-        </button>
-        <button class="lang-choice-btn" id="langBtn-en" onclick="chooseLanguage('en')">
-          <span class="lang-flag">🇬🇧</span>
-          <span class="lang-name">English</span>
-          <span class="lang-sub">English language</span>
-        </button>
+        <button class="lang-choice-btn" id="langBtn-ru" onclick="chooseLanguage('ru')"><span class="lang-flag">🇷🇺</span><span class="lang-name">Русский</span><span class="lang-sub">По умолчанию</span></button>
+        <button class="lang-choice-btn" id="langBtn-uk" onclick="chooseLanguage('uk')"><span class="lang-flag">🇺🇦</span><span class="lang-name">Українська</span><span class="lang-sub">Українська мова</span></button>
+        <button class="lang-choice-btn" id="langBtn-kk" onclick="chooseLanguage('kk')"><span class="lang-flag">🇰🇿</span><span class="lang-name">Қазақша</span><span class="lang-sub">Қазақ тілі</span></button>
+        <button class="lang-choice-btn" id="langBtn-en" onclick="chooseLanguage('en')"><span class="lang-flag">🇬🇧</span><span class="lang-name">English</span><span class="lang-sub">English language</span></button>
       </div>
       <div class="lang-close-row" id="langCloseRow">
         <button class="pill-btn" id="langCloseBtn" onclick="closeLanguageModal()">Закрыть</button>
@@ -1247,7 +421,6 @@
   </div>
 
   <main class="page-wrap">
-    <!-- Настройки (смена языка, темы и шрифта) -->
     <section id="settingsPanel" class="settings-panel">
       <div class="settings-row">
         <div>
@@ -1272,69 +445,22 @@
       </div>
     </section>
 
-    <!-- Главный экран маркета -->
+    <!-- Главный экран (генерируется из GAMES) -->
     <section id="homeView" class="shelf">
       <div class="shelf-head">
         <h1 class="shelf-title" id="recommendTitle">Рекомендовать</h1>
         <span class="shelf-arrow" onclick="openDetail('birds')" title="Открыть">›</span>
       </div>
-
-      <div class="icon-row">
-        <div class="app-card" onclick="openDetail('birds')">
-          <div class="app-icon-wrap">
-            <div class="app-icon ico-birds">🐦</div>
-          </div>
-          <div class="app-label" id="gameCardTitle">Сортировка Птиц 2 Головоломка</div>
-          <div class="app-rate"><span class="star-icon">★</span> <span id="homeRateNum">0,0</span></div>
-        </div>
-
-        <div class="app-card" onclick="openDetail('selfcare')">
-          <div class="app-icon-wrap">
-            <div class="app-icon ico-selfcare">🧴</div>
-          </div>
-          <div class="app-label" id="selfcareCardTitle">Уход за собой</div>
-          <div class="card-badges">
-            <span class="pre-chip" id="chip-selfcare">Предзаказ</span>
-          </div>
-        </div>
-
-        <div class="app-card" onclick="openDetail('ny_tree')">
-          <div class="app-icon-wrap">
-            <div class="app-icon ico-ny-tree">🎄</div>
-          </div>
-          <div class="app-label" id="nyTreeCardTitle">Зимняя Ёлочка</div>
-          <div class="app-rate"><span class="star-icon">★</span> <span id="homeNyTreeRateNum">0,0</span></div>
-        </div>
-
-        <div class="app-card" onclick="openDetail('ny_tea')">
-          <div class="app-icon-wrap">
-            <div class="app-icon ico-ny-tea">🫖</div>
-          </div>
-          <div class="app-label" id="nyTeaCardTitle">Новогодний Чай и Пряники</div>
-          <div class="card-badges">
-            <span class="pre-chip" id="chip-ny_tea">Предзаказ</span>
-          </div>
-        </div>
-
-        <div class="app-card" onclick="openDetail('ny_frost')">
-          <div class="app-icon-wrap">
-            <div class="app-icon ico-ny-frost">❄️</div>
-          </div>
-          <div class="app-label" id="nyFrostCardTitle">Снежные Узоры</div>
-          <div class="card-badges">
-            <span class="pre-chip" id="chip-ny_frost">Предзаказ</span>
-          </div>
-        </div>
-      </div>
+      <div class="icon-row" id="gamesGrid"></div>
     </section>
 
-    <!-- Карточка игры: Сортировка Птиц 2 Головоломка -->
-    <section id="detailBirdsView" class="detail-screen">
+    <!-- Единый экран карточки любой игры -->
+    <section id="detailView" class="detail-screen">
       <div class="detail-top">
-        <div class="detail-icon-box ico-birds">🐦</div>
+        <div class="detail-icon-box" id="detailIconBox">🐦</div>
         <div>
-          <h2 style="margin:0 0 4px;" id="detailGameTitle">Сортировка Птиц 2 Головоломка</h2>
-          <div style="color:var(--green); font-weight:600; font-size:0.9em;" id="detailCategory">Головоломка • Семейная коллекция</div>
+          <h2 style="margin:0 0 4px;" id="detailTitle"></h2>
+          <div style="color:var(--green); font-weight:600; font-size:0.9em;" id="detailCategory"></div>
         </div>
       </div>
 
@@ -1348,36 +474,28 @@
           <div class="stat-main">0+</div>
           <div class="stat-sub" id="forEveryoneLabel">Для всех</div>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat-block">
-          <div class="stat-main" id="webBadgeMain">Онлайн</div>
-          <div class="stat-sub" id="webBadgeSub">Открыть игру</div>
+        <div class="stat-divider" id="extraStatDivider"></div>
+        <div class="stat-block" id="extraStatBlock">
+          <div class="stat-main" id="extraStatMain">Онлайн</div>
+          <div class="stat-sub" id="extraStatSub">Открыть игру</div>
         </div>
       </div>
 
-      <a
-        class="play-big-btn"
-        id="playExternalBtn"
-        href="https://denis2610kak-lgtm.github.io/Bird-Sort-2-color-puzzle/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >▶ Играть</a>
+      <a class="play-big-btn" id="playBtn" target="_blank" rel="noopener noreferrer" style="display:none;">▶ Играть</a>
+      <button class="prereg-big-btn" id="preRegBtn" onclick="toggleActivePreReg()" style="display:none;">Предзаказ</button>
+      <div class="prereg-info-banner" id="preRegBanner" style="display:none;"></div>
 
       <div class="about-block">
         <h3 style="margin:0 0 8px; font-size:1.1em;" id="aboutTitle">Об игре</h3>
-        <p style="margin:0; color:var(--muted);" id="aboutDesc">
-          Рассаживайте птичек по веточкам так, чтобы на каждой ветке оказались одинаковые птицы. Нажмите «Играть», чтобы открыть игру.
-        </p>
+        <p style="margin:0; color:var(--muted);" id="aboutDesc"></p>
       </div>
 
       <div class="reviews-section">
         <div class="reviews-header">
           <h3 id="reviewsSectionTitle">Оценки и отзывы</h3>
-          <span class="db-status-tag" id="dbStatusTag">Firebase Realtime DB</span>
+          <span class="db-status-tag">Firebase Realtime DB</span>
         </div>
-        <p class="reviews-note" id="reviewsNoteText">
-          Средняя оценка и счётчик формируются только из реальных отзывов пользователей
-        </p>
+        <p class="reviews-note" id="reviewsNoteText">Средняя оценка и счётчик формируются только из реальных отзывов пользователей</p>
 
         <div class="rating-overview">
           <div class="rating-big-col">
@@ -1389,26 +507,11 @@
           </div>
 
           <div class="rating-bars-col">
-            <div class="bar-row">
-              <span class="bar-num">5</span>
-              <div class="bar-track"><div class="bar-fill" id="bar-5"></div></div>
-            </div>
-            <div class="bar-row">
-              <span class="bar-num">4</span>
-              <div class="bar-track"><div class="bar-fill" id="bar-4"></div></div>
-            </div>
-            <div class="bar-row">
-              <span class="bar-num">3</span>
-              <div class="bar-track"><div class="bar-fill" id="bar-3"></div></div>
-            </div>
-            <div class="bar-row">
-              <span class="bar-num">2</span>
-              <div class="bar-track"><div class="bar-fill" id="bar-2"></div></div>
-            </div>
-            <div class="bar-row">
-              <span class="bar-num">1</span>
-              <div class="bar-track"><div class="bar-fill" id="bar-1"></div></div>
-            </div>
+            <div class="bar-row"><span class="bar-num">5</span><div class="bar-track"><div class="bar-fill" id="bar-5"></div></div></div>
+            <div class="bar-row"><span class="bar-num">4</span><div class="bar-track"><div class="bar-fill" id="bar-4"></div></div></div>
+            <div class="bar-row"><span class="bar-num">3</span><div class="bar-track"><div class="bar-fill" id="bar-3"></div></div></div>
+            <div class="bar-row"><span class="bar-num">2</span><div class="bar-track"><div class="bar-fill" id="bar-2"></div></div></div>
+            <div class="bar-row"><span class="bar-num">1</span><div class="bar-track"><div class="bar-fill" id="bar-1"></div></div></div>
           </div>
         </div>
 
@@ -1431,100 +534,6 @@
         </div>
 
         <div class="reviews-list" id="reviewsList"></div>
-      </div>
-    </section>
-
-    <!-- Универсальный экран предзаказа / игр -->
-    <section id="detailPreRegView" class="detail-screen">
-      <div class="detail-top">
-        <div class="detail-icon-box" id="preRegIconBox">🧴</div>
-        <div>
-          <h2 style="margin:0 0 4px;" id="preRegDetailTitle">Уход за собой</h2>
-          <div style="color:var(--blue); font-weight:700; font-size:0.9em;" id="preRegCategory">Симулятор • Предзаказ</div>
-        </div>
-      </div>
-
-      <div class="detail-stats-row">
-        <div class="stat-block">
-          <div class="stat-main" id="preRegStatStatus">Предзаказ</div>
-          <div class="stat-sub" id="preRegStatSub">Скоро выход</div>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-block">
-          <div class="stat-main">0+</div>
-          <div class="stat-sub" id="preRegAgeSub">Для всех</div>
-        </div>
-      </div>
-
-      <a
-        class="play-big-btn"
-        id="preRegPlayBtn"
-        href="https://denis2610kak-lgtm.github.io/Winter-Christmas-Tree/"
-        target="_blank"
-        rel="noopener noreferrer"
-        style="display:none;"
-      >▶ Играть</a>
-
-      <button class="prereg-big-btn" id="preRegActionBtn" onclick="toggleCurrentPreReg()">
-        Предзаказ
-      </button>
-
-      <div class="prereg-info-banner" id="preRegBanner">
-        Оформите предзаказ, чтобы записаться на выход игры.
-      </div>
-
-      <div class="about-block">
-        <h3 style="margin:0 0 8px; font-size:1.1em;" id="preRegAboutTitle">Об игре</h3>
-        <p style="margin:0; color:var(--muted);" id="preRegAboutDesc"></p>
-      </div>
-
-      <!-- Комментарии и оценки для игры Зимняя Ёлочка -->
-      <div class="reviews-section" id="preRegReviewsSection" style="display:none;">
-        <div class="reviews-header">
-          <h3 id="preRegReviewsTitle">Комментарии и оценки</h3>
-          <span class="db-status-tag">Firebase Realtime DB</span>
-        </div>
-        <p class="reviews-note" id="preRegReviewsNote">
-          Можно написать комментарий и поставить оценку игре
-        </p>
-
-        <div class="rating-overview">
-          <div class="rating-big-col">
-            <div class="rating-huge-num" id="preRegBigScoreNum">0,0</div>
-            <div class="rating-blue-stars" id="preRegOverviewStars">
-              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-            </div>
-            <div class="rating-total-count" id="preRegTotalCount">0 отзывов</div>
-          </div>
-
-          <div class="rating-bars-col">
-            <div class="bar-row"><span class="bar-num">5</span><div class="bar-track"><div class="bar-fill" id="preReg-bar-5"></div></div></div>
-            <div class="bar-row"><span class="bar-num">4</span><div class="bar-track"><div class="bar-fill" id="preReg-bar-4"></div></div></div>
-            <div class="bar-row"><span class="bar-num">3</span><div class="bar-track"><div class="bar-fill" id="preReg-bar-3"></div></div></div>
-            <div class="bar-row"><span class="bar-num">2</span><div class="bar-track"><div class="bar-fill" id="preReg-bar-2"></div></div></div>
-            <div class="bar-row"><span class="bar-num">1</span><div class="bar-track"><div class="bar-fill" id="preReg-bar-1"></div></div></div>
-          </div>
-        </div>
-
-        <div class="rate-box">
-          <div class="rate-box-title" id="preRegRateBoxTitle">Написать комментарий</div>
-          <div class="rate-box-sub" id="preRegRateBoxSub">Выберите звёздочку и оставьте комментарий</div>
-          <div class="star-picker" id="preRegStarPicker">
-            <span class="pick-star" data-val="1" onclick="selectPreRegStar(1)">★</span>
-            <span class="pick-star" data-val="2" onclick="selectPreRegStar(2)">★</span>
-            <span class="pick-star" data-val="3" onclick="selectPreRegStar(3)">★</span>
-            <span class="pick-star" data-val="4" onclick="selectPreRegStar(4)">★</span>
-            <span class="pick-star" data-val="5" onclick="selectPreRegStar(5)">★</span>
-          </div>
-
-          <div class="review-form-fields" id="preRegReviewFormFields">
-            <input type="text" id="preRegRevNameInput" class="input-clean" placeholder="Ваше имя">
-            <textarea id="preRegRevTextInput" class="input-clean" rows="3" placeholder="Напишите комментарий об игре..."></textarea>
-            <button class="submit-review-btn" id="preRegPublishBtn" onclick="publishPreRegReview()">Опубликовать комментарий</button>
-          </div>
-        </div>
-
-        <div class="reviews-list" id="preRegReviewsList"></div>
       </div>
     </section>
   </main>
@@ -1554,8 +563,53 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
-    const reviewsRef = ref(db, "bird_sort_reviews");
-    const nyTreeReviewsRef = ref(db, "winter_tree_reviews");
+
+    // Единый массив игр (добавляйте новые игры сюда с уникальным id)
+    const GAMES = [
+      {
+        id: "birds",
+        icon: "🐦",
+        iconClass: "ico-birds",
+        playUrl: "https://denis2610kak-lgtm.github.io/Bird-Sort-2-color-puzzle/",
+        preOrder: false,
+        showOnHomeRating: true
+      },
+      {
+        id: "selfcare",
+        icon: "🧴",
+        iconClass: "ico-selfcare",
+        playUrl: "",
+        preOrder: true,
+        showOnHomeRating: false
+      },
+      {
+        id: "ny_tree",
+        icon: "🎄",
+        iconClass: "ico-ny-tree",
+        playUrl: "https://denis2610kak-lgtm.github.io/Winter-Christmas-Tree/",
+        releaseDate: "19 декабря 2026",
+        preOrder: false,
+        showOnHomeRating: true
+      },
+      {
+        id: "ny_tea",
+        icon: "🫖",
+        iconClass: "ico-ny-tea",
+        playUrl: "",
+        preOrder: true,
+        showOnHomeRating: false
+      },
+      {
+        id: "ny_frost",
+        icon: "❄️",
+        iconClass: "ico-ny-frost",
+        playUrl: "",
+        preOrder: true,
+        showOnHomeRating: false
+      }
+    ];
+
+    const GAMES_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
 
     const PLAYER_KEY_STORAGE = "bird_sort_player_key_v1";
     function getOrCreatePlayerKey() {
@@ -1571,7 +625,180 @@
     const THEME_KEY = "grandma_market_ny_theme_v1";
     let isNewYearTheme = localStorage.getItem(THEME_KEY) === "1";
 
-    /* Анимация снегопада при включённой теме «Новый год» */
+    const PREREG_MAP_KEY = "market_prereg_games_v1";
+    let preRegMap = {};
+    try {
+      preRegMap = JSON.parse(localStorage.getItem(PREREG_MAP_KEY) || "{}");
+    } catch {
+      preRegMap = {};
+    }
+
+    const LANG_KEY = "grandma_market_lang_v1";
+    let currentLang = localStorage.getItem(LANG_KEY) || "ru";
+
+    let activeGameId = "birds";
+    let selectedStars = 0;
+    let reviewsByGame = {};
+    let activeDetailUnsub = null;
+    const homeUnsubs = new Map();
+
+    const i18n = {
+      ru: {
+        htmlLang: "ru", title: "Маркет игр", brand: "Маркет игр",
+        settingsBtn: "⚙ Настройки", fontBtn: "Аа Крупнее", backBtn: "← Назад",
+        nyModalTitle: "Тема Новый год", nyModalLead: "Праздничное зимнее оформление для маркета. Включите тему и встречайте Новый год с уютом.",
+        nyPerk1: "Зимний светлый фон и морозные акценты", nyPerk2: "Новогоднее настроение для всех гостей", nyPerk3: "Можно включить или выключить",
+        nyEnableBtn: "Включить тему Новый год", nyDisableBtn: "Вернуть обычную тему", nyFootnote: "Выбор темы сохраняется на этом устройстве. Нажмите ✕, чтобы закрыть окно.",
+        setThemeTitle: "Тема Новый год", setThemeOn: "Включена тема «Новый год»", setThemeOff: "Обычная тема", setThemeBtn: "🎄 Тема Новый год",
+        langModalTitle: "Выберите язык", langModalSub: "Можно будет поменять в настройках", closeBtn: "Закрыть",
+        setLangTitle: "Язык интерфейса", setLangCurrentPrefix: "Текущий: ", langDisplayName: "Русский", changeLangBtn: "Сменить язык",
+        setFontTitle: "Размер шрифта", setFontDesc: "Крупный текст для удобного чтения", recommend: "Рекомендовать",
+        forEveryone: "Для всех", webBadgeMain: "Онлайн", webBadgeSub: "Открыть игру", playBtn: "▶ Играть",
+        aboutTitle: "Об игре", chipPreReg: "Предзаказ", chipPreRegDone: "Предзаказ ✓",
+        preRegBtn: "Предзаказ", preRegBtnDone: "✓ Предзаказ оформлен (нажмите для отмены)",
+        preRegBannerOff: (name) => `Оформите предзаказ на «${name}», чтобы записаться на выход игры.`,
+        preRegBannerOn: (name) => `Предзаказ на «${name}» оформлен!`,
+        releaseDateLabel: "Дата",
+        games: {
+          birds: { title: "Сортировка Птиц 2 Головоломка", cat: "Головоломка • Семейная коллекция", desc: "Рассаживайте птичек по веточкам так, чтобы на каждой ветке оказались одинаковые птицы. Нажмите «Играть», чтобы открыть игру." },
+          selfcare: { title: "Уход за собой", cat: "Симулятор • Предзаказ", desc: "Спокойная игра про уход за собой, спа-уход, маски и уютный отдых. Нажмите «Предзаказ», чтобы записаться на выход." },
+          ny_tree: { title: "Зимняя Ёлочка", cat: "Новый год • 19 декабря 2026", desc: "«Зимняя Ёлочка» • 19 декабря 2026. Наряжайте ёлочку шариками, звёздочками и огоньками — нажмите «Играть»." },
+          ny_tea: { title: "Новогодний Чай и Пряники", cat: "Новый год • Предзаказ", desc: "Тёплая новогодняя игра: заваривайте ароматный чай, раскладывайте пряники и мандарины на праздничном столе." },
+          ny_frost: { title: "Снежные Узоры", cat: "Новый год • Предзаказ", desc: "Спокойная новогодняя игра: украшайте зимние открытки снежинками и гирляндами в удобном темпе." }
+        },
+        reviewsTitle: "Оценки и отзывы", reviewsNote: "Средняя оценка и счётчик формируются только из реальных отзывов пользователей",
+        rateTitle: "Оцените игру", rateSub: "Нажмите на звёздочку и напишите отзыв", namePlaceholder: "Ваше имя",
+        textPlaceholder: "Напишите ваш отзыв об игре...", publishBtn: "Опубликовать отзыв",
+        emptyReviews: "Отзывов пока нет. Нажмите на звёздочку выше, чтобы оставить первый отзыв.",
+        helpfulQuestion: "Полезен ли этот отзыв?", replyBtn: "Ответить", deleteOwnBtn: "Удалить",
+        confirmDeleteOwn: "Удалить ваш отзыв?", cantDeleteOther: "Удалить можно только свой отзыв.",
+        replyPlaceholder: "Написать ответ на отзыв...", sendReplyBtn: "Отправить",
+        defaultAuthor: "Пользователь", defaultText: "Хорошая игра!", defaultReplyAuthor: "Ответ",
+        reviewsWord: (n) => {
+          const m10 = n % 10, m100 = n % 100;
+          if (m10 === 1 && m100 !== 11) return `${n} отзыв`;
+          if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return `${n} отзыва`;
+          return `${n} отзывов`;
+        }
+      },
+      uk: {
+        htmlLang: "uk", title: "Маркет ігор", brand: "Маркет ігор",
+        settingsBtn: "⚙ Налаштування", fontBtn: "Аа Більший", backBtn: "← Назад",
+        nyModalTitle: "Тема Новий рік", nyModalLead: "Святкове зимове оформлення для маркету. Увімкніть тему та зустрічайте Новий рік затишно.",
+        nyPerk1: "Зимовий світлий фон і морозні акценти", nyPerk2: "Новорічний настрій для всіх гостей", nyPerk3: "Можна ввімкнути або вимкнути",
+        nyEnableBtn: "Увімкнути тему Новий рік", nyDisableBtn: "Повернути звичайну тему", nyFootnote: "Вибір теми зберігається на цьому пристрої.",
+        setThemeTitle: "Тема Новий рік", setThemeOn: "Увімкнено тему «Новий рік»", setThemeOff: "Звичайна тема", setThemeBtn: "🎄 Тема Новий рік",
+        langModalTitle: "Оберіть мову", langModalSub: "Можна змінити пізніше в налаштуваннях", closeBtn: "Закрити",
+        setLangTitle: "Мова інтерфейсу", setLangCurrentPrefix: "Поточна: ", langDisplayName: "Українська", changeLangBtn: "Змінити мову",
+        setFontTitle: "Розмір шрифту", setFontDesc: "Великий текст для зручного читання", recommend: "Рекомендуємо",
+        forEveryone: "Для всіх", webBadgeMain: "Онлайн", webBadgeSub: "Відкрити гру", playBtn: "▶ Грати",
+        aboutTitle: "Про гру", chipPreReg: "Передзамовлення", chipPreRegDone: "Оформлено ✓",
+        preRegBtn: "Передзамовлення", preRegBtnDone: "✓ Передзамовлення оформлено",
+        preRegBannerOff: (name) => `Оформіть передзамовлення на «${name}».`, preRegBannerOn: (name) => `Передзамовлення на «${name}» оформлено!`,
+        releaseDateLabel: "Дата",
+        games: {
+          birds: { title: "Сортування Птахів 2 Головоломка", cat: "Головоломка • Сімейна колекція", desc: "Розсаджуйте пташок по гілочках так, щоб на кожній гілочці були однакові птахи." },
+          selfcare: { title: "Догляд за собою", cat: "Симулятор • Передзамовлення", desc: "Спокійна гра про догляд за собою та відпочинок." },
+          ny_tree: { title: "Зимова Ялинка", cat: "Новий рік • 19 грудня 2026", desc: "«Зимова Ялинка» • 19 грудня 2026." },
+          ny_tea: { title: "Новорічний Чай і Пряники", cat: "Новий рік • Передзамовлення", desc: "Затишна новорічна гра: ароматний чай та пряники." },
+          ny_frost: { title: "Снігові Візерунки", cat: "Новий рік • Передзамовлення", desc: "Спокійна новорічна гра: зимові листівки та сніжинки." }
+        },
+        reviewsTitle: "Оцінки та відгуки", reviewsNote: "Середня оцінка формується лише з реальних відгуків",
+        rateTitle: "Оцініть гру", rateSub: "Натисніть на зірочку та напишіть відгук", namePlaceholder: "Ваше ім'я",
+        textPlaceholder: "Напишіть ваш відгук...", publishBtn: "Опублікувати відгук",
+        emptyReviews: "Відгуків поки немає.", helpfulQuestion: "Чи корисний цей відгук?", replyBtn: "Відповісти", deleteOwnBtn: "Видалити",
+        confirmDeleteOwn: "Видалити ваш відгук?", cantDeleteOther: "Видалити можна лише свій відгук.",
+        replyPlaceholder: "Написати відповідь...", sendReplyBtn: "Надіслати",
+        defaultAuthor: "Користувач", defaultText: "Гарна гра!", defaultReplyAuthor: "Відповідь",
+        reviewsWord: (n) => `${n} відгуків`
+      },
+      kk: {
+        htmlLang: "kk", title: "Ойындар маркеті", brand: "Ойындар маркеті",
+        settingsBtn: "⚙ Баптаулар", fontBtn: "Аа Үлкенірек", backBtn: "← Артқа",
+        nyModalTitle: "Жаңа жыл тақырыбы", nyModalLead: "Маркетке арналған мерекелік қысқы безендіру.",
+        nyPerk1: "Қысқы ашық фон", nyPerk2: "Мерекелік көңіл күй", nyPerk3: "Қосуға немесе өшіруге болады",
+        nyEnableBtn: "Жаңа жыл тақырыбын қосу", nyDisableBtn: "Қалыпты тақырыпқа оралу", nyFootnote: "Таңдау осы құрылғыда сақталады.",
+        setThemeTitle: "Жаңа жыл тақырыбы", setThemeOn: "«Жаңа жыл» қосулы", setThemeOff: "Қалыпты тақырып", setThemeBtn: "🎄 Жаңа жыл тақырыбы",
+        langModalTitle: "Тілді таңдаңыз", langModalSub: "Кейін баптаулардан өзгертуге болады", closeBtn: "Жабу",
+        setLangTitle: "Интерфейс тілі", setLangCurrentPrefix: "Ағымдағы: ", langDisplayName: "Қазақша", changeLangBtn: "Тілді өзгерту",
+        setFontTitle: "Қаріп өлшемі", setFontDesc: "Ірі мәтін", recommend: "Ұсынылатындар",
+        forEveryone: "Барлығына", webBadgeMain: "Онлайн", webBadgeSub: "Ойынды ашу", playBtn: "▶ Ойнау",
+        aboutTitle: "Ойын туралы", chipPreReg: "Алдын ала", chipPreRegDone: "Рәсімделді ✓",
+        preRegBtn: "Алдын ала тапсырыс", preRegBtnDone: "✓ Рәсімделді",
+        preRegBannerOff: (name) => `«${name}» ойынына алдын ала тапсырыс беріңіз.`, preRegBannerOn: (name) => `Рәсімделді!`,
+        releaseDateLabel: "Күні",
+        games: {
+          birds: { title: "Құстарды Сұрыптау 2 Басқатырғыш", cat: "Басқатырғыш", desc: "Құстарды бұтақтарға сұрыптаңыз." },
+          selfcare: { title: "Өзіне күтім жасау", cat: "Симулятор", desc: "Өзіне күтім жасау ойыны." },
+          ny_tree: { title: "Қысқы Шырша", cat: "Жаңа жыл • 19 декабря 2026", desc: "«Қысқы Шырша» • 19 декабря 2026." },
+          ny_tea: { title: "Жаңа жылдық Шай және Пряниктер", cat: "Жаңа жыл", desc: "Жаңа жылдық ойын." },
+          ny_frost: { title: "Қарлы Өрнектер", cat: "Жаңа жыл", desc: "Қысқы ашықхаттар." }
+        },
+        reviewsTitle: "Бағалар мен пікірлер", reviewsNote: "Нақты пікірлер негізінде",
+        rateTitle: "Ойынды бағалаңыз", rateSub: "Жұлдызшаны басыңыз", namePlaceholder: "Атыңыз",
+        textPlaceholder: "Пікір жазыңыз...", publishBtn: "Жариялау",
+        emptyReviews: "Пікірлер жоқ.", helpfulQuestion: "Пайдалы болды ма?", replyBtn: "Жауап беру", deleteOwnBtn: "Жою",
+        confirmDeleteOwn: "Жою керек пе?", cantDeleteOther: "Тек өз пікіріңізді жоюға болады.",
+        replyPlaceholder: "Жауап жазу...", sendReplyBtn: "Жіберу",
+        defaultAuthor: "Қолданушы", defaultText: "Жақсы ойын!", defaultReplyAuthor: "Жауап",
+        reviewsWord: (n) => `${n} пікір`
+      },
+      en: {
+        htmlLang: "en", title: "Game Market", brand: "Game Market",
+        settingsBtn: "⚙ Settings", fontBtn: "Aa Larger", backBtn: "← Back",
+        nyModalTitle: "New Year Theme", nyModalLead: "Festive winter styling for the market.",
+        nyPerk1: "Crisp winter backdrop", nyPerk2: "Holiday spirit", nyPerk3: "Switch anytime",
+        nyEnableBtn: "Turn on New Year Theme", nyDisableBtn: "Use standard theme", nyFootnote: "Saved on this device.",
+        setThemeTitle: "New Year Theme", setThemeOn: "New Year theme is active", setThemeOff: "Standard theme", setThemeBtn: "🎄 New Year Theme",
+        langModalTitle: "Choose language", langModalSub: "Changeable in Settings", closeBtn: "Close",
+        setLangTitle: "Interface language", setLangCurrentPrefix: "Current: ", langDisplayName: "English", changeLangBtn: "Change language",
+        setFontTitle: "Font size", setFontDesc: "Larger text", recommend: "Recommended",
+        forEveryone: "Everyone", webBadgeMain: "Online", webBadgeSub: "Open game", playBtn: "▶ Play",
+        aboutTitle: "About this game", chipPreReg: "Pre-register", chipPreRegDone: "Registered ✓",
+        preRegBtn: "Pre-register", preRegBtnDone: "✓ Pre-registered",
+        preRegBannerOff: (name) => `Pre-register for "${name}".`, preRegBannerOn: (name) => `Pre-registered for "${name}"!`,
+        releaseDateLabel: "Date",
+        games: {
+          birds: { title: "Bird Sort 2 Color Puzzle", cat: "Puzzle • Family Collection", desc: "Sort the birds onto matching branches." },
+          selfcare: { title: "Self-Care", cat: "Simulation • Pre-register", desc: "A cozy self-care game." },
+          ny_tree: { title: "Winter Christmas Tree", cat: "New Year • 19 декабря 2026", desc: "Winter Christmas Tree • 19 декабря 2026." },
+          ny_tea: { title: "New Year Tea & Cookies", cat: "New Year • Pre-register", desc: "A warm New Year game." },
+          ny_frost: { title: "Frost Patterns", cat: "New Year • Pre-register", desc: "A calm New Year game." }
+        },
+        reviewsTitle: "Ratings and reviews", reviewsNote: "Based on real user reviews",
+        rateTitle: "Rate this game", rateSub: "Tap a star and write a review", namePlaceholder: "Your name",
+        textPlaceholder: "Write your review...", publishBtn: "Post review",
+        emptyReviews: "No reviews yet.", helpfulQuestion: "Helpful?", replyBtn: "Reply", deleteOwnBtn: "Delete",
+        confirmDeleteOwn: "Delete your review?", cantDeleteOther: "You can only delete your own review.",
+        replyPlaceholder: "Write a reply...", sendReplyBtn: "Send",
+        defaultAuthor: "Player", defaultText: "Nice game!", defaultReplyAuthor: "Reply",
+        reviewsWord: (n) => (n === 1 ? "1 review" : `${n} reviews`)
+      }
+    };
+
+    const t = () => i18n[currentLang] || i18n.ru;
+    const reviewsRef = (gameId) => ref(db, `reviews/${gameId}`);
+
+    function getLikesCount(rev) {
+      if (rev.likedBy && typeof rev.likedBy === "object") {
+        return Object.values(rev.likedBy).filter(Boolean).length;
+      }
+      return Math.max(0, Number(rev.likes) || 0);
+    }
+
+    function hasPlayerLiked(rev) {
+      return Boolean(rev.likedBy && rev.likedBy[myPlayerKey]);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Снегопад
     const snowCanvas = document.getElementById("nySnowCanvas");
     const snowCtx = snowCanvas.getContext("2d");
     let snowflakes = [];
@@ -1579,7 +806,6 @@
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function resizeSnowCanvas() {
-      if (!snowCanvas) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       snowCanvas.width = Math.floor(window.innerWidth * dpr);
       snowCanvas.height = Math.floor(window.innerHeight * dpr);
@@ -1600,30 +826,17 @@
     }
 
     function tickSnow() {
-      if (!isNewYearTheme || reducedMotion) {
-        snowRafId = null;
-        return;
-      }
+      if (!isNewYearTheme || reducedMotion) { snowRafId = null; return; }
       snowCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       for (const f of snowflakes) {
         f.y += f.speedY;
         f.swayPhase += 0.015;
         f.x += Math.sin(f.swayPhase) * f.swayAmp;
-
-        if (f.y > window.innerHeight + 10) {
-          f.y = -10;
-          f.x = Math.random() * window.innerWidth;
-        }
-        if (f.x > window.innerWidth + 10) f.x = -10;
-        if (f.x < -10) f.x = window.innerWidth + 10;
-
+        if (f.y > window.innerHeight + 10) { f.y = -10; f.x = Math.random() * window.innerWidth; }
         snowCtx.beginPath();
         snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         snowCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
-        snowCtx.strokeStyle = `rgba(147, 197, 253, ${f.alpha * 0.65})`;
-        snowCtx.lineWidth = 0.8;
         snowCtx.fill();
-        snowCtx.stroke();
       }
       snowRafId = requestAnimationFrame(tickSnow);
     }
@@ -1631,7 +844,7 @@
     function syncSnowAnimation() {
       if (isNewYearTheme && !reducedMotion) {
         resizeSnowCanvas();
-        if (snowflakes.length === 0) initSnowflakes();
+        if (!snowflakes.length) initSnowflakes();
         if (!snowRafId) snowRafId = requestAnimationFrame(tickSnow);
       } else if (snowRafId) {
         cancelAnimationFrame(snowRafId);
@@ -1640,479 +853,7 @@
       }
     }
 
-    window.addEventListener("resize", () => {
-      resizeSnowCanvas();
-      initSnowflakes();
-    });
-
-    const PREREG_MAP_KEY = "market_prereg_games_v1";
-    let preRegMap = {};
-    try {
-      preRegMap = JSON.parse(localStorage.getItem(PREREG_MAP_KEY) || "{}");
-    } catch {
-      preRegMap = {};
-    }
-    if (localStorage.getItem("market_prereg_selfcare_v1") === "1") {
-      preRegMap.selfcare = true;
-    }
-
-    let activePreRegGameId = "selfcare";
-
-    const preRegGamesMeta = {
-      selfcare: {
-        icon: "🧴",
-        iconClass: "ico-selfcare",
-        hasPlay: false
-      },
-      ny_tree: {
-        icon: "🎄",
-        iconClass: "ico-ny-tree",
-        hasPlay: true,
-        releaseDate: "19 декабря 2026",
-        playUrl: "https://denis2610kak-lgtm.github.io/Winter-Christmas-Tree/"
-      },
-      ny_tea: {
-        icon: "🫖",
-        iconClass: "ico-ny-tea",
-        hasPlay: false
-      },
-      ny_frost: {
-        icon: "❄️",
-        iconClass: "ico-ny-frost",
-        hasPlay: false
-      }
-    };
-
-    const i18n = {
-      ru: {
-        htmlLang: "ru",
-        title: "Маркет игр",
-        brand: "Маркет игр",
-        settingsBtn: "⚙ Настройки",
-        fontBtn: "Аа Крупнее",
-        backBtn: "← Назад",
-        nyModalTitle: "Тема Новый год",
-        nyModalLead: "Праздничное зимнее оформление для маркета. Включите тему и встречайте Новый год с уютом.",
-        nyPerk1: "Зимний светлый фон и морозные акценты",
-        nyPerk2: "Новогоднее настроение для всех гостей",
-        nyPerk3: "Можно включить или выключить",
-        nyEnableBtn: "Включить тему Новый год",
-        nyDisableBtn: "Вернуть обычную тему",
-        nyFootnote: "Выбор темы сохраняется на этом устройстве. Нажмите ✕, чтобы закрыть окно.",
-        setThemeTitle: "Тема Новый год",
-        setThemeOn: "Включена тема «Новый год»",
-        setThemeOff: "Обычная тема",
-        setThemeBtn: "🎄 Тема Новый год",
-        langModalTitle: "Выберите язык",
-        langModalSub: "Можно будет поменять в настройках",
-        closeBtn: "Закрыть",
-        setLangTitle: "Язык интерфейса",
-        setLangCurrentPrefix: "Текущий: ",
-        langDisplayName: "Русский",
-        changeLangBtn: "Сменить язык",
-        setFontTitle: "Размер шрифта",
-        setFontDesc: "Крупный текст для удобного чтения",
-        recommend: "Рекомендовать",
-        gameTitle: "Сортировка Птиц 2 Головоломка",
-        category: "Головоломка • Семейная коллекция",
-        forEveryone: "Для всех",
-        webBadgeMain: "Онлайн",
-        webBadgeSub: "Открыть игру",
-        playBtn: "▶ Играть",
-        aboutTitle: "Об игре",
-        aboutDesc: "Рассаживайте птичек по веточкам так, чтобы на каждой ветке оказались одинаковые птицы. Нажмите «Играть», чтобы открыть игру.",
-        chipPreReg: "Предзаказ",
-        chipPreRegDone: "Предзаказ ✓",
-        preRegBtn: "Предзаказ",
-        preRegBtnDone: "✓ Предзаказ оформлен (нажмите для отмены)",
-        preRegStatMain: "Предзаказ",
-        preRegStatSub: "Скоро выход",
-        releaseDateLabel: "Дата",
-        preRegAgeSub: "Для всех",
-        preRegAboutTitle: "Об игре",
-        preRegBannerOff: (name) => `Оформите предзаказ на «${name}», чтобы записаться на выход игры.`,
-        preRegBannerOn: (name) => `Предзаказ на «${name}» оформлен!`,
-        nyTreeBanner: (name, date) => `«${name}» • ${date}. Нажмите «Играть», чтобы открыть.`,
-        commentSectionTitle: "Комментарии и оценки",
-        commentSectionNote: "Можно написать комментарий и поставить оценку игре",
-        commentBoxTitle: "Написать комментарий",
-        commentBoxSub: "Выберите звёздочку и оставьте комментарий",
-        commentNamePlaceholder: "Ваше имя",
-        commentTextPlaceholder: "Напишите комментарий об игре...",
-        commentPublishBtn: "Опубликовать комментарий",
-        emptyComments: "Комментариев пока нет. Нажмите на звёздочку выше, чтобы написать первый.",
-        games: {
-          selfcare: {
-            title: "Уход за собой",
-            cat: "Симулятор • Предзаказ",
-            desc: "Спокойная игра про уход за собой, спа-уход, маски и уютный отдых. Нажмите «Предзаказ», чтобы записаться на выход."
-          },
-          ny_tree: {
-            title: "Зимняя Ёлочка",
-            cat: "Новый год • 19 декабря 2026",
-            desc: "«Зимняя Ёлочка» • 19 декабря 2026. Наряжайте ёлочку шариками, звёздочками и огоньками — нажмите «Играть»."
-          },
-          ny_tea: {
-            title: "Новогодний Чай и Пряники",
-            cat: "Новый год • Предзаказ",
-            desc: "Тёплая новогодняя игра: заваривайте ароматный чай, раскладывайте пряники и мандарины на праздничном столе."
-          },
-          ny_frost: {
-            title: "Снежные Узоры",
-            cat: "Новый год • Предзаказ",
-            desc: "Спокойная новогодняя игра: украшайте зимние открытки снежинками и гирляндами в удобном темпе."
-          }
-        },
-        reviewsTitle: "Оценки и отзывы",
-        reviewsNote: "Средняя оценка и счётчик формируются только из реальных отзывов пользователей",
-        rateTitle: "Оцените игру",
-        rateSub: "Нажмите на звёздочку и напишите отзыв",
-        namePlaceholder: "Ваше имя",
-        textPlaceholder: "Напишите ваш отзыв об игре...",
-        publishBtn: "Опубликовать отзыв",
-        emptyReviews: "Отзывов пока нет. Нажмите на звёздочку выше, чтобы оставить первый отзыв.",
-        helpfulQuestion: "Полезен ли этот отзыв?",
-        replyBtn: "Ответить",
-        deleteOwnBtn: "Удалить",
-        confirmDeleteOwn: "Удалить ваш отзыв?",
-        cantDeleteOther: "Удалить можно только свой отзыв.",
-        replyPlaceholder: "Написать ответ на отзыв...",
-        sendReplyBtn: "Отправить",
-        defaultAuthor: "Пользователь",
-        defaultText: "Хорошая игра!",
-        defaultReplyAuthor: "Ответ",
-        reviewsWord: (n) => {
-          const m10 = n % 10, m100 = n % 100;
-          if (m10 === 1 && m100 !== 11) return `${n} отзыв`;
-          if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return `${n} отзыва`;
-          return `${n} отзывов`;
-        }
-      },
-      uk: {
-        htmlLang: "uk",
-        title: "Маркет ігор",
-        brand: "Маркет ігор",
-        settingsBtn: "⚙ Налаштування",
-        fontBtn: "Аа Більший",
-        backBtn: "← Назад",
-        nyModalTitle: "Тема Новий рік",
-        nyModalLead: "Святкове зимове оформлення для маркету. Увімкніть тему та зустрічайте Новий рік затишно.",
-        nyPerk1: "Зимовий світлий фон і морозні акценти",
-        nyPerk2: "Новорічний настрій для всіх гостей",
-        nyPerk3: "Можна ввімкнути або вимкнути",
-        nyEnableBtn: "Увімкнути тему Новий рік",
-        nyDisableBtn: "Повернути звичайну тему",
-        nyFootnote: "Вибір теми зберігається на цьому пристрої. Натисніть ✕, щоб закрити вікно.",
-        setThemeTitle: "Тема Новий рік",
-        setThemeOn: "Увімкнено тему «Новий рік»",
-        setThemeOff: "Звичайна тема",
-        setThemeBtn: "🎄 Тема Новий рік",
-        langModalTitle: "Оберіть мову",
-        langModalSub: "Можна змінити пізніше в налаштуваннях",
-        closeBtn: "Закрити",
-        setLangTitle: "Мова інтерфейсу",
-        setLangCurrentPrefix: "Поточна: ",
-        langDisplayName: "Українська",
-        changeLangBtn: "Змінити мову",
-        setFontTitle: "Розмір шрифту",
-        setFontDesc: "Великий текст для зручного читання",
-        recommend: "Рекомендуємо",
-        gameTitle: "Сортування Птахів 2 Головоломка",
-        category: "Головоломка • Сімейна колекція",
-        forEveryone: "Для всіх",
-        webBadgeMain: "Онлайн",
-        webBadgeSub: "Відкрити гру",
-        playBtn: "▶ Грати",
-        aboutTitle: "Про гру",
-        aboutDesc: "Розсаджуйте пташок по гілочках так, щоб на кожній гілочці були однакові птахи. Натисніть «Грати», щоб відкрити гру.",
-        chipPreReg: "Передзамовлення",
-        chipPreRegDone: "Оформлено ✓",
-        preRegBtn: "Передзамовлення",
-        preRegBtnDone: "✓ Передзамовлення оформлено (натисніть для скасування)",
-        preRegStatMain: "Передзаказ",
-        preRegStatSub: "Скоро вихід",
-        releaseDateLabel: "Дата",
-        preRegAgeSub: "Для всіх",
-        preRegAboutTitle: "Про гру",
-        preRegBannerOff: (name) => `Оформіть передзамовлення на «${name}», щоб записатися на вихід гри.`,
-        preRegBannerOn: (name) => `Передзамовлення на «${name}» оформлено!`,
-        nyTreeBanner: (name, date) => `«${name}» • ${date}. Натисніть «Грати».`,
-        commentSectionTitle: "Коментарі та оцінки",
-        commentSectionNote: "Можна написати коментар та поставити оцінку грі",
-        commentBoxTitle: "Написати коментар",
-        commentBoxSub: "Оберіть зірочку та залиште коментар",
-        commentNamePlaceholder: "Ваше ім'я",
-        commentTextPlaceholder: "Напишіть коментар про гру...",
-        commentPublishBtn: "Опублікувати коментар",
-        emptyComments: "Коментарів поки немає. Натисніть на зірочку вище, щоб написати перший.",
-        games: {
-          selfcare: {
-            title: "Догляд за собою",
-            cat: "Симулятор • Передзамовлення",
-            desc: "Спокійна гра про догляд за собою та відпочинок. Натисніть «Передзамовлення», щоб записатися на вихід."
-          },
-          ny_tree: {
-            title: "Зимова Ялинка",
-            cat: "Новий рік • 19 грудня 2026",
-            desc: "«Зимова Ялинка» • 19 грудня 2026. Прикрашайте ялинку кульками та вогниками."
-          },
-          ny_tea: {
-            title: "Новорічний Чай і Пряники",
-            cat: "Новий рік • Передзамовлення",
-            desc: "Затишна новорічна гра: ароматний чай, пряники та свято."
-          },
-          ny_frost: {
-            title: "Снігові Візерунки",
-            cat: "Новий рік • Передзамовлення",
-            desc: "Спокійна новорічна гра: зимові листівки та сніжинки у зручному темпі."
-          }
-        },
-        reviewsTitle: "Оцінки та відгуки",
-        reviewsNote: "Середня оцінка та лічильник формуються лише з реальних відгуків користувачів",
-        rateTitle: "Оцініть гру",
-        rateSub: "Натисніть на зірочку та напишіть відгук",
-        namePlaceholder: "Ваше ім'я",
-        textPlaceholder: "Напишіть ваш відгук про гру...",
-        publishBtn: "Опублікувати відгук",
-        emptyReviews: "Відгуків поки немає. Натисніть на зірочку вище, щоб залишити перший відгук.",
-        helpfulQuestion: "Чи корисний цей відгук?",
-        replyBtn: "Відповісти",
-        deleteOwnBtn: "Видалити",
-        confirmDeleteOwn: "Видалити ваш відгук?",
-        cantDeleteOther: "Видалити можна лише свій відгук.",
-        replyPlaceholder: "Написати відповідь на відгук...",
-        sendReplyBtn: "Надіслати",
-        defaultAuthor: "Користувач",
-        defaultText: "Гарна гра!",
-        defaultReplyAuthor: "Відповідь",
-        reviewsWord: (n) => {
-          const m10 = n % 10, m100 = n % 100;
-          if (m10 === 1 && m100 !== 11) return `${n} відгук`;
-          if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return `${n} відгуки`;
-          return `${n} відгуків`;
-        }
-      },
-      kk: {
-        htmlLang: "kk",
-        title: "Ойындар маркеті",
-        brand: "Ойындар маркеті",
-        settingsBtn: "⚙ Баптаулар",
-        fontBtn: "Аа Үлкенірек",
-        backBtn: "← Артқа",
-        nyModalTitle: "Жаңа жыл тақырыбы",
-        nyModalLead: "Маркетке арналған мерекелік қысқы безендіру. Тақырыпты қосып, Жаңа жылды қарсы алыңыз.",
-        nyPerk1: "Қысқы ашық фон және аязды екпіндер",
-        nyPerk2: "Барлық қонақтарға мерекелік көңіл күй",
-        nyPerk3: "Қосуға немесе өшіруге болады",
-        nyEnableBtn: "Жаңа жыл тақырыбын қосу",
-        nyDisableBtn: "Қалыпты тақырыпқа оралу",
-        nyFootnote: "Таңдау осы құрылғыда сақталады. Терезені жабу үшін ✕ басыңыз.",
-        setThemeTitle: "Жаңа жыл тақырыбы",
-        setThemeOn: "«Жаңа жыл» тақырыбы қосулы",
-        setThemeOff: "Қалыпты тақырып",
-        setThemeBtn: "🎄 Жаңа жыл тақырыбы",
-        langModalTitle: "Тілді таңдаңыз",
-        langModalSub: "Кейін баптаулардан өзгертуге болады",
-        closeBtn: "Жабу",
-        setLangTitle: "Интерфейс тілі",
-        setLangCurrentPrefix: "Ағымдағы: ",
-        langDisplayName: "Қазақша",
-        changeLangBtn: "Тілді өзгерту",
-        setFontTitle: "Қаріп өлшемі",
-        setFontDesc: "Ыңғайлы оқу үшін ірі мәтін",
-        recommend: "Ұсынылатындар",
-        gameTitle: "Құстарды Сұрыптау 2 Басқатырғыш",
-        category: "Басқатырғыш • Отбасылық топтама",
-        forEveryone: "Барлығына",
-        webBadgeMain: "Онлайн",
-        webBadgeSub: "Ойынды ашу",
-        playBtn: "▶ Ойнау",
-        aboutTitle: "Ойын туралы",
-        aboutDesc: "Бірдей құстар бір бұтаққа жиналуы үшін оларды бұтақтарға орналастырыңыз. Ойынды ашу үшін «Ойнау» түймесін басыңыз.",
-        chipPreReg: "Алдын ала",
-        chipPreRegDone: "Рәсімделді ✓",
-        preRegBtn: "Алдын ала тапсырыс",
-        preRegBtnDone: "✓ Алдын ала тапсырыс рәсімделді (бас тарту үшін басыңыз)",
-        preRegStatMain: "Алдын ала",
-        preRegStatSub: "Жақында шығады",
-        releaseDateLabel: "Күні",
-        preRegAgeSub: "Барлығына",
-        preRegAboutTitle: "Ойын туралы",
-        preRegBannerOff: (name) => `«${name}» ойынына алдын ала тапсырыс беріңіз.`,
-        preRegBannerOn: (name) => `«${name}» ойынына алдын ала тапсырыс рәсімделді!`,
-        nyTreeBanner: (name, date) => `«${name}» • ${date}.`,
-        commentSectionTitle: "Пікірлер мен бағалар",
-        commentSectionNote: "Пікір жазып, ойынға баға қоюға болады",
-        commentBoxTitle: "Пікір жазу",
-        commentBoxSub: "Жұлдызшаны таңдап, пікір қалдырыңыз",
-        commentNamePlaceholder: "Атыңыз",
-        commentTextPlaceholder: "Ойын туралы пікір жазыңыз...",
-        commentPublishBtn: "Пікірді жариялау",
-        emptyComments: "Әзірге пікірлер жоқ. Бірінші пікірді қалдырыңыз.",
-        games: {
-          selfcare: {
-            title: "Өзіне күтім жасау",
-            cat: "Симулятор • Алдын ала тапсырыс",
-            desc: "Өзіне күтім жасау мен демалу туралы ойын. Шығуына жазылу үшін «Алдын ала тапсырыс» түймесін басыңыз."
-          },
-          ny_tree: {
-            title: "Қысқы Шырша",
-            cat: "Жаңа жыл • 19 декабря 2026",
-            desc: "«Қысқы Шырша» • 19 декабря 2026. Шыршаны ойыншықтармен безендіріңіз."
-          },
-          ny_tea: {
-            title: "Жаңа жылдық Шай және Пряниктер",
-            cat: "Жаңа жыл • Алдын ала тапсырыс",
-            desc: "Жайлы жаңа жылдық ойын: хош иісті шай мен тәттілер."
-          },
-          ny_frost: {
-            title: "Қарлы Өрнектер",
-            cat: "Жаңа жыл • Алдын ала тапсырыс",
-            desc: "Мерекелік жаңа жылдық ойын: қысқы ашықхаттар мен қар ұшқындары."
-          }
-        },
-        reviewsTitle: "Бағалар мен пікірлер",
-        reviewsNote: "Орташа баға мен санауыш тек нақты қолданушы пікірлерінен құралады",
-        rateTitle: "Ойынды бағалаңыз",
-        rateSub: "Жұлдызшаны басып, пікір жазыңыз",
-        namePlaceholder: "Атыңыз",
-        textPlaceholder: "Ойын туралы пікіріңізді жазыңыз...",
-        publishBtn: "Пікірді жариялау",
-        emptyReviews: "Әзірге пікірлер жоқ. Алғашқы пікір қалдыру үшін жоғарыдағы жұлдызшаны басыңыз.",
-        helpfulQuestion: "Бұл пікір пайдалы болды ма?",
-        replyBtn: "Жауап беру",
-        deleteOwnBtn: "Жою",
-        confirmDeleteOwn: "Пікіріңізді жою керек пе?",
-        cantDeleteOther: "Тек өз пікіріңізді жоюға болады.",
-        replyPlaceholder: "Пікірге жауап жазу...",
-        sendReplyBtn: "Жіберу",
-        defaultAuthor: "Қолданушы",
-        defaultText: "Жақсы ойын!",
-        defaultReplyAuthor: "Жауап",
-        reviewsWord: (n) => `${n} пікір`
-      },
-      en: {
-        htmlLang: "en",
-        title: "Game Market",
-        brand: "Game Market",
-        settingsBtn: "⚙ Settings",
-        fontBtn: "Aa Larger",
-        backBtn: "← Back",
-        nyModalTitle: "New Year Theme",
-        nyModalLead: "Festive winter styling for the market. Turn on the theme and celebrate the New Year.",
-        nyPerk1: "Crisp winter backdrop and frosty accents",
-        nyPerk2: "Holiday spirit for every visitor",
-        nyPerk3: "Switch on or off anytime",
-        nyEnableBtn: "Turn on New Year Theme",
-        nyDisableBtn: "Use standard theme",
-        nyFootnote: "Your theme choice is saved on this device. Tap ✕ to close.",
-        setThemeTitle: "New Year Theme",
-        setThemeOn: "New Year theme is active",
-        setThemeOff: "Standard theme",
-        setThemeBtn: "🎄 New Year Theme",
-        langModalTitle: "Choose language",
-        langModalSub: "You can change it later in Settings",
-        closeBtn: "Close",
-        setLangTitle: "Interface language",
-        setLangCurrentPrefix: "Current: ",
-        langDisplayName: "English",
-        changeLangBtn: "Change language",
-        setFontTitle: "Font size",
-        setFontDesc: "Larger text for comfortable reading",
-        recommend: "Recommended",
-        gameTitle: "Bird Sort 2 Color Puzzle",
-        category: "Puzzle • Family Collection",
-        forEveryone: "Everyone",
-        webBadgeMain: "Online",
-        webBadgeSub: "Open game",
-        playBtn: "▶ Play",
-        aboutTitle: "About this game",
-        aboutDesc: "Sort the birds onto branches so each branch has matching birds. Tap Play to open the game.",
-        chipPreReg: "Pre-register",
-        chipPreRegDone: "Registered ✓",
-        preRegBtn: "Pre-register",
-        preRegBtnDone: "✓ Pre-registered (tap to cancel)",
-        preRegStatMain: "Pre-order",
-        preRegStatSub: "Coming soon",
-        releaseDateLabel: "Date",
-        preRegAgeSub: "Everyone",
-        preRegAboutTitle: "About this game",
-        preRegBannerOff: (name) => `Pre-register for "${name}" to get notified at launch.`,
-        preRegBannerOn: (name) => `Pre-registered for "${name}"!`,
-        nyTreeBanner: (name, date) => `"${name}" • ${date}. Tap Play to open.`,
-        commentSectionTitle: "Comments and ratings",
-        commentSectionNote: "Write a comment and rate the game",
-        commentBoxTitle: "Write a comment",
-        commentBoxSub: "Pick a star and leave a comment",
-        commentNamePlaceholder: "Your name",
-        commentTextPlaceholder: "Write a comment about the game...",
-        commentPublishBtn: "Post comment",
-        emptyComments: "No comments yet. Tap a star above to leave the first one.",
-        games: {
-          selfcare: {
-            title: "Self-Care",
-            cat: "Simulation • Pre-register",
-            desc: "A cozy self-care game with spa moments, masks, and relaxation. Tap Pre-register to save it for launch."
-          },
-          ny_tree: {
-            title: "Winter Christmas Tree",
-            cat: "New Year • 19 декабря 2026",
-            desc: "Winter Christmas Tree • 19 декабря 2026. Decorate the tree with ornaments and lights — tap Play."
-          },
-          ny_tea: {
-            title: "New Year Tea & Cookies",
-            cat: "New Year • Pre-register",
-            desc: "A warm New Year game with tea, cookies, and holiday coziness."
-          },
-          ny_frost: {
-            title: "Frost Patterns",
-            cat: "New Year • Pre-register",
-            desc: "A calm New Year game with winter cards and snowflakes at a relaxed pace."
-          }
-        },
-        reviewsTitle: "Ratings and reviews",
-        reviewsNote: "Average rating and count are based only on real user reviews",
-        rateTitle: "Rate this game",
-        rateSub: "Tap a star and write a review",
-        namePlaceholder: "Your name",
-        textPlaceholder: "Write your review about the game...",
-        publishBtn: "Post review",
-        emptyReviews: "No reviews yet. Tap a star above to leave the first review.",
-        helpfulQuestion: "Did you find this review helpful?",
-        replyBtn: "Reply",
-        deleteOwnBtn: "Delete",
-        confirmDeleteOwn: "Delete your review?",
-        cantDeleteOther: "You can only delete your own review.",
-        replyPlaceholder: "Write a reply to this review...",
-        sendReplyBtn: "Send",
-        defaultAuthor: "Player",
-        defaultText: "Nice game!",
-        defaultReplyAuthor: "Reply",
-        reviewsWord: (n) => (n === 1 ? "1 review" : `${n} reviews`)
-      }
-    };
-
-    const LANG_KEY = "grandma_market_lang_v1";
-    let currentLang = localStorage.getItem(LANG_KEY) || "ru";
-    let reviews = [];
-    let nyTreeReviews = [];
-    let selectedStars = 0;
-    let selectedPreRegStars = 0;
-
-    function t() {
-      return i18n[currentLang] || i18n.ru;
-    }
-
-    function getLikesCount(rev) {
-      if (rev.likedBy && typeof rev.likedBy === "object") {
-        return Object.values(rev.likedBy).filter(Boolean).length;
-      }
-      return Math.max(0, Number(rev.likes) || 0);
-    }
-
-    function hasPlayerLiked(rev) {
-      return Boolean(rev.likedBy && rev.likedBy[myPlayerKey]);
-    }
+    window.addEventListener("resize", () => { resizeSnowCanvas(); initSnowflakes(); });
 
     function applyThemeState() {
       const tr = t();
@@ -2121,104 +862,328 @@
       syncSnowAnimation();
     }
 
-    function renderPreRegState() {
-      const tr = t();
-
-      Object.keys(preRegGamesMeta).forEach(id => {
-        const meta = preRegGamesMeta[id];
-        if (meta.hasPlay) return;
-        const chip = document.getElementById("chip-" + id);
-        if (!chip) return;
-        const isReg = Boolean(preRegMap[id]);
-        chip.textContent = isReg ? tr.chipPreRegDone : tr.chipPreReg;
-        chip.className = isReg ? "pre-chip registered" : "pre-chip";
+    function computeStats(list) {
+      const count = list.length;
+      const countsByStar = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      let sum = 0;
+      list.forEach(r => {
+        const s = Math.min(5, Math.max(1, Number(r.stars) || 5));
+        countsByStar[s] += 1;
+        sum += s;
       });
+      const avg = count > 0 ? sum / count : 0;
+      return { count, countsByStar, avg, avgFormatted: avg.toFixed(1).replace(".", ",") };
+    }
 
-      const meta = preRegGamesMeta[activePreRegGameId] || preRegGamesMeta.selfcare;
-      const gInfo = tr.games[activePreRegGameId] || tr.games.selfcare;
+    function subscribeHomeRatings() {
+      GAMES.filter(g => g.showOnHomeRating).forEach(game => {
+        if (homeUnsubs.has(game.id)) return;
+        const unsub = onValue(reviewsRef(game.id), snap => {
+          const val = snap.val();
+          const list = val ? Object.entries(val).map(([id, data]) => ({ id, ...data })) : [];
+          reviewsByGame[game.id] = list;
+          const el = document.getElementById(`home-rate-${game.id}`);
+          if (el) el.textContent = computeStats(list).avgFormatted;
+          if (activeGameId === game.id && document.getElementById("detailView").style.display === "block") {
+            renderDetailReviews();
+          }
+        });
+        homeUnsubs.set(game.id, unsub);
+      });
+    }
 
-      const iconBox = document.getElementById("preRegIconBox");
-      iconBox.textContent = meta.icon;
-      iconBox.className = "detail-icon-box " + meta.iconClass;
+    function renderGamesGrid() {
+      const tr = t();
+      const grid = document.getElementById("gamesGrid");
+      grid.innerHTML = "";
 
-      document.getElementById("preRegDetailTitle").textContent = gInfo.title;
-      document.getElementById("preRegCategory").textContent = gInfo.cat;
-      document.getElementById("preRegAgeSub").textContent = tr.preRegAgeSub;
-      document.getElementById("preRegAboutTitle").textContent = tr.preRegAboutTitle;
-      document.getElementById("preRegAboutDesc").textContent = gInfo.desc;
+      GAMES.forEach(game => {
+        const gInfo = tr.games[game.id] || { title: game.id };
+        const isReg = Boolean(preRegMap[game.id]);
+        const stats = computeStats(reviewsByGame[game.id] || []);
 
-      const playBtn = document.getElementById("preRegPlayBtn");
-      const preRegBtn = document.getElementById("preRegActionBtn");
-      const banner = document.getElementById("preRegBanner");
-      const commentsSec = document.getElementById("preRegReviewsSection");
+        const card = document.createElement("div");
+        card.className = "app-card";
+        card.onclick = () => openDetail(game.id);
 
-      if (meta.hasPlay) {
-        document.getElementById("preRegStatStatus").textContent = tr.releaseDateLabel;
-        document.getElementById("preRegStatSub").textContent = meta.releaseDate;
-        playBtn.href = meta.playUrl;
+        const badgeHtml = game.preOrder
+          ? `<div class="card-badges"><span class="pre-chip ${isReg ? "registered" : ""}">${escapeHtml(isReg ? tr.chipPreRegDone : tr.chipPreReg)}</span></div>`
+          : "";
+
+        const rateHtml = game.showOnHomeRating
+          ? `<div class="app-rate"><span class="star-icon">★</span> <span id="home-rate-${game.id}">${stats.avgFormatted}</span></div>`
+          : "";
+
+        card.innerHTML = `
+          <div class="app-icon-wrap"><div class="app-icon ${game.iconClass}">${game.icon}</div></div>
+          <div class="app-label">${escapeHtml(gInfo.title)}</div>
+          ${badgeHtml}
+          ${rateHtml}
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderDetailHeader() {
+      const tr = t();
+      const game = GAMES_BY_ID[activeGameId] || GAMES[0];
+      const gInfo = tr.games[game.id] || { title: game.id, cat: "", desc: "" };
+
+      const iconBox = document.getElementById("detailIconBox");
+      iconBox.textContent = game.icon;
+      iconBox.className = `detail-icon-box ${game.iconClass}`;
+
+      document.getElementById("detailTitle").textContent = gInfo.title;
+      document.getElementById("detailCategory").textContent = gInfo.cat;
+      document.getElementById("forEveryoneLabel").textContent = tr.forEveryone;
+      document.getElementById("aboutTitle").textContent = tr.aboutTitle;
+      document.getElementById("aboutDesc").textContent = gInfo.desc;
+
+      const playBtn = document.getElementById("playBtn");
+      if (game.playUrl) {
+        playBtn.href = game.playUrl;
         playBtn.textContent = tr.playBtn;
         playBtn.style.display = "block";
-        preRegBtn.style.display = "none";
-        banner.textContent = tr.nyTreeBanner(gInfo.title, meta.releaseDate);
-        banner.className = "prereg-info-banner registered";
-        commentsSec.style.display = "block";
-        recalculateNyTreeRatingUI();
-        renderNyTreeReviews();
       } else {
-        const isReg = Boolean(preRegMap[activePreRegGameId]);
-        document.getElementById("preRegStatStatus").textContent = tr.preRegStatMain;
-        document.getElementById("preRegStatSub").textContent = tr.preRegStatSub;
         playBtn.style.display = "none";
+      }
+
+      const preRegBtn = document.getElementById("preRegBtn");
+      const banner = document.getElementById("preRegBanner");
+      if (game.preOrder) {
+        const isReg = Boolean(preRegMap[game.id]);
         preRegBtn.style.display = "block";
         preRegBtn.textContent = isReg ? tr.preRegBtnDone : tr.preRegBtn;
-        preRegBtn.className = isReg ? "prereg-big-btn registered" : "prereg-big-btn";
+        preRegBtn.className = `prereg-big-btn ${isReg ? "registered" : ""}`;
+        banner.style.display = "block";
         banner.textContent = isReg ? tr.preRegBannerOn(gInfo.title) : tr.preRegBannerOff(gInfo.title);
-        banner.className = isReg ? "prereg-info-banner registered" : "prereg-info-banner";
-        commentsSec.style.display = "none";
+        banner.className = `prereg-info-banner ${isReg ? "registered" : ""}`;
+      } else {
+        preRegBtn.style.display = "none";
+        banner.style.display = "none";
+      }
+
+      const extraBlock = document.getElementById("extraStatBlock");
+      const extraDivider = document.getElementById("extraStatDivider");
+      if (game.releaseDate) {
+        extraBlock.style.display = "flex";
+        extraDivider.style.display = "block";
+        document.getElementById("extraStatMain").textContent = tr.releaseDateLabel;
+        document.getElementById("extraStatSub").textContent = game.releaseDate;
+      } else if (game.playUrl) {
+        extraBlock.style.display = "flex";
+        extraDivider.style.display = "block";
+        document.getElementById("extraStatMain").textContent = tr.webBadgeMain;
+        document.getElementById("extraStatSub").textContent = tr.webBadgeSub;
+      } else {
+        extraBlock.style.display = "none";
+        extraDivider.style.display = "none";
       }
     }
 
-    window.toggleCurrentPreReg = function () {
-      preRegMap[activePreRegGameId] = !Boolean(preRegMap[activePreRegGameId]);
+    function renderDetailReviews() {
+      const tr = t();
+      const list = (reviewsByGame[activeGameId] || []).slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const stats = computeStats(list);
+      const wordStr = tr.reviewsWord(stats.count);
+
+      document.getElementById("topScoreText").textContent = stats.avgFormatted;
+      document.getElementById("bigScoreNum").textContent = stats.avgFormatted;
+      document.getElementById("topReviewsCount").textContent = wordStr;
+      document.getElementById("exactTotalCount").textContent = wordStr;
+
+      const rounded = Math.round(stats.avg);
+      document.querySelectorAll("#overviewStars span").forEach((sp, idx) => sp.classList.toggle("lit", idx < rounded));
+      [5, 4, 3, 2, 1].forEach(starVal => {
+        const pct = stats.count > 0 ? Math.round((stats.countsByStar[starVal] / stats.count) * 100) : 0;
+        document.getElementById(`bar-${starVal}`).style.width = `${pct}%`;
+      });
+
+      const container = document.getElementById("reviewsList");
+      container.innerHTML = "";
+
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-reviews-msg">${escapeHtml(tr.emptyReviews)}</div>`;
+        return;
+      }
+
+      list.forEach(rev => {
+        const isMine = Boolean(rev.authorKey && rev.authorKey === myPlayerKey);
+        const likedByMe = hasPlayerLiked(rev);
+        const likesTotal = getLikesCount(rev);
+        const sCount = Math.min(5, Math.max(1, Number(rev.stars) || 5));
+        const starsStr = "★".repeat(sCount) + "☆".repeat(5 - sCount);
+        const repliesArr = Array.isArray(rev.replies) ? rev.replies : [];
+
+        const repliesHtml = repliesArr.length
+          ? `<div class="replies-container">${repliesArr.map(rep => `<div class="reply-item"><div class="reply-author">${escapeHtml(rep.author || tr.defaultReplyAuthor)}</div><div>${escapeHtml(rep.text || "")}</div></div>`).join("")}</div>`
+          : "";
+
+        const deleteBtnHtml = isMine
+          ? `<button class="delete-own-btn" onclick="deleteOwnReview('${rev.id}')">${escapeHtml(tr.deleteOwnBtn)}</button>`
+          : "";
+
+        const card = document.createElement("div");
+        card.className = "review-card";
+        card.innerHTML = `
+          <div class="rev-head">
+            <div class="rev-user">
+              <div class="rev-avatar" style="background:${escapeHtml(rev.color || "#0b57d0")};">${escapeHtml(rev.letter || "П")}</div>
+              <div class="rev-author-name">${escapeHtml(rev.author)}</div>
+            </div>
+            <div class="rev-head-actions">${deleteBtnHtml}<div class="rev-dots" onclick="toggleReplyBox('${rev.id}')">⋮</div></div>
+          </div>
+          <div class="rev-meta-line"><span class="rev-stars">${starsStr}</span><span class="rev-date">${escapeHtml(rev.date || "")}</span></div>
+          <p class="rev-text">${escapeHtml(rev.text)}</p>
+          <div class="rev-footer">
+            <span>${escapeHtml(tr.helpfulQuestion)}</span>
+            <div class="helpful-actions">
+              <button class="thumb-btn ${likedByMe ? "liked" : ""}" onclick="voteReview('${rev.id}')">👍 <span>${likesTotal}</span></button>
+              <button class="reply-toggle-btn" onclick="toggleReplyBox('${rev.id}')">${escapeHtml(tr.replyBtn)}</button>
+            </div>
+          </div>
+          ${repliesHtml}
+          <div class="reply-form" id="reply-form-${rev.id}">
+            <input type="text" class="input-clean" placeholder="${escapeHtml(tr.replyPlaceholder)}">
+            <button class="submit-review-btn" onclick="addReply('${rev.id}')">${escapeHtml(tr.sendReplyBtn)}</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function subscribeDetailGame(gameId) {
+      if (activeDetailUnsub) { activeDetailUnsub(); activeDetailUnsub = null; }
+      activeDetailUnsub = onValue(reviewsRef(gameId), snap => {
+        const val = snap.val();
+        reviewsByGame[gameId] = val ? Object.entries(val).map(([id, data]) => ({ id, ...data })) : [];
+        const homeEl = document.getElementById(`home-rate-${gameId}`);
+        if (homeEl) homeEl.textContent = computeStats(reviewsByGame[gameId]).avgFormatted;
+        if (activeGameId === gameId) renderDetailReviews();
+      });
+    }
+
+    window.toggleActivePreReg = function () {
+      preRegMap[activeGameId] = !Boolean(preRegMap[activeGameId]);
       localStorage.setItem(PREREG_MAP_KEY, JSON.stringify(preRegMap));
-      if (activePreRegGameId === "selfcare") {
-        localStorage.setItem("market_prereg_selfcare_v1", preRegMap.selfcare ? "1" : "0");
+      renderGamesGrid();
+      renderDetailHeader();
+    };
+
+    window.openNyModal = () => document.getElementById("nyModalOverlay").classList.add("open");
+    window.closeNyModal = () => document.getElementById("nyModalOverlay").classList.remove("open");
+    window.handleNyBackdropClick = (e) => { if (e.target && e.target.id === "nyModalOverlay") closeNyModal(); };
+    window.enableNewYearTheme = () => { isNewYearTheme = true; localStorage.setItem(THEME_KEY, "1"); applyThemeState(); closeNyModal(); };
+    window.disableNewYearTheme = () => { isNewYearTheme = false; localStorage.setItem(THEME_KEY, "0"); applyThemeState(); closeNyModal(); };
+    window.toggleNewYearTheme = () => { isNewYearTheme = !isNewYearTheme; localStorage.setItem(THEME_KEY, isNewYearTheme ? "1" : "0"); applyThemeState(); };
+    window.openLanguageModal = () => { document.getElementById("langCloseRow").classList.add("visible"); document.getElementById("langOverlay").classList.add("open"); };
+    window.closeLanguageModal = () => document.getElementById("langOverlay").classList.remove("open");
+    window.toggleSettings = () => document.getElementById("settingsPanel").classList.toggle("open");
+    window.toggleFont = () => document.body.classList.toggle("large-font");
+
+    window.chooseLanguage = function (langCode) {
+      if (!i18n[langCode]) return;
+      currentLang = langCode;
+      localStorage.setItem(LANG_KEY, langCode);
+      applyTranslations();
+      closeLanguageModal();
+    };
+
+    window.selectStar = function (val) {
+      selectedStars = val;
+      document.querySelectorAll("#starPicker .pick-star").forEach(el => el.classList.toggle("active", Number(el.dataset.val) <= val));
+      document.getElementById("reviewFormFields").classList.add("open");
+    };
+
+    window.publishReview = async function () {
+      if (!selectedStars) return;
+      const tr = t();
+      const author = document.getElementById("revNameInput").value.trim() || tr.defaultAuthor;
+      const text = document.getElementById("revTextInput").value.trim() || tr.defaultText;
+      const colors = ["#0b57d0", "#1e8e3e", "#d93025", "#e37400", "#8430ce"];
+      const existing = reviewsByGame[activeGameId] || [];
+      const now = new Date();
+      const date = `${String(now.getDate()).padStart(2, "0")}.${String(now.getMonth() + 1).padStart(2, "0")}.${now.getFullYear()}`;
+
+      try {
+        await push(reviewsRef(activeGameId), {
+          author, authorKey: myPlayerKey, letter: author.charAt(0).toUpperCase(),
+          color: colors[existing.length % colors.length], stars: selectedStars,
+          date, text, likes: 0, likedBy: {}, replies: [], createdAt: Date.now()
+        });
+        document.getElementById("revNameInput").value = "";
+        document.getElementById("revTextInput").value = "";
+        document.getElementById("reviewFormFields").classList.remove("open");
+        selectedStars = 0;
+        document.querySelectorAll("#starPicker .pick-star").forEach(el => el.classList.remove("active"));
+      } catch (err) {
+        alert("Ошибка сохранения: " + (err?.message || err));
       }
-      renderPreRegState();
     };
 
-    window.openNyModal = function () {
-      document.getElementById("nyModalOverlay").classList.add("open");
+    window.deleteOwnReview = async function (id) {
+      const tr = t();
+      const target = (reviewsByGame[activeGameId] || []).find(r => r.id === id);
+      if (!target || target.authorKey !== myPlayerKey) { alert(tr.cantDeleteOther); return; }
+      if (!confirm(tr.confirmDeleteOwn)) return;
+      await remove(ref(db, `reviews/${activeGameId}/${id}`));
     };
 
-    window.closeNyModal = function () {
-      document.getElementById("nyModalOverlay").classList.remove("open");
+    window.voteReview = async function (id) {
+      await runTransaction(ref(db, `reviews/${activeGameId}/${id}`), current => {
+        if (!current) return current;
+        const likedBy = (current.likedBy && typeof current.likedBy === "object") ? { ...current.likedBy } : {};
+        if (likedBy[myPlayerKey]) delete likedBy[myPlayerKey]; else likedBy[myPlayerKey] = true;
+        current.likedBy = likedBy;
+        current.likes = Object.values(likedBy).filter(Boolean).length;
+        return current;
+      });
     };
 
-    window.handleNyBackdropClick = function (event) {
-      if (event.target && event.target.id === "nyModalOverlay") {
-        closeNyModal();
-      }
+    window.toggleReplyBox = function (id) {
+      const form = document.getElementById(`reply-form-${id}`);
+      if (!form) return;
+      form.classList.toggle("open");
+      const inp = form.querySelector("input");
+      if (inp && form.classList.contains("open")) inp.focus();
     };
 
-    window.enableNewYearTheme = function () {
-      isNewYearTheme = true;
-      localStorage.setItem(THEME_KEY, "1");
-      applyThemeState();
-      closeNyModal();
+    window.addReply = async function (id) {
+      const form = document.getElementById(`reply-form-${id}`);
+      const inp = form.querySelector("input");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const tr = t();
+      const target = (reviewsByGame[activeGameId] || []).find(r => r.id === id);
+      const replies = Array.isArray(target?.replies) ? [...target.replies] : [];
+      replies.push({ author: tr.defaultReplyAuthor, text: txt });
+      await update(ref(db, `reviews/${activeGameId}/${id}`), { replies });
+      inp.value = "";
     };
 
-    window.disableNewYearTheme = function () {
-      isNewYearTheme = false;
-      localStorage.setItem(THEME_KEY, "0");
-      applyThemeState();
-      closeNyModal();
+    window.showHome = function () {
+      if (activeDetailUnsub) { activeDetailUnsub(); activeDetailUnsub = null; }
+      document.getElementById("detailView").style.display = "none";
+      document.getElementById("homeView").style.display = "block";
+      document.getElementById("homeBtn").style.display = "none";
+      renderGamesGrid();
+      window.scrollTo(0, 0);
     };
 
-    window.toggleNewYearTheme = function () {
-      isNewYearTheme = !isNewYearTheme;
-      localStorage.setItem(THEME_KEY, isNewYearTheme ? "1" : "0");
-      applyThemeState();
+    window.openDetail = function (gameId) {
+      activeGameId = GAMES_BY_ID[gameId] ? gameId : GAMES[0].id;
+      selectedStars = 0;
+      document.querySelectorAll("#starPicker .pick-star").forEach(el => el.classList.remove("active"));
+      document.getElementById("reviewFormFields").classList.remove("open");
+
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("detailView").style.display = "block";
+      document.getElementById("homeBtn").style.display = "inline-block";
+
+      renderDetailHeader();
+      renderDetailReviews();
+      subscribeDetailGame(activeGameId);
+      window.scrollTo(0, 0);
     };
 
     function applyTranslations() {
@@ -2247,7 +1212,6 @@
       document.getElementById("langModalTitle").textContent = tr.langModalTitle;
       document.getElementById("langModalSub").textContent = tr.langModalSub;
       document.getElementById("langCloseBtn").textContent = tr.closeBtn;
-
       document.getElementById("setLangTitle").textContent = tr.setLangTitle;
       document.getElementById("setLangCurrent").textContent = tr.setLangCurrentPrefix + tr.langDisplayName;
       document.getElementById("openLangPickerBtn").textContent = tr.changeLangBtn;
@@ -2255,22 +1219,6 @@
       document.getElementById("setFontDesc").textContent = tr.setFontDesc;
 
       document.getElementById("recommendTitle").textContent = tr.recommend;
-      document.getElementById("gameCardTitle").textContent = tr.gameTitle;
-      document.getElementById("detailGameTitle").textContent = tr.gameTitle;
-      document.getElementById("detailCategory").textContent = tr.category;
-      document.getElementById("forEveryoneLabel").textContent = tr.forEveryone;
-      document.getElementById("webBadgeMain").textContent = tr.webBadgeMain;
-      document.getElementById("webBadgeSub").textContent = tr.webBadgeSub;
-      document.getElementById("playExternalBtn").textContent = tr.playBtn;
-      document.getElementById("aboutTitle").textContent = tr.aboutTitle;
-      document.getElementById("aboutDesc").textContent = tr.aboutDesc;
-
-      document.getElementById("selfcareCardTitle").textContent = tr.games.selfcare.title;
-      document.getElementById("nyTreeCardTitle").textContent = tr.games.ny_tree.title;
-      document.getElementById("nyTeaCardTitle").textContent = tr.games.ny_tea.title;
-      document.getElementById("nyFrostCardTitle").textContent = tr.games.ny_frost.title;
-      renderPreRegState();
-
       document.getElementById("reviewsSectionTitle").textContent = tr.reviewsTitle;
       document.getElementById("reviewsNoteText").textContent = tr.reviewsNote;
       document.getElementById("rateBoxTitle").textContent = tr.rateTitle;
@@ -2279,411 +1227,20 @@
       document.getElementById("revTextInput").placeholder = tr.textPlaceholder;
       document.getElementById("publishReviewBtn").textContent = tr.publishBtn;
 
-      document.getElementById("preRegReviewsTitle").textContent = tr.commentSectionTitle;
-      document.getElementById("preRegReviewsNote").textContent = tr.commentSectionNote;
-      document.getElementById("preRegRateBoxTitle").textContent = tr.commentBoxTitle;
-      document.getElementById("preRegRateBoxSub").textContent = tr.commentBoxSub;
-      document.getElementById("preRegRevNameInput").placeholder = tr.commentNamePlaceholder;
-      document.getElementById("preRegRevTextInput").placeholder = tr.commentTextPlaceholder;
-      document.getElementById("preRegPublishBtn").textContent = tr.commentPublishBtn;
-
       ["ru", "uk", "kk", "en"].forEach(code => {
-        const btn = document.getElementById("langBtn-" + code);
+        const btn = document.getElementById(`langBtn-${code}`);
         if (btn) btn.classList.toggle("active", code === currentLang);
       });
 
-      recalculateRatingUI();
-      renderReviews();
-      recalculateNyTreeRatingUI();
-      renderNyTreeReviews();
-    }
-
-    window.openLanguageModal = function () {
-      document.getElementById("langCloseRow").classList.add("visible");
-      document.getElementById("langOverlay").classList.add("open");
-    };
-
-    window.closeLanguageModal = function () {
-      document.getElementById("langOverlay").classList.remove("open");
-    };
-
-    window.chooseLanguage = function (langCode) {
-      if (!i18n[langCode]) return;
-      currentLang = langCode;
-      localStorage.setItem(LANG_KEY, langCode);
-      applyTranslations();
-      document.getElementById("langOverlay").classList.remove("open");
-    };
-
-    window.toggleSettings = function () {
-      document.getElementById("settingsPanel").classList.toggle("open");
-    };
-
-    function recalculateRatingUI() {
-      const tr = t();
-      const count = reviews.length;
-      const countsByStar = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
-      let sum = 0;
-
-      reviews.forEach(r => {
-        const s = Math.min(5, Math.max(1, Number(r.stars) || 5));
-        countsByStar[s] += 1;
-        sum += s;
-      });
-
-      const avg = count > 0 ? (sum / count) : 0;
-      const avgFormatted = avg.toFixed(1).replace(".", ",");
-
-      document.getElementById("homeRateNum").textContent = avgFormatted;
-      document.getElementById("topScoreText").textContent = avgFormatted;
-      document.getElementById("bigScoreNum").textContent = avgFormatted;
-
-      const wordStr = tr.reviewsWord(count);
-      document.getElementById("topReviewsCount").textContent = wordStr;
-      document.getElementById("exactTotalCount").textContent = wordStr;
-
-      const starSpans = document.querySelectorAll("#overviewStars span");
-      const rounded = Math.round(avg);
-      starSpans.forEach((sp, idx) => {
-        sp.classList.toggle("lit", idx < rounded);
-      });
-
-      [5, 4, 3, 2, 1].forEach(starVal => {
-        const pct = count > 0 ? Math.round((countsByStar[starVal] / count) * 100) : 0;
-        document.getElementById("bar-" + starVal).style.width = pct + "%";
-      });
-    }
-
-    function recalculateNyTreeRatingUI() {
-      const tr = t();
-      const count = nyTreeReviews.length;
-      const countsByStar = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
-      let sum = 0;
-
-      nyTreeReviews.forEach(r => {
-        const s = Math.min(5, Math.max(1, Number(r.stars) || 5));
-        countsByStar[s] += 1;
-        sum += s;
-      });
-
-      const avg = count > 0 ? (sum / count) : 0;
-      const avgFormatted = avg.toFixed(1).replace(".", ",");
-
-      const homeRate = document.getElementById("homeNyTreeRateNum");
-      if (homeRate) homeRate.textContent = avgFormatted;
-      document.getElementById("preRegBigScoreNum").textContent = avgFormatted;
-      document.getElementById("preRegTotalCount").textContent = tr.reviewsWord(count);
-
-      const starSpans = document.querySelectorAll("#preRegOverviewStars span");
-      const rounded = Math.round(avg);
-      starSpans.forEach((sp, idx) => {
-        sp.classList.toggle("lit", idx < rounded);
-      });
-
-      [5, 4, 3, 2, 1].forEach(starVal => {
-        const pct = count > 0 ? Math.round((countsByStar[starVal] / count) * 100) : 0;
-        document.getElementById("preReg-bar-" + starVal).style.width = pct + "%";
-      });
-    }
-
-    window.selectStar = function (val) {
-      selectedStars = val;
-      document.querySelectorAll("#starPicker .pick-star").forEach(el => {
-        el.classList.toggle("active", parseInt(el.dataset.val, 10) <= val);
-      });
-      document.getElementById("reviewFormFields").classList.add("open");
-    };
-
-    window.selectPreRegStar = function (val) {
-      selectedPreRegStars = val;
-      document.querySelectorAll("#preRegStarPicker .pick-star").forEach(el => {
-        el.classList.toggle("active", parseInt(el.dataset.val, 10) <= val);
-      });
-      document.getElementById("preRegReviewFormFields").classList.add("open");
-    };
-
-    window.publishReview = async function () {
-      if (selectedStars === 0) return;
-      const tr = t();
-
-      const nameRaw = document.getElementById("revNameInput").value.trim();
-      const textRaw = document.getElementById("revTextInput").value.trim();
-      const author = nameRaw || tr.defaultAuthor;
-      const text = textRaw || tr.defaultText;
-      const colors = ["#0b57d0", "#1e8e3e", "#d93025", "#e37400", "#8430ce"];
-      const color = colors[reviews.length % colors.length];
-
-      const now = new Date();
-      const dd = String(now.getDate()).padStart(2, "0");
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const yyyy = now.getFullYear();
-
-      await push(reviewsRef, {
-        author,
-        authorKey: myPlayerKey,
-        letter: author.charAt(0).toUpperCase(),
-        color,
-        stars: selectedStars,
-        date: `${dd}.${mm}.${yyyy}`,
-        text,
-        likes: 0,
-        likedBy: {},
-        replies: [],
-        createdAt: Date.now()
-      });
-
-      document.getElementById("revNameInput").value = "";
-      document.getElementById("revTextInput").value = "";
-      document.getElementById("reviewFormFields").classList.remove("open");
-      selectedStars = 0;
-      document.querySelectorAll("#starPicker .pick-star").forEach(el => el.classList.remove("active"));
-    };
-
-    window.publishPreRegReview = async function () {
-      if (selectedPreRegStars === 0) return;
-      const tr = t();
-
-      const nameRaw = document.getElementById("preRegRevNameInput").value.trim();
-      const textRaw = document.getElementById("preRegRevTextInput").value.trim();
-      const author = nameRaw || tr.defaultAuthor;
-      const text = textRaw || tr.defaultText;
-      const colors = ["#0b57d0", "#1e8e3e", "#d93025", "#e37400", "#8430ce"];
-      const color = colors[nyTreeReviews.length % colors.length];
-
-      const now = new Date();
-      const dd = String(now.getDate()).padStart(2, "0");
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const yyyy = now.getFullYear();
-
-      await push(nyTreeReviewsRef, {
-        author,
-        authorKey: myPlayerKey,
-        letter: author.charAt(0).toUpperCase(),
-        color,
-        stars: selectedPreRegStars,
-        date: `${dd}.${mm}.${yyyy}`,
-        text,
-        likes: 0,
-        likedBy: {},
-        replies: [],
-        createdAt: Date.now()
-      });
-
-      document.getElementById("preRegRevNameInput").value = "";
-      document.getElementById("preRegRevTextInput").value = "";
-      document.getElementById("preRegReviewFormFields").classList.remove("open");
-      selectedPreRegStars = 0;
-      document.querySelectorAll("#preRegStarPicker .pick-star").forEach(el => el.classList.remove("active"));
-    };
-
-    window.deleteOwnReview = async function (id, dbPath = "bird_sort_reviews") {
-      const tr = t();
-      const pool = dbPath === "winter_tree_reviews" ? nyTreeReviews : reviews;
-      const target = pool.find(r => r.id === id);
-      if (!target || !target.authorKey || target.authorKey !== myPlayerKey) {
-        alert(tr.cantDeleteOther);
-        return;
+      renderGamesGrid();
+      if (document.getElementById("detailView").style.display === "block") {
+        renderDetailHeader();
+        renderDetailReviews();
       }
-      if (!confirm(tr.confirmDeleteOwn)) return;
-      await remove(ref(db, `${dbPath}/${id}`));
-    };
-
-    window.voteReview = async function (id, dir, dbPath = "bird_sort_reviews") {
-      if (dir !== "up") return;
-      const reviewNodeRef = ref(db, `${dbPath}/${id}`);
-      await runTransaction(reviewNodeRef, currentData => {
-        if (!currentData) return currentData;
-        const likedBy = (currentData.likedBy && typeof currentData.likedBy === "object")
-          ? { ...currentData.likedBy }
-          : {};
-        if (likedBy[myPlayerKey]) {
-          delete likedBy[myPlayerKey];
-        } else {
-          likedBy[myPlayerKey] = true;
-        }
-        currentData.likedBy = likedBy;
-        currentData.likes = Object.values(likedBy).filter(Boolean).length;
-        return currentData;
-      });
-    };
-
-    window.toggleReplyBox = function (id) {
-      const form = document.getElementById("reply-form-" + id);
-      if (!form) return;
-      form.classList.toggle("open");
-      const inp = form.querySelector("input");
-      if (inp && form.classList.contains("open")) inp.focus();
-    };
-
-    window.addReply = async function (id, dbPath = "bird_sort_reviews") {
-      const form = document.getElementById("reply-form-" + id);
-      const inp = form.querySelector("input");
-      const txt = inp.value.trim();
-      if (!txt) return;
-
-      const tr = t();
-      const pool = dbPath === "winter_tree_reviews" ? nyTreeReviews : reviews;
-      const item = pool.find(r => r.id === id);
-      const existingReplies = Array.isArray(item?.replies) ? item.replies : [];
-      existingReplies.push({ author: tr.defaultReplyAuthor, text: txt });
-
-      await update(ref(db, `${dbPath}/${id}`), {
-        replies: existingReplies
-      });
-      inp.value = "";
-    };
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
-
-    function renderReviewsInto(containerId, items, dbPath, emptyMsg) {
-      const tr = t();
-      const list = document.getElementById(containerId);
-      list.innerHTML = "";
-
-      if (items.length === 0) {
-        list.innerHTML = `<div class="empty-reviews-msg">${escapeHtml(emptyMsg)}</div>`;
-        return;
-      }
-
-      items.forEach(rev => {
-        const isMine = Boolean(rev.authorKey && rev.authorKey === myPlayerKey);
-        const likedByMe = hasPlayerLiked(rev);
-        const likesTotal = getLikesCount(rev);
-        const sCount = Math.min(5, Math.max(1, Number(rev.stars) || 5));
-        const starsStr = "★".repeat(sCount) + "☆".repeat(5 - sCount);
-        const repliesArr = Array.isArray(rev.replies) ? rev.replies : [];
-
-        let repliesHtml = "";
-        if (repliesArr.length > 0) {
-          repliesHtml =
-            `<div class="replies-container">` +
-            repliesArr
-              .map(
-                rep => `
-              <div class="reply-item">
-                <div class="reply-author"><span>${escapeHtml(rep.author || tr.defaultReplyAuthor)}</span></div>
-                <div>${escapeHtml(rep.text || "")}</div>
-              </div>`
-              )
-              .join("") +
-            `</div>`;
-        }
-
-        const deleteBtnHtml = isMine
-          ? `<button class="delete-own-btn" onclick="deleteOwnReview('${rev.id}', '${dbPath}')">${escapeHtml(tr.deleteOwnBtn)}</button>`
-          : "";
-
-        const card = document.createElement("div");
-        card.className = "review-card";
-        card.innerHTML = `
-          <div class="rev-head">
-            <div class="rev-user">
-              <div class="rev-avatar" style="background:${escapeHtml(rev.color || "#0b57d0")};">${escapeHtml(rev.letter || "П")}</div>
-              <div class="rev-author-name">${escapeHtml(rev.author)}</div>
-            </div>
-            <div class="rev-head-actions">
-              ${deleteBtnHtml}
-              <div class="rev-dots" title="${escapeHtml(tr.replyBtn)}" onclick="toggleReplyBox('${rev.id}')">⋮</div>
-            </div>
-          </div>
-
-          <div class="rev-meta-line">
-            <span class="rev-stars">${starsStr}</span>
-            <span class="rev-date">${escapeHtml(rev.date || "")}</span>
-          </div>
-
-          <p class="rev-text">${escapeHtml(rev.text)}</p>
-
-          <div class="rev-footer">
-            <span>${escapeHtml(tr.helpfulQuestion)}</span>
-            <div class="helpful-actions">
-              <button class="thumb-btn ${likedByMe ? "liked" : ""}" onclick="voteReview('${rev.id}', 'up', '${dbPath}')">
-                👍 <span>${likesTotal}</span>
-              </button>
-              <button class="reply-toggle-btn" onclick="toggleReplyBox('${rev.id}')">${escapeHtml(tr.replyBtn)}</button>
-            </div>
-          </div>
-
-          ${repliesHtml}
-
-          <div class="reply-form" id="reply-form-${rev.id}">
-            <input type="text" class="input-clean" placeholder="${escapeHtml(tr.replyPlaceholder)}">
-            <button class="submit-review-btn" onclick="addReply('${rev.id}', '${dbPath}')">${escapeHtml(tr.sendReplyBtn)}</button>
-          </div>
-        `;
-        list.appendChild(card);
-      });
-    }
-
-    function renderReviews() {
-      renderReviewsInto("reviewsList", reviews, "bird_sort_reviews", t().emptyReviews);
-    }
-
-    function renderNyTreeReviews() {
-      renderReviewsInto("preRegReviewsList", nyTreeReviews, "winter_tree_reviews", t().emptyComments);
-    }
-
-    onValue(reviewsRef, snapshot => {
-      const val = snapshot.val();
-      if (!val) {
-        reviews = [];
-      } else {
-        reviews = Object.entries(val).map(([id, data]) => ({ id, ...data }));
-        reviews.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      }
-      recalculateRatingUI();
-      renderReviews();
-    });
-
-    onValue(nyTreeReviewsRef, snapshot => {
-      const val = snapshot.val();
-      if (!val) {
-        nyTreeReviews = [];
-      } else {
-        nyTreeReviews = Object.entries(val).map(([id, data]) => ({ id, ...data }));
-        nyTreeReviews.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      }
-      recalculateNyTreeRatingUI();
-      renderNyTreeReviews();
-    });
-
-    window.toggleFont = function () {
-      document.body.classList.toggle("large-font");
-    };
-
-    window.showHome = function () {
-      document.getElementById("detailBirdsView").style.display = "none";
-      document.getElementById("detailPreRegView").style.display = "none";
-      document.getElementById("homeView").style.display = "block";
-      document.getElementById("homeBtn").style.display = "none";
-      window.scrollTo(0, 0);
-    };
-
-    window.openDetail = function (gameId) {
-      document.getElementById("homeView").style.display = "none";
-      document.getElementById("homeBtn").style.display = "inline-block";
-
-      if (gameId === "birds") {
-        document.getElementById("detailPreRegView").style.display = "none";
-        document.getElementById("detailBirdsView").style.display = "block";
-        recalculateRatingUI();
-        renderReviews();
-      } else {
-        activePreRegGameId = preRegGamesMeta[gameId] ? gameId : "selfcare";
-        document.getElementById("detailBirdsView").style.display = "none";
-        document.getElementById("detailPreRegView").style.display = "block";
-        renderPreRegState();
-      }
-      window.scrollTo(0, 0);
-    };
 
     applyTranslations();
+    subscribeHomeRatings();
     if (!localStorage.getItem(LANG_KEY)) {
       document.getElementById("langOverlay").classList.add("open");
     }
