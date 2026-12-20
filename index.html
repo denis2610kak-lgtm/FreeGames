@@ -292,11 +292,16 @@
     .stat-sub { font-size: 0.8em; color: var(--muted); margin-top: 2px; }
     .stat-divider { width: 1px; height: 28px; background: var(--border); }
 
-    .play-big-btn { display: block; width: 100%; text-align: center; text-decoration: none; background: var(--green); color: #fff; border: none; border-radius: 999px; padding: 13px 20px; font-size: 1.05em; font-weight: 700; cursor: pointer; margin-bottom: 12px; }
+    .detail-actions { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .play-big-btn { display: block; width: 100%; text-align: center; text-decoration: none; background: var(--green); color: #fff; border: none; border-radius: 999px; padding: 13px 20px; font-size: 1.05em; font-weight: 700; cursor: pointer; }
     .play-big-btn:hover { background: var(--green-dark); }
 
-    .prereg-big-btn { display: block; width: 100%; text-align: center; background: var(--blue); color: #fff; border: none; border-radius: 999px; padding: 13px 20px; font-size: 1.05em; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+    .prereg-big-btn { display: block; width: 100%; text-align: center; background: var(--blue); color: #fff; border: none; border-radius: 999px; padding: 13px 20px; font-size: 1.05em; font-weight: 700; cursor: pointer; }
     .prereg-big-btn.registered { background: #e6f4ea; color: #137333; border: 1.5px solid #34a853; }
+
+    .share-big-btn { display: block; width: 100%; text-align: center; background: var(--surface); color: var(--text); border: 1.5px solid var(--border); border-radius: 999px; padding: 11px 20px; font-size: 0.98em; font-weight: 700; cursor: pointer; }
+    .share-big-btn:hover { background: #eceef2; }
+    .share-big-btn.copied { background: #e6f4ea; color: #137333; border-color: #34a853; }
 
     .prereg-info-banner { background: #f0f4ff; border: 1px solid #d2e3fc; border-radius: 14px; padding: 12px 14px; margin-bottom: 20px; font-size: 0.88em; color: #1e3a8a; }
     .prereg-info-banner.registered { background: #e6f4ea; border-color: #ceead6; color: #137333; }
@@ -481,8 +486,12 @@
         </div>
       </div>
 
-      <a class="play-big-btn" id="playBtn" target="_blank" rel="noopener noreferrer" style="display:none;">▶ Играть</a>
-      <button class="prereg-big-btn" id="preRegBtn" onclick="toggleActivePreReg()" style="display:none;">Предзаказ</button>
+      <div class="detail-actions">
+        <a class="play-big-btn" id="playBtn" target="_blank" rel="noopener noreferrer" style="display:none;">▶ Играть</a>
+        <button class="prereg-big-btn" id="preRegBtn" onclick="toggleActivePreReg()" style="display:none;">Предзаказ</button>
+        <button class="share-big-btn" id="shareGameBtn" onclick="shareActiveGameLink()">🔗 Поделиться</button>
+      </div>
+
       <div class="prereg-info-banner" id="preRegBanner" style="display:none;"></div>
 
       <div class="about-block">
@@ -564,10 +573,13 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    // Единый массив игр (добавляйте новые игры сюда с уникальным id)
+    const SITE_BASE_URL = "https://denis2610kak-lgtm.github.io/FreeGames/";
+
     const GAMES = [
       {
         id: "birds",
+        numericId: "100001",
+        slug: "bird-sort-2",
         icon: "🐦",
         iconClass: "ico-birds",
         playUrl: "https://denis2610kak-lgtm.github.io/Bird-Sort-2-color-puzzle/",
@@ -576,6 +588,8 @@
       },
       {
         id: "selfcare",
+        numericId: "100002",
+        slug: "self-care",
         icon: "🧴",
         iconClass: "ico-selfcare",
         playUrl: "",
@@ -584,6 +598,8 @@
       },
       {
         id: "ny_tree",
+        numericId: "100003",
+        slug: "winter-christmas-tree",
         icon: "🎄",
         iconClass: "ico-ny-tree",
         playUrl: "https://denis2610kak-lgtm.github.io/Winter-Christmas-Tree/",
@@ -593,6 +609,8 @@
       },
       {
         id: "ny_tea",
+        numericId: "100004",
+        slug: "new-year-tea",
         icon: "🫖",
         iconClass: "ico-ny-tea",
         playUrl: "",
@@ -601,6 +619,8 @@
       },
       {
         id: "ny_frost",
+        numericId: "100005",
+        slug: "frost-patterns",
         icon: "❄️",
         iconClass: "ico-ny-frost",
         playUrl: "",
@@ -610,6 +630,7 @@
     ];
 
     const GAMES_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
+    const GAMES_BY_NUMERIC_ID = Object.fromEntries(GAMES.map(g => [String(g.numericId), g]));
 
     const PLAYER_KEY_STORAGE = "bird_sort_player_key_v1";
     function getOrCreatePlayerKey() {
@@ -654,6 +675,7 @@
         setLangTitle: "Язык интерфейса", setLangCurrentPrefix: "Текущий: ", langDisplayName: "Русский", changeLangBtn: "Сменить язык",
         setFontTitle: "Размер шрифта", setFontDesc: "Крупный текст для удобного чтения", recommend: "Рекомендовать",
         forEveryone: "Для всех", webBadgeMain: "Онлайн", webBadgeSub: "Открыть игру", playBtn: "▶ Играть",
+        shareBtn: "🔗 Поделиться", shareCopiedBtn: "✓ Ссылка скопирована!",
         aboutTitle: "Об игре", chipPreReg: "Предзаказ", chipPreRegDone: "Предзаказ ✓",
         preRegBtn: "Предзаказ", preRegBtnDone: "✓ Предзаказ оформлен (нажмите для отмены)",
         preRegBannerOff: (name) => `Оформите предзаказ на «${name}», чтобы записаться на выход игры.`,
@@ -692,6 +714,7 @@
         setLangTitle: "Мова інтерфейсу", setLangCurrentPrefix: "Поточна: ", langDisplayName: "Українська", changeLangBtn: "Змінити мову",
         setFontTitle: "Розмір шрифту", setFontDesc: "Великий текст для зручного читання", recommend: "Рекомендуємо",
         forEveryone: "Для всіх", webBadgeMain: "Онлайн", webBadgeSub: "Відкрити гру", playBtn: "▶ Грати",
+        shareBtn: "🔗 Поділитися", shareCopiedBtn: "✓ Посилання скопійовано!",
         aboutTitle: "Про гру", chipPreReg: "Передзамовлення", chipPreRegDone: "Оформлено ✓",
         preRegBtn: "Передзамовлення", preRegBtnDone: "✓ Передзамовлення оформлено",
         preRegBannerOff: (name) => `Оформіть передзамовлення на «${name}».`, preRegBannerOn: (name) => `Передзамовлення на «${name}» оформлено!`,
@@ -723,6 +746,7 @@
         setLangTitle: "Интерфейс тілі", setLangCurrentPrefix: "Ағымдағы: ", langDisplayName: "Қазақша", changeLangBtn: "Тілді өзгерту",
         setFontTitle: "Қаріп өлшемі", setFontDesc: "Ірі мәтін", recommend: "Ұсынылатындар",
         forEveryone: "Барлығына", webBadgeMain: "Онлайн", webBadgeSub: "Ойынды ашу", playBtn: "▶ Ойнау",
+        shareBtn: "🔗 Бөлісу", shareCopiedBtn: "✓ Сілтеме көшірілді!",
         aboutTitle: "Ойын туралы", chipPreReg: "Алдын ала", chipPreRegDone: "Рәсімделді ✓",
         preRegBtn: "Алдын ала тапсырыс", preRegBtnDone: "✓ Рәсімделді",
         preRegBannerOff: (name) => `«${name}» ойынына алдын ала тапсырыс беріңіз.`, preRegBannerOn: (name) => `Рәсімделді!`,
@@ -754,6 +778,7 @@
         setLangTitle: "Interface language", setLangCurrentPrefix: "Current: ", langDisplayName: "English", changeLangBtn: "Change language",
         setFontTitle: "Font size", setFontDesc: "Larger text", recommend: "Recommended",
         forEveryone: "Everyone", webBadgeMain: "Online", webBadgeSub: "Open game", playBtn: "▶ Play",
+        shareBtn: "🔗 Share", shareCopiedBtn: "✓ Link copied!",
         aboutTitle: "About this game", chipPreReg: "Pre-register", chipPreRegDone: "Registered ✓",
         preRegBtn: "Pre-register", preRegBtnDone: "✓ Pre-registered",
         preRegBannerOff: (name) => `Pre-register for "${name}".`, preRegBannerOn: (name) => `Pre-registered for "${name}"!`,
@@ -779,6 +804,31 @@
     const t = () => i18n[currentLang] || i18n.ru;
     const reviewsRef = (gameId) => ref(db, `reviews/${gameId}`);
 
+    function getGameHash(game) {
+      return `#/games/${game.numericId}/${game.slug || game.id}`;
+    }
+
+    function getShareUrl(game) {
+      const originBase = (window.location.origin && window.location.origin !== "null")
+        ? `${window.location.origin}${window.location.pathname}`
+        : SITE_BASE_URL;
+      const normalizedBase = originBase.endsWith("/") ? originBase : `${originBase}/`;
+      return `${normalizedBase}${getGameHash(game)}`;
+    }
+
+    function setUrlForGame(game) {
+      const targetHash = getGameHash(game);
+      if (window.location.hash !== targetHash) {
+        window.history.pushState({ gameId: game.id }, "", targetHash);
+      }
+    }
+
+    function clearUrlToHome() {
+      if (window.location.hash) {
+        window.history.pushState({ home: true }, "", window.location.pathname + window.location.search);
+      }
+    }
+
     function getLikesCount(rev) {
       if (rev.likedBy && typeof rev.likedBy === "object") {
         return Object.values(rev.likedBy).filter(Boolean).length;
@@ -798,7 +848,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Снегопад
     const snowCanvas = document.getElementById("nySnowCanvas");
     const snowCtx = snowCanvas.getContext("2d");
     let snowflakes = [];
@@ -963,6 +1012,10 @@
         banner.style.display = "none";
       }
 
+      const shareBtn = document.getElementById("shareGameBtn");
+      shareBtn.classList.remove("copied");
+      shareBtn.textContent = tr.shareBtn;
+
       const extraBlock = document.getElementById("extraStatBlock");
       const extraDivider = document.getElementById("extraStatDivider");
       if (game.releaseDate) {
@@ -1063,6 +1116,34 @@
       });
     }
 
+    window.shareActiveGameLink = async function () {
+      const game = GAMES_BY_ID[activeGameId] || GAMES[0];
+      const url = getShareUrl(game);
+      const tr = t();
+      const btn = document.getElementById("shareGameBtn");
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+        } else {
+          const inp = document.createElement("input");
+          inp.value = url;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand("copy");
+          document.body.removeChild(inp);
+        }
+        btn.classList.add("copied");
+        btn.textContent = tr.shareCopiedBtn;
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.textContent = tr.shareBtn;
+        }, 2000);
+      } catch {
+        prompt(tr.shareBtn, url);
+      }
+    };
+
     window.toggleActivePreReg = function () {
       preRegMap[activeGameId] = !Boolean(preRegMap[activeGameId]);
       localStorage.setItem(PREREG_MAP_KEY, JSON.stringify(preRegMap));
@@ -1161,17 +1242,19 @@
       inp.value = "";
     };
 
-    window.showHome = function () {
+    window.showHome = function (syncHistory = true) {
       if (activeDetailUnsub) { activeDetailUnsub(); activeDetailUnsub = null; }
       document.getElementById("detailView").style.display = "none";
       document.getElementById("homeView").style.display = "block";
       document.getElementById("homeBtn").style.display = "none";
+      if (syncHistory) clearUrlToHome();
       renderGamesGrid();
       window.scrollTo(0, 0);
     };
 
-    window.openDetail = function (gameId) {
-      activeGameId = GAMES_BY_ID[gameId] ? gameId : GAMES[0].id;
+    window.openDetail = function (gameId, syncHistory = true) {
+      const game = GAMES_BY_ID[gameId] || GAMES[0];
+      activeGameId = game.id;
       selectedStars = 0;
       document.querySelectorAll("#starPicker .pick-star").forEach(el => el.classList.remove("active"));
       document.getElementById("reviewFormFields").classList.remove("open");
@@ -1180,11 +1263,30 @@
       document.getElementById("detailView").style.display = "block";
       document.getElementById("homeBtn").style.display = "inline-block";
 
+      if (syncHistory) setUrlForGame(game);
+
       renderDetailHeader();
       renderDetailReviews();
-      subscribeDetailGame(activeGameId);
+      subscribeDetailGame(game.id);
       window.scrollTo(0, 0);
     };
+
+    function openGameFromHash() {
+      const match = window.location.hash.match(/#\/games\/(\d+)/);
+      if (match) {
+        const game = GAMES_BY_NUMERIC_ID[match[1]];
+        if (game) {
+          openDetail(game.id, false);
+          return;
+        }
+      }
+      if (document.getElementById("detailView").style.display === "block") {
+        showHome(false);
+      }
+    }
+
+    window.addEventListener("hashchange", openGameFromHash);
+    window.addEventListener("popstate", openGameFromHash);
 
     function applyTranslations() {
       const tr = t();
@@ -1241,6 +1343,7 @@
 
     applyTranslations();
     subscribeHomeRatings();
+    openGameFromHash();
     if (!localStorage.getItem(LANG_KEY)) {
       document.getElementById("langOverlay").classList.add("open");
     }
