@@ -579,6 +579,8 @@
       runTransaction
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
+    const MAX_STARS = 5;
+
     const firebaseConfig = {
       apiKey: "AIzaSyD7BVFAP9K0DFirfWGtqOmALG2SYfp0Lzg",
       authDomain: "myfr-41299.firebaseapp.com",
@@ -851,7 +853,7 @@
 
       valid.forEach(r => {
         const raw = Number(r.stars);
-        const s = Number.isFinite(raw) ? Math.min(5, Math.max(1, Math.round(raw))) : 5;
+        const s = Number.isFinite(raw) ? Math.min(MAX_STARS, Math.max(1, Math.round(raw))) : MAX_STARS;
         countsByStar[s] += 1;
         sum += s;
       });
@@ -1055,8 +1057,8 @@
         const isMine = Boolean(rev.authorKey && rev.authorKey === myPlayerKey);
         const likedByMe = hasPlayerLiked(rev);
         const likesTotal = getLikesCount(rev);
-        const sCount = Math.min(5, Math.max(1, Number(rev.stars) || 5));
-        const starsStr = "★".repeat(sCount) + "☆".repeat(5 - sCount);
+        const sCount = Math.min(MAX_STARS, Math.max(1, Number(rev.stars) || MAX_STARS));
+        const starsStr = "★".repeat(sCount) + "☆".repeat(MAX_STARS - sCount);
         const repliesArr = Array.isArray(rev.replies) ? rev.replies : [];
 
         const repliesHtml = repliesArr.length
@@ -1154,8 +1156,8 @@
     };
 
     window.selectStar = function (val) {
-      selectedStars = val;
-      document.querySelectorAll("#starPicker .pick-star").forEach(el => el.classList.toggle("active", Number(el.dataset.val) <= val));
+      selectedStars = Math.min(MAX_STARS, Math.max(1, Number(val) || 1));
+      document.querySelectorAll("#starPicker .pick-star").forEach(el => el.classList.toggle("active", Number(el.dataset.val) <= selectedStars));
       document.getElementById("reviewFormFields").classList.add("open");
     };
 
