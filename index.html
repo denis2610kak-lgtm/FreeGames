@@ -255,7 +255,7 @@
     .settings-row:last-child { border-bottom: none; }
 
     .page-wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 14px 16px 48px; }
-    .shelf { padding: 6px 0 18px; }
+    .shelf { padding: 6px 0 22px; }
     .shelf-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px 14px; }
     .shelf-title { margin: 0; font-size: 1.25em; font-weight: 600; }
     .shelf-arrow { font-size: 1.5em; color: #666; cursor: pointer; }
@@ -279,92 +279,28 @@
     .pre-chip { display: inline-block; font-size: 0.75em; font-weight: 700; color: var(--blue); background: #e8f0fe; padding: 2px 8px; border-radius: 999px; }
     .pre-chip.registered { color: #137333; background: #e6f4ea; }
     .app-label { margin-top: 8px; font-size: 0.95em; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
-    .app-rate { margin-top: 3px; font-size: 0.82em; color: #8a8f98; display: flex; align-items: center; gap: 3px; font-weight: 600; }
+    .app-rate { margin-top: 3px; font-size: 0.82em; color: #8a8f98; display: flex; align-items: center; gap: 4px; font-weight: 600; flex-wrap: wrap; }
     .star-icon { color: var(--star); }
 
-    .top-reviews-section {
-      margin-top: 26px;
-      padding: 18px;
-      border-radius: 22px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-
-    .top-reviews-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .top-review-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 14px;
-      cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-
-    .top-review-row:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    }
-
-    .top-review-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .top-rank {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--card-gray);
+    /* Топ по отзывам — в том же frame-стиле, что и «Рекомендовать» */
+    .top-shelf { display: none; margin-top: 16px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .top-shelf.visible { display: block; }
+    .top-rank-badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      z-index: 2;
+      background: rgba(28, 29, 31, 0.82);
+      color: #fff;
+      font-size: 0.72em;
       font-weight: 800;
-      font-size: 0.85em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      padding: 2px 7px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
     }
 
-    .top-rank.gold { background: #fef3c7; color: #b45309; }
-    .top-rank.silver { background: #e5e7eb; color: #374151; }
-    .top-rank.bronze { background: #ffedd5; color: #9a3412; }
-
-    .top-mini-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      flex-shrink: 0;
-    }
-
-    .top-game-meta { min-width: 0; }
-    .top-game-title { font-weight: 600; font-size: 0.96em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .top-game-sub { font-size: 0.82em; color: var(--muted); }
-
-    .top-review-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-      font-weight: 700;
-      font-size: 0.9em;
-    }
-
-    .detail-screen { display: none; max-width: 780px; margin: 8px auto; padding: 8px 4px 30px; }
-    .detail-top { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+    .detail-screen { display: none; max-width: 780px; margin: 8px auto; padding: 8px 4px 36px; min-width: 0; }
+    .detail-top { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; min-width: 0; }
     .detail-icon-box { width: 82px; height: 82px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.8rem; flex-shrink: 0; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
     .detail-stats-row { display: flex; align-items: center; gap: 22px; margin-bottom: 18px; padding: 4px 0; flex-wrap: wrap; }
     .stat-block { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -388,19 +324,19 @@
     .prereg-info-banner.registered { background: #e6f4ea; border-color: #ceead6; color: #137333; }
 
     .about-block { margin-bottom: 26px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
-    .reviews-section { margin-top: 8px; }
+    .reviews-section { margin-top: 8px; min-width: 0; }
     .reviews-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 10px; flex-wrap: wrap; }
     .reviews-header h3 { margin: 0; font-size: 1.25em; font-weight: 600; }
     .db-status-tag { font-size: 0.78em; padding: 3px 9px; border-radius: 999px; background: #e6f4ea; color: #137333; font-weight: 600; }
     .reviews-note { margin: 0 0 18px; font-size: 0.82em; color: var(--muted); }
 
-    .rating-overview { display: flex; align-items: center; gap: 24px; margin-bottom: 22px; }
+    .rating-overview { display: flex; align-items: center; gap: 24px; margin-bottom: 22px; flex-wrap: wrap; }
     .rating-big-col { display: flex; flex-direction: column; align-items: flex-start; min-width: 115px; }
     .rating-huge-num { font-size: 3.3em; font-weight: 500; line-height: 1; color: var(--blue); }
     .rating-blue-stars { margin-top: 8px; display: flex; gap: 2px; font-size: 1.05em; color: #dadce0; }
     .rating-blue-stars .lit { color: var(--blue); }
     .rating-total-count { margin-top: 6px; font-size: 0.82em; color: var(--muted); }
-    .rating-bars-col { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+    .rating-bars-col { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 5px; }
     .bar-row { display: flex; align-items: center; gap: 10px; font-size: 0.82em; }
     .bar-num { width: 10px; text-align: right; font-weight: 500; }
     .bar-track { flex: 1; height: 8px; background: #e8eaed; border-radius: 999px; overflow: hidden; }
@@ -415,35 +351,36 @@
 
     .review-form-fields { display: none; flex-direction: column; gap: 10px; margin-top: 10px; }
     .review-form-fields.open { display: flex; }
-    .input-clean { width: 100%; padding: 10px 12px; border: 1px solid #dadce0; border-radius: 10px; font-family: inherit; font-size: 0.95em; outline: none; }
+    .input-clean { width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid #dadce0; border-radius: 10px; font-family: inherit; font-size: 0.95em; outline: none; }
     .input-clean:focus { border-color: var(--blue); }
-    .submit-review-btn { align-self: flex-start; background: var(--blue); color: #fff; border: none; border-radius: 999px; padding: 9px 20px; font-weight: 600; font-size: 0.92em; cursor: pointer; }
+    .submit-review-btn { align-self: flex-start; flex-shrink: 0; background: var(--blue); color: #fff; border: none; border-radius: 999px; padding: 9px 20px; font-weight: 600; font-size: 0.92em; cursor: pointer; }
     .submit-review-btn:hover { background: var(--blue-dark); }
 
-    .reviews-list { display: flex; flex-direction: column; gap: 14px; }
+    .reviews-list { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     .empty-reviews-msg { background: var(--card-gray); border-radius: 16px; padding: 18px; color: var(--muted); font-size: 0.92em; }
-    .review-card { background: var(--card-gray); border-radius: 20px; padding: 18px; }
-    .rev-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
-    .rev-user { display: flex; align-items: center; gap: 12px; }
+    .review-card { background: var(--card-gray); border-radius: 20px; padding: 18px; min-width: 0; overflow: hidden; }
+    .rev-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; min-width: 0; }
+    .rev-user { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .rev-avatar { width: 36px; height: 36px; border-radius: 50%; color: #fff; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .rev-author-name { font-weight: 500; font-size: 0.98em; }
-    .rev-head-actions { display: flex; align-items: center; gap: 6px; }
+    .rev-author-name { font-weight: 500; font-size: 0.98em; overflow-wrap: anywhere; }
+    .rev-head-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .delete-own-btn { background: #fff; color: var(--red); border: 1px solid #f3c6c2; border-radius: 999px; padding: 4px 10px; font-size: 0.78em; font-weight: 600; cursor: pointer; }
     .rev-dots { color: var(--muted); font-size: 1.2em; padding: 2px 6px; cursor: pointer; }
     .rev-meta-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .rev-stars { color: var(--blue); font-size: 0.9em; letter-spacing: 1px; }
     .rev-date { font-size: 0.84em; color: var(--muted); }
-    .rev-text { margin: 0 0 14px; color: #202124; font-size: 0.96em; }
+    .rev-text { margin: 0 0 14px; color: #202124; font-size: 0.96em; overflow-wrap: anywhere; }
     .rev-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85em; color: var(--muted); }
-    .helpful-actions { display: flex; align-items: center; gap: 14px; }
-    .thumb-btn { background: none; border: 1px solid transparent; color: var(--text); font-size: 1em; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 8px; font-weight: 600; }
+    .helpful-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+    .thumb-btn { background: #fff; border: 1px solid var(--border); color: var(--text); font-size: 0.95em; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; font-weight: 600; }
     .thumb-btn.liked { color: var(--blue); background: rgba(26, 115, 232, 0.12); border-color: rgba(26, 115, 232, 0.35); }
-    .reply-toggle-btn { background: none; border: none; color: var(--blue); font-weight: 600; font-size: 0.95em; cursor: pointer; padding: 4px 6px; }
+    .reply-toggle-btn { background: #fff; border: 1px solid var(--border); border-radius: 999px; color: var(--blue); font-weight: 600; font-size: 0.9em; cursor: pointer; padding: 5px 12px; }
     .replies-container { margin-top: 12px; padding-left: 12px; border-left: 3px solid #cbd5e1; display: flex; flex-direction: column; gap: 8px; }
-    .reply-item { background: #fff; border-radius: 12px; padding: 10px 12px; font-size: 0.9em; }
+    .reply-item { background: #fff; border-radius: 12px; padding: 10px 12px; font-size: 0.9em; overflow-wrap: anywhere; }
     .reply-author { font-weight: 600; margin-bottom: 3px; }
-    .reply-form { display: none; margin-top: 10px; gap: 8px; }
+    .reply-form { display: none; margin-top: 10px; gap: 8px; flex-wrap: wrap; }
     .reply-form.open { display: flex; }
+    .reply-form .input-clean { flex: 1; min-width: 180px; }
   </style>
 </head>
 <body>
@@ -539,12 +476,12 @@
       </div>
       <div class="icon-row" id="gamesGrid"></div>
 
-      <div class="top-reviews-section" id="topReviewsSection">
-        <div class="shelf-head" style="padding-bottom:6px;">
+      <!-- Топ по отзывам в frame-стиле (только игры с count > 0) -->
+      <div class="top-shelf" id="topReviewsShelf">
+        <div class="shelf-head">
           <h2 class="shelf-title" id="topReviewsTitle">Топ по отзывам</h2>
-          <span class="db-status-tag">Firebase Realtime DB</span>
         </div>
-        <div class="top-reviews-list" id="topReviewsList"></div>
+        <div class="icon-row" id="topReviewsList"></div>
       </div>
     </section>
 
@@ -665,57 +602,11 @@
     const SITE_BASE_URL = "https://denis2610kak-lgtm.github.io/FreeGames/";
 
     const GAMES = [
-      {
-        id: "birds",
-        numericId: "100001",
-        slug: "bird-sort-2",
-        icon: "🐦",
-        iconClass: "ico-birds",
-        playUrl: "https://denis2610kak-lgtm.github.io/Bird-Sort-2-color-puzzle/",
-        preOrder: false,
-        showOnHomeRating: true
-      },
-      {
-        id: "selfcare",
-        numericId: "100002",
-        slug: "self-care",
-        icon: "🧴",
-        iconClass: "ico-selfcare",
-        playUrl: "",
-        preOrder: true,
-        showOnHomeRating: false
-      },
-      {
-        id: "ny_tree",
-        numericId: "100003",
-        slug: "winter-christmas-tree",
-        icon: "🎄",
-        iconClass: "ico-ny-tree",
-        playUrl: "https://denis2610kak-lgtm.github.io/Winter-Christmas-Tree/",
-        releaseDate: "19 декабря 2026",
-        preOrder: false,
-        showOnHomeRating: true
-      },
-      {
-        id: "ny_tea",
-        numericId: "100004",
-        slug: "new-year-tea",
-        icon: "🫖",
-        iconClass: "ico-ny-tea",
-        playUrl: "",
-        preOrder: true,
-        showOnHomeRating: false
-      },
-      {
-        id: "ny_frost",
-        numericId: "100005",
-        slug: "frost-patterns",
-        icon: "❄️",
-        iconClass: "ico-ny-frost",
-        playUrl: "",
-        preOrder: true,
-        showOnHomeRating: false
-      }
+      { id: "birds", numericId: "100001", slug: "bird-sort-2", icon: "🐦", iconClass: "ico-birds", playUrl: "https://denis2610kak-lgtm.github.io/Bird-Sort-2-color-puzzle/", preOrder: false },
+      { id: "selfcare", numericId: "100002", slug: "self-care", icon: "🧴", iconClass: "ico-selfcare", playUrl: "", preOrder: true },
+      { id: "ny_tree", numericId: "100003", slug: "winter-christmas-tree", icon: "🎄", iconClass: "ico-ny-tree", playUrl: "https://denis2610kak-lgtm.github.io/Winter-Christmas-Tree/", releaseDate: "19 декабря 2026", preOrder: false },
+      { id: "ny_tea", numericId: "100004", slug: "new-year-tea", icon: "🫖", iconClass: "ico-ny-tea", playUrl: "", preOrder: true },
+      { id: "ny_frost", numericId: "100005", slug: "frost-patterns", icon: "❄️", iconClass: "ico-ny-frost", playUrl: "", preOrder: true }
     ];
 
     const GAMES_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
@@ -737,11 +628,7 @@
 
     const PREREG_MAP_KEY = "market_prereg_games_v1";
     let preRegMap = {};
-    try {
-      preRegMap = JSON.parse(localStorage.getItem(PREREG_MAP_KEY) || "{}");
-    } catch {
-      preRegMap = {};
-    }
+    try { preRegMap = JSON.parse(localStorage.getItem(PREREG_MAP_KEY) || "{}"); } catch { preRegMap = {}; }
 
     const LANG_KEY = "grandma_market_lang_v1";
     let currentLang = localStorage.getItem(LANG_KEY) || "ru";
@@ -797,13 +684,12 @@
         htmlLang: "uk", title: "Маркет ігор", brand: "Маркет ігор",
         settingsBtn: "⚙ Налаштування", fontBtn: "Аа Більший", backBtn: "← Назад",
         nyModalTitle: "Тема Новий рік", nyModalLead: "Святкове зимове оформлення для маркету.",
-        nyPerk1: "Зимовий світлий фон", nyPerk2: "Новорічний настрій", nyPerk3: "Можна ввімкнути або вимкнути",
-        nyEnableBtn: "Увімкнути тему Новий рік", nyDisableBtn: "Повернути звичайну тему", nyFootnote: "Вибір зберігається на пристрої.",
+        nyPerk1: "Зимовий світлий фон", nyPerk2: "Новорічний настрій", nyPerk3: "Можна вимкнути",
+        nyEnableBtn: "Увімкнути тему Новий рік", nyDisableBtn: "Повернути звичайну тему", nyFootnote: "Зберігається на пристрої.",
         setThemeTitle: "Тема Новий рік", setThemeOn: "Увімкнено тему «Новий рік»", setThemeOff: "Звичайна тема", setThemeBtn: "🎄 Тема Новий рік",
         langModalTitle: "Оберіть мову", langModalSub: "Можна змінити в налаштуваннях", closeBtn: "Закрити",
         setLangTitle: "Мова інтерфейсу", setLangCurrentPrefix: "Поточна: ", langDisplayName: "Українська", changeLangBtn: "Змінити мову",
-        setFontTitle: "Розмір шрифту", setFontDesc: "Великий текст", recommend: "Рекомендуємо",
-        topReviewsTitle: "Топ за відгуками",
+        setFontTitle: "Розмір шрифту", setFontDesc: "Великий текст", recommend: "Рекомендуємо", topReviewsTitle: "Топ за відгуками",
         forEveryone: "Для всіх", webBadgeMain: "Онлайн", webBadgeSub: "Відкрити гру", playBtn: "▶ Грати",
         shareBtn: "🔗 Поділитися", shareCopiedBtn: "✓ Посилання скопійовано!",
         aboutTitle: "Про гру", chipPreReg: "Передзамовлення", chipPreRegDone: "Оформлено ✓",
@@ -811,65 +697,63 @@
         preRegBannerOff: (name) => `Оформіть передзамовлення на «${name}».`, preRegBannerOn: (name) => `Передзамовлення на «${name}» оформлено!`,
         releaseDateLabel: "Дата",
         games: {
-          birds: { title: "Сортування Птахів 2 Головоломка", cat: "Головоломка • Сімейна колекція", desc: "Розсаджуйте пташок по гілочках." },
-          selfcare: { title: "Догляд за собою", cat: "Симулятор • Передзамовлення", desc: "Спокійна гра про догляд за собою." },
+          birds: { title: "Сортування Птахів 2 Головоломка", cat: "Головоломка", desc: "Розсаджуйте пташок по гілочках." },
+          selfcare: { title: "Догляд за собою", cat: "Симулятор", desc: "Спокійна гра про догляд за собою." },
           ny_tree: { title: "Зимова Ялинка", cat: "Новий рік • 19 грудня 2026", desc: "«Зимова Ялинка» • 19 грудня 2026." },
-          ny_tea: { title: "Новорічний Чай і Пряники", cat: "Новий рік • Передзамовлення", desc: "Затишна новорічна гра." },
-          ny_frost: { title: "Снігові Візерунки", cat: "Новий рік • Передзамовлення", desc: "Спокійна новорічна гра." }
+          ny_tea: { title: "Новорічний Чай і Пряники", cat: "Новий рік", desc: "Затишна новорічна гра." },
+          ny_frost: { title: "Снігові Візерунки", cat: "Новий рік", desc: "Спокійна новорічна гра." }
         },
-        reviewsTitle: "Оцінки та відгуки", reviewsNote: "Лише реальні відгуки",
+        reviewsTitle: "Оцінки та відгуки", reviewsNote: "Лише з реальних відгуків",
         rateTitle: "Оцініть гру", rateSub: "Натисніть на зірочку", namePlaceholder: "Ваше ім'я",
         textPlaceholder: "Напишіть відгук...", publishBtn: "Опублікувати відгук",
-        emptyReviews: "Відгуків поки немає.", helpfulQuestion: "Корисно?", replyBtn: "Відповісти", deleteOwnBtn: "Видалити",
-        confirmDeleteOwn: "Видалити ваш відгук?", cantDeleteOther: "Лише свій відгук.",
-        replyPlaceholder: "Відповідь...", sendReplyBtn: "Надіслати",
+        emptyReviews: "Відгуків поки немає.", helpfulQuestion: "Чи корисний цей відгук?", replyBtn: "Відповісти", deleteOwnBtn: "Видалити",
+        confirmDeleteOwn: "Видалити відгук?", cantDeleteOther: "Лише свій відгук.",
+        replyPlaceholder: "Написати відповідь...", sendReplyBtn: "Надіслати",
         defaultAuthor: "Користувач", defaultText: "Гарна гра!", defaultReplyAuthor: "Відповідь",
         reviewsWord: (n) => `${n} відгуків`
       },
       kk: {
         htmlLang: "kk", title: "Ойындар маркеті", brand: "Ойындар маркеті",
         settingsBtn: "⚙ Баптаулар", fontBtn: "Аа Үлкенірек", backBtn: "← Артқа",
-        nyModalTitle: "Жаңа жыл тақырыбы", nyModalLead: "Мерекелік қысқы безендіру.",
-        nyPerk1: "Қысқы ашық фон", nyPerk2: "Мерекелік көңіл күй", nyPerk3: "Қосуға немесе өшіруге болады",
-        nyEnableBtn: "Жаңа жыл тақырыбын қосу", nyDisableBtn: "Қалыпты тақырыпқа оралу", nyFootnote: "Сақталады.",
-        setThemeTitle: "Жаңа жыл тақырыбы", setThemeOn: "«Жаңа жыл» қосулы", setThemeOff: "Қалыпты тақырып", setThemeBtn: "🎄 Жаңа жыл тақырыбы",
+        nyModalTitle: "Жаңа жыл тақырыбы", nyModalLead: "Мерекелік безендіру.",
+        nyPerk1: "Қысқы фон", nyPerk2: "Мерекелік көңіл күй", nyPerk3: "Өшіруге болады",
+        nyEnableBtn: "Қосу", nyDisableBtn: "Қалыпты тақырып", nyFootnote: "Сақталады.",
+        setThemeTitle: "Жаңа жыл тақырыбы", setThemeOn: "Қосулы", setThemeOff: "Қалыпты", setThemeBtn: "🎄 Жаңа жыл",
         langModalTitle: "Тілді таңдаңыз", langModalSub: "Баптаулардан өзгертуге болады", closeBtn: "Жабу",
-        setLangTitle: "Интерфейс тілі", setLangCurrentPrefix: "Ағымдағы: ", langDisplayName: "Қазақша", changeLangBtn: "Тілді өзгерту",
-        setFontTitle: "Қаріп өлшемі", setFontDesc: "Ірі мәтін", recommend: "Ұсынылатындар",
-        topReviewsTitle: "Пікірлер тобы",
-        forEveryone: "Барлығына", webBadgeMain: "Онлайн", webBadgeSub: "Ойынды ашу", playBtn: "▶ Ойнау",
-        shareBtn: "🔗 Бөлісу", shareCopiedBtn: "✓ Сілтеме көшірілді!",
+        setLangTitle: "Тіл", setLangCurrentPrefix: "Ағымдағы: ", langDisplayName: "Қазақша", changeLangBtn: "Өзгерту",
+        setFontTitle: "Қаріп", setFontDesc: "Ірі мәтін", recommend: "Ұсынылатындар", topReviewsTitle: "Пікірлер тобы",
+        forEveryone: "Барлығына", webBadgeMain: "Онлайн", webBadgeSub: "Ашу", playBtn: "▶ Ойнау",
+        shareBtn: "🔗 Бөлісу", shareCopiedBtn: "✓ Көшірілді!",
         aboutTitle: "Ойын туралы", chipPreReg: "Алдын ала", chipPreRegDone: "Рәсімделді ✓",
         preRegBtn: "Алдын ала тапсырыс", preRegBtnDone: "✓ Рәсімделді",
-        preRegBannerOff: (name) => `«${name}» алдын ала тапсырыс.`, preRegBannerOn: (name) => `Рәсімделді!`,
+        preRegBannerOff: (name) => `«${name}» ойынына тапсырыс беріңіз.`, preRegBannerOn: (name) => `Рәсімделді!`,
         releaseDateLabel: "Күні",
         games: {
           birds: { title: "Құстарды Сұрыптау 2 Басқатырғыш", cat: "Басқатырғыш", desc: "Құстарды сұрыптаңыз." },
-          selfcare: { title: "Өзіне күтім жасау", cat: "Симулятор", desc: "Өзіне күтім жасау ойыны." },
+          selfcare: { title: "Өзіне күтім жасау", cat: "Симулятор", desc: "Күтім ойыны." },
           ny_tree: { title: "Қысқы Шырша", cat: "Жаңа жыл • 19 декабря 2026", desc: "«Қысқы Шырша»." },
-          ny_tea: { title: "Жаңа жылдық Шай және Пряниктер", cat: "Жаңа жыл", desc: "Жаңа жылдық ойын." },
-          ny_frost: { title: "Қарлы Өрнектер", cat: "Жаңа жыл", desc: "Қысқы ашықхаттар." }
+          ny_tea: { title: "Жаңа жылдық Шай және Пряниктер", cat: "Жаңа жыл", desc: "Ойын." },
+          ny_frost: { title: "Қарлы Өрнектер", cat: "Жаңа жыл", desc: "Ойын." }
         },
         reviewsTitle: "Бағалар мен пікірлер", reviewsNote: "Нақты пікірлер",
-        rateTitle: "Ойынды бағалаңыз", rateSub: "Жұлдызшаны басыңыз", namePlaceholder: "Атыңыз",
-        textPlaceholder: "Пікір жазыңыз...", publishBtn: "Жариялау",
-        emptyReviews: "Пікірлер жоқ.", helpfulQuestion: "Пайдалы ма?", replyBtn: "Жауап беру", deleteOwnBtn: "Жою",
-        confirmDeleteOwn: "Жою керек пе?", cantDeleteOther: "Тек өз пікіріңізді жоюға болады.",
+        rateTitle: "Бағалаңыз", rateSub: "Жұлдызшаны басыңыз", namePlaceholder: "Атыңыз",
+        textPlaceholder: "Пікір...", publishBtn: "Жариялау",
+        emptyReviews: "Пікірлер жоқ.", helpfulQuestion: "Пайдалы ма?", replyBtn: "Жауап", deleteOwnBtn: "Жою",
+        confirmDeleteOwn: "Жою керек пе?", cantDeleteOther: "Тек өз пікіріңізді.",
         replyPlaceholder: "Жауап...", sendReplyBtn: "Жіберу",
-        defaultAuthor: "Қолданушы", defaultText: "Жақсы ойын!", defaultReplyAuthor: "Жауап",
+        defaultAuthor: "Қолданушы", defaultText: "Жақсы!", defaultReplyAuthor: "Жауап",
         reviewsWord: (n) => `${n} пікір`
       },
       en: {
         htmlLang: "en", title: "Game Market", brand: "Game Market",
         settingsBtn: "⚙ Settings", fontBtn: "Aa Larger", backBtn: "← Back",
-        nyModalTitle: "New Year Theme", nyModalLead: "Festive winter styling for the market.",
-        nyPerk1: "Crisp winter backdrop", nyPerk2: "Holiday spirit", nyPerk3: "Switch anytime",
-        nyEnableBtn: "Turn on New Year Theme", nyDisableBtn: "Use standard theme", nyFootnote: "Saved on this device.",
-        setThemeTitle: "New Year Theme", setThemeOn: "New Year theme is active", setThemeOff: "Standard theme", setThemeBtn: "🎄 New Year Theme",
-        langModalTitle: "Choose language", langModalSub: "Changeable in Settings", closeBtn: "Close",
-        setLangTitle: "Interface language", setLangCurrentPrefix: "Current: ", langDisplayName: "English", changeLangBtn: "Change language",
-        setFontTitle: "Font size", setFontDesc: "Larger text", recommend: "Recommended",
-        topReviewsTitle: "Top by reviews",
+        nyModalTitle: "New Year Theme", nyModalLead: "Festive winter styling.",
+        nyPerk1: "Winter backdrop", nyPerk2: "Holiday spirit", nyPerk3: "Toggle anytime",
+        nyEnableBtn: "Turn on New Year Theme", nyDisableBtn: "Standard theme", nyFootnote: "Saved locally.",
+        setThemeTitle: "New Year Theme", setThemeOn: "Active", setThemeOff: "Standard", setThemeBtn: "🎄 New Year Theme",
+        langModalTitle: "Choose language", langModalSub: "Change in Settings", closeBtn: "Close",
+        setLangTitle: "Language", setLangCurrentPrefix: "Current: ", langDisplayName: "English", changeLangBtn: "Change",
+        setFontTitle: "Font size", setFontDesc: "Larger text", recommend: "Recommended", topReviewsTitle: "Top by reviews",
         forEveryone: "Everyone", webBadgeMain: "Online", webBadgeSub: "Open game", playBtn: "▶ Play",
         shareBtn: "🔗 Share", shareCopiedBtn: "✓ Link copied!",
         aboutTitle: "About this game", chipPreReg: "Pre-register", chipPreRegDone: "Registered ✓",
@@ -877,17 +761,17 @@
         preRegBannerOff: (name) => `Pre-register for "${name}".`, preRegBannerOn: (name) => `Pre-registered for "${name}"!`,
         releaseDateLabel: "Date",
         games: {
-          birds: { title: "Bird Sort 2 Color Puzzle", cat: "Puzzle • Family Collection", desc: "Sort the birds onto matching branches." },
-          selfcare: { title: "Self-Care", cat: "Simulation • Pre-register", desc: "A cozy self-care game." },
+          birds: { title: "Bird Sort 2 Color Puzzle", cat: "Puzzle", desc: "Sort the birds." },
+          selfcare: { title: "Self-Care", cat: "Simulation", desc: "Self-care game." },
           ny_tree: { title: "Winter Christmas Tree", cat: "New Year • 19 декабря 2026", desc: "Winter Christmas Tree." },
-          ny_tea: { title: "New Year Tea & Cookies", cat: "New Year • Pre-register", desc: "A warm New Year game." },
-          ny_frost: { title: "Frost Patterns", cat: "New Year • Pre-register", desc: "A calm New Year game." }
+          ny_tea: { title: "New Year Tea & Cookies", cat: "New Year", desc: "New Year game." },
+          ny_frost: { title: "Frost Patterns", cat: "New Year", desc: "New Year game." }
         },
-        reviewsTitle: "Ratings and reviews", reviewsNote: "Based on real user reviews",
-        rateTitle: "Rate this game", rateSub: "Tap a star and write a review", namePlaceholder: "Your name",
-        textPlaceholder: "Write your review...", publishBtn: "Post review",
+        reviewsTitle: "Ratings and reviews", reviewsNote: "Real user reviews only",
+        rateTitle: "Rate this game", rateSub: "Tap a star", namePlaceholder: "Your name",
+        textPlaceholder: "Write a review...", publishBtn: "Post review",
         emptyReviews: "No reviews yet.", helpfulQuestion: "Helpful?", replyBtn: "Reply", deleteOwnBtn: "Delete",
-        confirmDeleteOwn: "Delete your review?", cantDeleteOther: "You can only delete your own review.",
+        confirmDeleteOwn: "Delete review?", cantDeleteOther: "Own review only.",
         replyPlaceholder: "Write a reply...", sendReplyBtn: "Send",
         defaultAuthor: "Player", defaultText: "Nice game!", defaultReplyAuthor: "Reply",
         reviewsWord: (n) => (n === 1 ? "1 review" : `${n} reviews`)
@@ -897,10 +781,7 @@
     const t = () => i18n[currentLang] || i18n.ru;
     const reviewsRef = (gameId) => ref(db, `reviews/${gameId}`);
 
-    function getGameHash(game) {
-      return `#/games/${game.numericId}/${game.slug || game.id}`;
-    }
-
+    function getGameHash(game) { return `#/games/${game.numericId}/${game.slug || game.id}`; }
     function getShareUrl(game) {
       const originBase = (window.location.origin && window.location.origin !== "null")
         ? `${window.location.origin}${window.location.pathname}`
@@ -908,43 +789,26 @@
       const normalizedBase = originBase.endsWith("/") ? originBase : `${originBase}/`;
       return `${normalizedBase}${getGameHash(game)}`;
     }
-
     function setUrlForGame(game) {
       const targetHash = getGameHash(game);
-      if (window.location.hash !== targetHash) {
-        window.history.pushState({ gameId: game.id }, "", targetHash);
-      }
+      if (window.location.hash !== targetHash) window.history.pushState({ gameId: game.id }, "", targetHash);
     }
-
     function clearUrlToHome() {
-      if (window.location.hash) {
-        window.history.pushState({ home: true }, "", window.location.pathname + window.location.search);
-      }
+      if (window.location.hash) window.history.pushState({ home: true }, "", window.location.pathname + window.location.search);
     }
 
     function getLikesCount(rev) {
-      if (rev.likedBy && typeof rev.likedBy === "object") {
-        return Object.values(rev.likedBy).filter(Boolean).length;
-      }
+      if (rev.likedBy && typeof rev.likedBy === "object") return Object.values(rev.likedBy).filter(Boolean).length;
       return Math.max(0, Number(rev.likes) || 0);
     }
-
-    function hasPlayerLiked(rev) {
-      return Boolean(rev.likedBy && rev.likedBy[myPlayerKey]);
-    }
-
+    function hasPlayerLiked(rev) { return Boolean(rev.likedBy && rev.likedBy[myPlayerKey]); }
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     const snowCanvas = document.getElementById("nySnowCanvas");
     const snowCtx = snowCanvas.getContext("2d");
-    let snowflakes = [];
-    let snowRafId = null;
+    let snowflakes = [], snowRafId = null;
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function resizeSnowCanvas() {
@@ -953,48 +817,34 @@
       snowCanvas.height = Math.floor(window.innerHeight * dpr);
       snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-
     function initSnowflakes() {
       const count = Math.min(55, Math.max(24, Math.floor(window.innerWidth / 24)));
       snowflakes = Array.from({ length: count }, () => ({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: 1.8 + Math.random() * 3.2,
-        speedY: 0.65 + Math.random() * 1.15,
-        swayAmp: 0.4 + Math.random() * 0.9,
-        swayPhase: Math.random() * Math.PI * 2,
-        alpha: 0.45 + Math.random() * 0.45
+        x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+        r: 1.8 + Math.random() * 3.2, speedY: 0.65 + Math.random() * 1.15,
+        swayAmp: 0.4 + Math.random() * 0.9, swayPhase: Math.random() * Math.PI * 2, alpha: 0.45 + Math.random() * 0.45
       }));
     }
-
     function tickSnow() {
       if (!isNewYearTheme || reducedMotion) { snowRafId = null; return; }
       snowCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       for (const f of snowflakes) {
-        f.y += f.speedY;
-        f.swayPhase += 0.015;
-        f.x += Math.sin(f.swayPhase) * f.swayAmp;
+        f.y += f.speedY; f.swayPhase += 0.015; f.x += Math.sin(f.swayPhase) * f.swayAmp;
         if (f.y > window.innerHeight + 10) { f.y = -10; f.x = Math.random() * window.innerWidth; }
-        snowCtx.beginPath();
-        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        snowCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
-        snowCtx.fill();
+        snowCtx.beginPath(); snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`; snowCtx.fill();
       }
       snowRafId = requestAnimationFrame(tickSnow);
     }
-
     function syncSnowAnimation() {
       if (isNewYearTheme && !reducedMotion) {
-        resizeSnowCanvas();
-        if (!snowflakes.length) initSnowflakes();
+        resizeSnowCanvas(); if (!snowflakes.length) initSnowflakes();
         if (!snowRafId) snowRafId = requestAnimationFrame(tickSnow);
       } else if (snowRafId) {
-        cancelAnimationFrame(snowRafId);
-        snowRafId = null;
+        cancelAnimationFrame(snowRafId); snowRafId = null;
         snowCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       }
     }
-
     window.addEventListener("resize", () => { resizeSnowCanvas(); initSnowflakes(); });
 
     function applyThemeState() {
@@ -1010,64 +860,78 @@
       let sum = 0;
       list.forEach(r => {
         const s = Math.min(5, Math.max(1, Number(r.stars) || 5));
-        countsByStar[s] += 1;
-        sum += s;
+        countsByStar[s] += 1; sum += s;
       });
       const avg = count > 0 ? sum / count : 0;
       return { count, countsByStar, avg, avgFormatted: avg.toFixed(1).replace(".", ",") };
     }
 
-    function renderTopByReviews() {
+    function renderTopReviews() {
       const tr = t();
+      const shelf = document.getElementById("topReviewsShelf");
       const listEl = document.getElementById("topReviewsList");
-      if (!listEl) return;
 
-      const ranked = GAMES.map(game => {
-        const stats = computeStats(reviewsByGame[game.id] || []);
-        return { game, stats };
-      }).sort((a, b) => {
-        if (b.stats.count !== a.stats.count) return b.stats.count - a.stats.count;
-        return b.stats.avg - a.stats.avg;
-      });
+      const ranked = GAMES
+        .map(game => ({ game, stats: computeStats(reviewsByGame[game.id] || []) }))
+        .filter(item => item.stats.count > 0)
+        .sort((a, b) => (b.stats.avg - a.stats.avg) || (b.stats.count - a.stats.count));
 
-      listEl.innerHTML = ranked.map((item, index) => {
-        const gInfo = tr.games[item.game.id] || { title: item.game.id, cat: "" };
-        const rankClass = index === 0 ? "gold" : index === 1 ? "silver" : index === 2 ? "bronze" : "";
-        return `
-          <div class="top-review-row" onclick="openDetail('${item.game.id}')">
-            <div class="top-review-left">
-              <div class="top-rank ${rankClass}">#${index + 1}</div>
-              <div class="top-mini-icon ${item.game.iconClass}">${item.game.icon}</div>
-              <div class="top-game-meta">
-                <div class="top-game-title">${escapeHtml(gInfo.title)}</div>
-                <div class="top-game-sub">${escapeHtml(tr.reviewsWord(item.stats.count))}</div>
-              </div>
-            </div>
-            <div class="top-review-right">
-              <span class="star-icon">★</span>
-              <span>${item.stats.avgFormatted}</span>
-            </div>
+      if (!ranked.length) {
+        shelf.classList.remove("visible");
+        listEl.innerHTML = "";
+        return;
+      }
+
+      shelf.classList.add("visible");
+      listEl.innerHTML = "";
+
+      ranked.forEach((item, idx) => {
+        const gInfo = tr.games[item.game.id] || { title: item.game.id };
+        const card = document.createElement("div");
+        card.className = "app-card";
+        card.onclick = () => openDetail(item.game.id);
+        card.innerHTML = `
+          <div class="app-icon-wrap">
+            <span class="top-rank-badge">#${idx + 1}</span>
+            <div class="app-icon ${item.game.iconClass}">${item.game.icon}</div>
+          </div>
+          <div class="app-label">${escapeHtml(gInfo.title)}</div>
+          <div class="app-rate">
+            <span class="star-icon">★</span>
+            <span>${item.stats.avgFormatted}</span>
+            <span>(${item.stats.count})</span>
           </div>
         `;
-      }).join("");
+        listEl.appendChild(card);
+      });
     }
 
-    function subscribeAllGamesReviews() {
+    function subscribeHomeRatings() {
       GAMES.forEach(game => {
         if (homeUnsubs.has(game.id)) return;
         const unsub = onValue(reviewsRef(game.id), snap => {
           const val = snap.val();
           const list = val ? Object.entries(val).map(([id, data]) => ({ id, ...data })) : [];
           reviewsByGame[game.id] = list;
-          const el = document.getElementById(`home-rate-${game.id}`);
-          if (el) el.textContent = computeStats(list).avgFormatted;
-          renderTopByReviews();
-          if (activeGameId === game.id && document.getElementById("detailView").style.display === "block") {
-            renderDetailReviews();
+          const stats = computeStats(list);
+          const rateEl = document.getElementById(`home-rate-${game.id}`);
+          if (rateEl) {
+            rateEl.style.display = stats.count > 0 ? "flex" : "none";
+            const numEl = rateEl.querySelector(".home-rate-num");
+            const cntEl = rateEl.querySelector(".home-rate-cnt");
+            if (numEl) numEl.textContent = stats.avgFormatted;
+            if (cntEl) cntEl.textContent = `(${stats.count})`;
           }
+          renderTopReviews();
+          if (activeGameId === game.id && document.getElementById("detailView").style.display === "block") renderDetailReviews();
         });
         homeUnsubs.set(game.id, unsub);
       });
+    }
+
+    function unsubscribeHomeRatings() {
+      homeUnsubs.forEach(unsub => unsub());
+      homeUnsubs.clear();
     }
 
     function renderGamesGrid() {
@@ -1088,9 +952,14 @@
           ? `<div class="card-badges"><span class="pre-chip ${isReg ? "registered" : ""}">${escapeHtml(isReg ? tr.chipPreRegDone : tr.chipPreReg)}</span></div>`
           : "";
 
-        const rateHtml = game.showOnHomeRating
-          ? `<div class="app-rate"><span class="star-icon">★</span> <span id="home-rate-${game.id}">${stats.avgFormatted}</span></div>`
-          : "";
+        const rateDisplay = stats.count > 0 ? "flex" : "none";
+        const rateHtml = `
+          <div class="app-rate" id="home-rate-${game.id}" style="display:${rateDisplay};">
+            <span class="star-icon">★</span>
+            <span class="home-rate-num">${stats.avgFormatted}</span>
+            <span class="home-rate-cnt">(${stats.count})</span>
+          </div>
+        `;
 
         card.innerHTML = `
           <div class="app-icon-wrap"><div class="app-icon ${game.iconClass}">${game.icon}</div></div>
@@ -1100,6 +969,8 @@
         `;
         grid.appendChild(card);
       });
+
+      renderTopReviews();
     }
 
     function renderDetailHeader() {
@@ -1118,13 +989,8 @@
       document.getElementById("aboutDesc").textContent = gInfo.desc;
 
       const playBtn = document.getElementById("playBtn");
-      if (game.playUrl) {
-        playBtn.href = game.playUrl;
-        playBtn.textContent = tr.playBtn;
-        playBtn.style.display = "block";
-      } else {
-        playBtn.style.display = "none";
-      }
+      if (game.playUrl) { playBtn.href = game.playUrl; playBtn.textContent = tr.playBtn; playBtn.style.display = "block"; }
+      else { playBtn.style.display = "none"; }
 
       const preRegBtn = document.getElementById("preRegBtn");
       const banner = document.getElementById("preRegBanner");
@@ -1148,18 +1014,15 @@
       const extraBlock = document.getElementById("extraStatBlock");
       const extraDivider = document.getElementById("extraStatDivider");
       if (game.releaseDate) {
-        extraBlock.style.display = "flex";
-        extraDivider.style.display = "block";
+        extraBlock.style.display = "flex"; extraDivider.style.display = "block";
         document.getElementById("extraStatMain").textContent = tr.releaseDateLabel;
         document.getElementById("extraStatSub").textContent = game.releaseDate;
       } else if (game.playUrl) {
-        extraBlock.style.display = "flex";
-        extraDivider.style.display = "block";
+        extraBlock.style.display = "flex"; extraDivider.style.display = "block";
         document.getElementById("extraStatMain").textContent = tr.webBadgeMain;
         document.getElementById("extraStatSub").textContent = tr.webBadgeSub;
       } else {
-        extraBlock.style.display = "none";
-        extraDivider.style.display = "none";
+        extraBlock.style.display = "none"; extraDivider.style.display = "none";
       }
     }
 
@@ -1239,9 +1102,6 @@
       activeDetailUnsub = onValue(reviewsRef(gameId), snap => {
         const val = snap.val();
         reviewsByGame[gameId] = val ? Object.entries(val).map(([id, data]) => ({ id, ...data })) : [];
-        const homeEl = document.getElementById(`home-rate-${gameId}`);
-        if (homeEl) homeEl.textContent = computeStats(reviewsByGame[gameId]).avgFormatted;
-        renderTopByReviews();
         if (activeGameId === gameId) renderDetailReviews();
       });
     }
@@ -1251,34 +1111,21 @@
       const url = getShareUrl(game);
       const tr = t();
       const btn = document.getElementById("shareGameBtn");
-
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(url);
-        } else {
-          const inp = document.createElement("input");
-          inp.value = url;
-          document.body.appendChild(inp);
-          inp.select();
-          document.execCommand("copy");
-          document.body.removeChild(inp);
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(url);
+        else {
+          const inp = document.createElement("input"); inp.value = url; document.body.appendChild(inp);
+          inp.select(); document.execCommand("copy"); document.body.removeChild(inp);
         }
-        btn.classList.add("copied");
-        btn.textContent = tr.shareCopiedBtn;
-        setTimeout(() => {
-          btn.classList.remove("copied");
-          btn.textContent = tr.shareBtn;
-        }, 2000);
-      } catch {
-        prompt(tr.shareBtn, url);
-      }
+        btn.classList.add("copied"); btn.textContent = tr.shareCopiedBtn;
+        setTimeout(() => { btn.classList.remove("copied"); btn.textContent = tr.shareBtn; }, 2000);
+      } catch { prompt(tr.shareBtn, url); }
     };
 
     window.toggleActivePreReg = function () {
       preRegMap[activeGameId] = !Boolean(preRegMap[activeGameId]);
       localStorage.setItem(PREREG_MAP_KEY, JSON.stringify(preRegMap));
-      renderGamesGrid();
-      renderDetailHeader();
+      renderGamesGrid(); renderDetailHeader();
     };
 
     window.openNyModal = () => document.getElementById("nyModalOverlay").classList.add("open");
@@ -1296,21 +1143,15 @@
       const isOpen = panel.classList.toggle("open");
       if (syncHistory) {
         if (isOpen) {
-          if (window.location.hash !== "#/settings") {
-            window.history.pushState({ settings: true }, "", "#/settings");
-          }
-        } else if (window.location.hash === "#/settings") {
-          clearUrlToHome();
-        }
+          if (window.location.hash !== "#/settings") window.history.pushState({ settings: true }, "", "#/settings");
+        } else if (window.location.hash === "#/settings") clearUrlToHome();
       }
     };
 
     window.chooseLanguage = function (langCode) {
       if (!i18n[langCode]) return;
-      currentLang = langCode;
-      localStorage.setItem(LANG_KEY, langCode);
-      applyTranslations();
-      closeLanguageModal();
+      currentLang = langCode; localStorage.setItem(LANG_KEY, langCode);
+      applyTranslations(); closeLanguageModal();
     };
 
     window.selectStar = function (val) {
@@ -1328,7 +1169,6 @@
       const existing = reviewsByGame[activeGameId] || [];
       const now = new Date();
       const date = `${String(now.getDate()).padStart(2, "0")}.${String(now.getMonth() + 1).padStart(2, "0")}.${now.getFullYear()}`;
-
       try {
         await push(reviewsRef(activeGameId), {
           author, authorKey: myPlayerKey, letter: author.charAt(0).toUpperCase(),
@@ -1340,9 +1180,7 @@
         document.getElementById("reviewFormFields").classList.remove("open");
         selectedStars = 0;
         document.querySelectorAll("#starPicker .pick-star").forEach(el => el.classList.remove("active"));
-      } catch (err) {
-        alert("Ошибка сохранения: " + (err?.message || err));
-      }
+      } catch (err) { alert("Ошибка сохранения: " + (err?.message || err)); }
     };
 
     window.deleteOwnReview = async function (id) {
@@ -1391,52 +1229,36 @@
       document.getElementById("homeView").style.display = "block";
       document.getElementById("homeBtn").style.display = "none";
       if (syncHistory) clearUrlToHome();
-      renderGamesGrid();
-      renderTopByReviews();
-      window.scrollTo(0, 0);
+      subscribeHomeRatings(); renderGamesGrid(); window.scrollTo(0, 0);
     };
 
     window.openDetail = function (gameId, syncHistory = true) {
       const game = GAMES_BY_ID[gameId] || GAMES[0];
-      activeGameId = game.id;
-      selectedStars = 0;
+      activeGameId = game.id; selectedStars = 0;
       document.querySelectorAll("#starPicker .pick-star").forEach(el => el.classList.remove("active"));
       document.getElementById("reviewFormFields").classList.remove("open");
       document.getElementById("settingsPanel").classList.remove("open");
 
+      unsubscribeHomeRatings();
       document.getElementById("homeView").style.display = "none";
       document.getElementById("detailView").style.display = "block";
       document.getElementById("homeBtn").style.display = "inline-block";
 
       if (syncHistory) setUrlForGame(game);
-
-      renderDetailHeader();
-      renderDetailReviews();
-      subscribeDetailGame(game.id);
-      window.scrollTo(0, 0);
+      renderDetailHeader(); renderDetailReviews(); subscribeDetailGame(game.id); window.scrollTo(0, 0);
     };
 
     function openGameFromHash() {
       const hash = window.location.hash;
       const settingsPanel = document.getElementById("settingsPanel");
-
-      if (hash === "#/settings") {
-        settingsPanel.classList.add("open");
-        return;
-      }
+      if (hash === "#/settings") { settingsPanel.classList.add("open"); return; }
       settingsPanel.classList.remove("open");
-
       const match = hash.match(/#\/games\/(\d+)/);
       if (match) {
         const game = GAMES_BY_NUMERIC_ID[match[1]];
-        if (game) {
-          openDetail(game.id, false);
-          return;
-        }
+        if (game) { openDetail(game.id, false); return; }
       }
-      if (document.getElementById("detailView").style.display === "block") {
-        showHome(false);
-      }
+      if (document.getElementById("detailView").style.display === "block") showHome(false);
     }
 
     window.addEventListener("hashchange", openGameFromHash);
@@ -1444,8 +1266,7 @@
 
     function applyTranslations() {
       const tr = t();
-      document.documentElement.lang = tr.htmlLang;
-      document.title = tr.title;
+      document.documentElement.lang = tr.htmlLang; document.title = tr.title;
       document.getElementById("brandNameText").textContent = tr.brand;
       document.getElementById("settingsBtn").textContent = tr.settingsBtn;
       document.getElementById("fontBtn").textContent = tr.fontBtn;
@@ -1490,19 +1311,11 @@
       });
 
       renderGamesGrid();
-      renderTopByReviews();
-      if (document.getElementById("detailView").style.display === "block") {
-        renderDetailHeader();
-        renderDetailReviews();
-      }
+      if (document.getElementById("detailView").style.display === "block") { renderDetailHeader(); renderDetailReviews(); }
     }
 
-    applyTranslations();
-    subscribeAllGamesReviews();
-    openGameFromHash();
-    if (!localStorage.getItem(LANG_KEY)) {
-      document.getElementById("langOverlay").classList.add("open");
-    }
+    applyTranslations(); subscribeHomeRatings(); openGameFromHash();
+    if (!localStorage.getItem(LANG_KEY)) document.getElementById("langOverlay").classList.add("open");
   </script>
 </body>
 </html>
