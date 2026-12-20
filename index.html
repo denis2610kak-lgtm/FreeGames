@@ -282,6 +282,87 @@
     .app-rate { margin-top: 3px; font-size: 0.82em; color: #8a8f98; display: flex; align-items: center; gap: 3px; font-weight: 600; }
     .star-icon { color: var(--star); }
 
+    .top-reviews-section {
+      margin-top: 26px;
+      padding: 18px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .top-reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .top-review-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .top-review-row:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .top-review-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .top-rank {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--card-gray);
+      font-weight: 800;
+      font-size: 0.85em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .top-rank.gold { background: #fef3c7; color: #b45309; }
+    .top-rank.silver { background: #e5e7eb; color: #374151; }
+    .top-rank.bronze { background: #ffedd5; color: #9a3412; }
+
+    .top-mini-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .top-game-meta { min-width: 0; }
+    .top-game-title { font-weight: 600; font-size: 0.96em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-game-sub { font-size: 0.82em; color: var(--muted); }
+
+    .top-review-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 0.9em;
+    }
+
     .detail-screen { display: none; max-width: 780px; margin: 8px auto; padding: 8px 4px 30px; }
     .detail-top { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
     .detail-icon-box { width: 82px; height: 82px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.8rem; flex-shrink: 0; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
@@ -450,13 +531,21 @@
       </div>
     </section>
 
-    <!-- Главный экран (генерируется из GAMES) -->
+    <!-- Главный экран -->
     <section id="homeView" class="shelf">
       <div class="shelf-head">
         <h1 class="shelf-title" id="recommendTitle">Рекомендовать</h1>
         <span class="shelf-arrow" onclick="openDetail('birds')" title="Открыть">›</span>
       </div>
       <div class="icon-row" id="gamesGrid"></div>
+
+      <div class="top-reviews-section" id="topReviewsSection">
+        <div class="shelf-head" style="padding-bottom:6px;">
+          <h2 class="shelf-title" id="topReviewsTitle">Топ по отзывам</h2>
+          <span class="db-status-tag">Firebase Realtime DB</span>
+        </div>
+        <div class="top-reviews-list" id="topReviewsList"></div>
+      </div>
     </section>
 
     <!-- Единый экран карточки любой игры -->
@@ -674,6 +763,7 @@
         langModalTitle: "Выберите язык", langModalSub: "Можно будет поменять в настройках", closeBtn: "Закрыть",
         setLangTitle: "Язык интерфейса", setLangCurrentPrefix: "Текущий: ", langDisplayName: "Русский", changeLangBtn: "Сменить язык",
         setFontTitle: "Размер шрифта", setFontDesc: "Крупный текст для удобного чтения", recommend: "Рекомендовать",
+        topReviewsTitle: "Топ по отзывам",
         forEveryone: "Для всех", webBadgeMain: "Онлайн", webBadgeSub: "Открыть игру", playBtn: "▶ Играть",
         shareBtn: "🔗 Поделиться", shareCopiedBtn: "✓ Ссылка скопирована!",
         aboutTitle: "Об игре", chipPreReg: "Предзаказ", chipPreRegDone: "Предзаказ ✓",
@@ -706,13 +796,14 @@
       uk: {
         htmlLang: "uk", title: "Маркет ігор", brand: "Маркет ігор",
         settingsBtn: "⚙ Налаштування", fontBtn: "Аа Більший", backBtn: "← Назад",
-        nyModalTitle: "Тема Новий рік", nyModalLead: "Святкове зимове оформлення для маркету. Увімкніть тему та зустрічайте Новий рік затишно.",
-        nyPerk1: "Зимовий світлий фон і морозні акценти", nyPerk2: "Новорічний настрій для всіх гостей", nyPerk3: "Можна ввімкнути або вимкнути",
-        nyEnableBtn: "Увімкнути тему Новий рік", nyDisableBtn: "Повернути звичайну тему", nyFootnote: "Вибір теми зберігається на цьому пристрої.",
+        nyModalTitle: "Тема Новий рік", nyModalLead: "Святкове зимове оформлення для маркету.",
+        nyPerk1: "Зимовий світлий фон", nyPerk2: "Новорічний настрій", nyPerk3: "Можна ввімкнути або вимкнути",
+        nyEnableBtn: "Увімкнути тему Новий рік", nyDisableBtn: "Повернути звичайну тему", nyFootnote: "Вибір зберігається на пристрої.",
         setThemeTitle: "Тема Новий рік", setThemeOn: "Увімкнено тему «Новий рік»", setThemeOff: "Звичайна тема", setThemeBtn: "🎄 Тема Новий рік",
-        langModalTitle: "Оберіть мову", langModalSub: "Можна змінити пізніше в налаштуваннях", closeBtn: "Закрити",
+        langModalTitle: "Оберіть мову", langModalSub: "Можна змінити в налаштуваннях", closeBtn: "Закрити",
         setLangTitle: "Мова інтерфейсу", setLangCurrentPrefix: "Поточна: ", langDisplayName: "Українська", changeLangBtn: "Змінити мову",
-        setFontTitle: "Розмір шрифту", setFontDesc: "Великий текст для зручного читання", recommend: "Рекомендуємо",
+        setFontTitle: "Розмір шрифту", setFontDesc: "Великий текст", recommend: "Рекомендуємо",
+        topReviewsTitle: "Топ за відгуками",
         forEveryone: "Для всіх", webBadgeMain: "Онлайн", webBadgeSub: "Відкрити гру", playBtn: "▶ Грати",
         shareBtn: "🔗 Поділитися", shareCopiedBtn: "✓ Посилання скопійовано!",
         aboutTitle: "Про гру", chipPreReg: "Передзамовлення", chipPreRegDone: "Оформлено ✓",
@@ -720,50 +811,51 @@
         preRegBannerOff: (name) => `Оформіть передзамовлення на «${name}».`, preRegBannerOn: (name) => `Передзамовлення на «${name}» оформлено!`,
         releaseDateLabel: "Дата",
         games: {
-          birds: { title: "Сортування Птахів 2 Головоломка", cat: "Головоломка • Сімейна колекція", desc: "Розсаджуйте пташок по гілочках так, щоб на кожній гілочці були однакові птахи." },
-          selfcare: { title: "Догляд за собою", cat: "Симулятор • Передзамовлення", desc: "Спокійна гра про догляд за собою та відпочинок." },
+          birds: { title: "Сортування Птахів 2 Головоломка", cat: "Головоломка • Сімейна колекція", desc: "Розсаджуйте пташок по гілочках." },
+          selfcare: { title: "Догляд за собою", cat: "Симулятор • Передзамовлення", desc: "Спокійна гра про догляд за собою." },
           ny_tree: { title: "Зимова Ялинка", cat: "Новий рік • 19 грудня 2026", desc: "«Зимова Ялинка» • 19 грудня 2026." },
-          ny_tea: { title: "Новорічний Чай і Пряники", cat: "Новий рік • Передзамовлення", desc: "Затишна новорічна гра: ароматний чай та пряники." },
-          ny_frost: { title: "Снігові Візерунки", cat: "Новий рік • Передзамовлення", desc: "Спокійна новорічна гра: зимові листівки та сніжинки." }
+          ny_tea: { title: "Новорічний Чай і Пряники", cat: "Новий рік • Передзамовлення", desc: "Затишна новорічна гра." },
+          ny_frost: { title: "Снігові Візерунки", cat: "Новий рік • Передзамовлення", desc: "Спокійна новорічна гра." }
         },
-        reviewsTitle: "Оцінки та відгуки", reviewsNote: "Середня оцінка формується лише з реальних відгуків",
-        rateTitle: "Оцініть гру", rateSub: "Натисніть на зірочку та напишіть відгук", namePlaceholder: "Ваше ім'я",
-        textPlaceholder: "Напишіть ваш відгук...", publishBtn: "Опублікувати відгук",
-        emptyReviews: "Відгуків поки немає.", helpfulQuestion: "Чи корисний цей відгук?", replyBtn: "Відповісти", deleteOwnBtn: "Видалити",
-        confirmDeleteOwn: "Видалити ваш відгук?", cantDeleteOther: "Видалити можна лише свій відгук.",
-        replyPlaceholder: "Написати відповідь...", sendReplyBtn: "Надіслати",
+        reviewsTitle: "Оцінки та відгуки", reviewsNote: "Лише реальні відгуки",
+        rateTitle: "Оцініть гру", rateSub: "Натисніть на зірочку", namePlaceholder: "Ваше ім'я",
+        textPlaceholder: "Напишіть відгук...", publishBtn: "Опублікувати відгук",
+        emptyReviews: "Відгуків поки немає.", helpfulQuestion: "Корисно?", replyBtn: "Відповісти", deleteOwnBtn: "Видалити",
+        confirmDeleteOwn: "Видалити ваш відгук?", cantDeleteOther: "Лише свій відгук.",
+        replyPlaceholder: "Відповідь...", sendReplyBtn: "Надіслати",
         defaultAuthor: "Користувач", defaultText: "Гарна гра!", defaultReplyAuthor: "Відповідь",
         reviewsWord: (n) => `${n} відгуків`
       },
       kk: {
         htmlLang: "kk", title: "Ойындар маркеті", brand: "Ойындар маркеті",
         settingsBtn: "⚙ Баптаулар", fontBtn: "Аа Үлкенірек", backBtn: "← Артқа",
-        nyModalTitle: "Жаңа жыл тақырыбы", nyModalLead: "Маркетке арналған мерекелік қысқы безендіру.",
+        nyModalTitle: "Жаңа жыл тақырыбы", nyModalLead: "Мерекелік қысқы безендіру.",
         nyPerk1: "Қысқы ашық фон", nyPerk2: "Мерекелік көңіл күй", nyPerk3: "Қосуға немесе өшіруге болады",
-        nyEnableBtn: "Жаңа жыл тақырыбын қосу", nyDisableBtn: "Қалыпты тақырыпқа оралу", nyFootnote: "Таңдау осы құрылғыда сақталады.",
+        nyEnableBtn: "Жаңа жыл тақырыбын қосу", nyDisableBtn: "Қалыпты тақырыпқа оралу", nyFootnote: "Сақталады.",
         setThemeTitle: "Жаңа жыл тақырыбы", setThemeOn: "«Жаңа жыл» қосулы", setThemeOff: "Қалыпты тақырып", setThemeBtn: "🎄 Жаңа жыл тақырыбы",
-        langModalTitle: "Тілді таңдаңыз", langModalSub: "Кейін баптаулардан өзгертуге болады", closeBtn: "Жабу",
+        langModalTitle: "Тілді таңдаңыз", langModalSub: "Баптаулардан өзгертуге болады", closeBtn: "Жабу",
         setLangTitle: "Интерфейс тілі", setLangCurrentPrefix: "Ағымдағы: ", langDisplayName: "Қазақша", changeLangBtn: "Тілді өзгерту",
         setFontTitle: "Қаріп өлшемі", setFontDesc: "Ірі мәтін", recommend: "Ұсынылатындар",
+        topReviewsTitle: "Пікірлер тобы",
         forEveryone: "Барлығына", webBadgeMain: "Онлайн", webBadgeSub: "Ойынды ашу", playBtn: "▶ Ойнау",
         shareBtn: "🔗 Бөлісу", shareCopiedBtn: "✓ Сілтеме көшірілді!",
         aboutTitle: "Ойын туралы", chipPreReg: "Алдын ала", chipPreRegDone: "Рәсімделді ✓",
         preRegBtn: "Алдын ала тапсырыс", preRegBtnDone: "✓ Рәсімделді",
-        preRegBannerOff: (name) => `«${name}» ойынына алдын ала тапсырыс беріңіз.`, preRegBannerOn: (name) => `Рәсімделді!`,
+        preRegBannerOff: (name) => `«${name}» алдын ала тапсырыс.`, preRegBannerOn: (name) => `Рәсімделді!`,
         releaseDateLabel: "Күні",
         games: {
-          birds: { title: "Құстарды Сұрыптау 2 Басқатырғыш", cat: "Басқатырғыш", desc: "Құстарды бұтақтарға сұрыптаңыз." },
+          birds: { title: "Құстарды Сұрыптау 2 Басқатырғыш", cat: "Басқатырғыш", desc: "Құстарды сұрыптаңыз." },
           selfcare: { title: "Өзіне күтім жасау", cat: "Симулятор", desc: "Өзіне күтім жасау ойыны." },
-          ny_tree: { title: "Қысқы Шырша", cat: "Жаңа жыл • 19 декабря 2026", desc: "«Қысқы Шырша» • 19 декабря 2026." },
+          ny_tree: { title: "Қысқы Шырша", cat: "Жаңа жыл • 19 декабря 2026", desc: "«Қысқы Шырша»." },
           ny_tea: { title: "Жаңа жылдық Шай және Пряниктер", cat: "Жаңа жыл", desc: "Жаңа жылдық ойын." },
           ny_frost: { title: "Қарлы Өрнектер", cat: "Жаңа жыл", desc: "Қысқы ашықхаттар." }
         },
-        reviewsTitle: "Бағалар мен пікірлер", reviewsNote: "Нақты пікірлер негізінде",
+        reviewsTitle: "Бағалар мен пікірлер", reviewsNote: "Нақты пікірлер",
         rateTitle: "Ойынды бағалаңыз", rateSub: "Жұлдызшаны басыңыз", namePlaceholder: "Атыңыз",
         textPlaceholder: "Пікір жазыңыз...", publishBtn: "Жариялау",
-        emptyReviews: "Пікірлер жоқ.", helpfulQuestion: "Пайдалы болды ма?", replyBtn: "Жауап беру", deleteOwnBtn: "Жою",
+        emptyReviews: "Пікірлер жоқ.", helpfulQuestion: "Пайдалы ма?", replyBtn: "Жауап беру", deleteOwnBtn: "Жою",
         confirmDeleteOwn: "Жою керек пе?", cantDeleteOther: "Тек өз пікіріңізді жоюға болады.",
-        replyPlaceholder: "Жауап жазу...", sendReplyBtn: "Жіберу",
+        replyPlaceholder: "Жауап...", sendReplyBtn: "Жіберу",
         defaultAuthor: "Қолданушы", defaultText: "Жақсы ойын!", defaultReplyAuthor: "Жауап",
         reviewsWord: (n) => `${n} пікір`
       },
@@ -777,6 +869,7 @@
         langModalTitle: "Choose language", langModalSub: "Changeable in Settings", closeBtn: "Close",
         setLangTitle: "Interface language", setLangCurrentPrefix: "Current: ", langDisplayName: "English", changeLangBtn: "Change language",
         setFontTitle: "Font size", setFontDesc: "Larger text", recommend: "Recommended",
+        topReviewsTitle: "Top by reviews",
         forEveryone: "Everyone", webBadgeMain: "Online", webBadgeSub: "Open game", playBtn: "▶ Play",
         shareBtn: "🔗 Share", shareCopiedBtn: "✓ Link copied!",
         aboutTitle: "About this game", chipPreReg: "Pre-register", chipPreRegDone: "Registered ✓",
@@ -786,7 +879,7 @@
         games: {
           birds: { title: "Bird Sort 2 Color Puzzle", cat: "Puzzle • Family Collection", desc: "Sort the birds onto matching branches." },
           selfcare: { title: "Self-Care", cat: "Simulation • Pre-register", desc: "A cozy self-care game." },
-          ny_tree: { title: "Winter Christmas Tree", cat: "New Year • 19 декабря 2026", desc: "Winter Christmas Tree • 19 декабря 2026." },
+          ny_tree: { title: "Winter Christmas Tree", cat: "New Year • 19 декабря 2026", desc: "Winter Christmas Tree." },
           ny_tea: { title: "New Year Tea & Cookies", cat: "New Year • Pre-register", desc: "A warm New Year game." },
           ny_frost: { title: "Frost Patterns", cat: "New Year • Pre-register", desc: "A calm New Year game." }
         },
@@ -924,8 +1017,43 @@
       return { count, countsByStar, avg, avgFormatted: avg.toFixed(1).replace(".", ",") };
     }
 
-    function subscribeHomeRatings() {
-      GAMES.filter(g => g.showOnHomeRating).forEach(game => {
+    function renderTopByReviews() {
+      const tr = t();
+      const listEl = document.getElementById("topReviewsList");
+      if (!listEl) return;
+
+      const ranked = GAMES.map(game => {
+        const stats = computeStats(reviewsByGame[game.id] || []);
+        return { game, stats };
+      }).sort((a, b) => {
+        if (b.stats.count !== a.stats.count) return b.stats.count - a.stats.count;
+        return b.stats.avg - a.stats.avg;
+      });
+
+      listEl.innerHTML = ranked.map((item, index) => {
+        const gInfo = tr.games[item.game.id] || { title: item.game.id, cat: "" };
+        const rankClass = index === 0 ? "gold" : index === 1 ? "silver" : index === 2 ? "bronze" : "";
+        return `
+          <div class="top-review-row" onclick="openDetail('${item.game.id}')">
+            <div class="top-review-left">
+              <div class="top-rank ${rankClass}">#${index + 1}</div>
+              <div class="top-mini-icon ${item.game.iconClass}">${item.game.icon}</div>
+              <div class="top-game-meta">
+                <div class="top-game-title">${escapeHtml(gInfo.title)}</div>
+                <div class="top-game-sub">${escapeHtml(tr.reviewsWord(item.stats.count))}</div>
+              </div>
+            </div>
+            <div class="top-review-right">
+              <span class="star-icon">★</span>
+              <span>${item.stats.avgFormatted}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function subscribeAllGamesReviews() {
+      GAMES.forEach(game => {
         if (homeUnsubs.has(game.id)) return;
         const unsub = onValue(reviewsRef(game.id), snap => {
           const val = snap.val();
@@ -933,6 +1061,7 @@
           reviewsByGame[game.id] = list;
           const el = document.getElementById(`home-rate-${game.id}`);
           if (el) el.textContent = computeStats(list).avgFormatted;
+          renderTopByReviews();
           if (activeGameId === game.id && document.getElementById("detailView").style.display === "block") {
             renderDetailReviews();
           }
@@ -1112,6 +1241,7 @@
         reviewsByGame[gameId] = val ? Object.entries(val).map(([id, data]) => ({ id, ...data })) : [];
         const homeEl = document.getElementById(`home-rate-${gameId}`);
         if (homeEl) homeEl.textContent = computeStats(reviewsByGame[gameId]).avgFormatted;
+        renderTopByReviews();
         if (activeGameId === gameId) renderDetailReviews();
       });
     }
@@ -1159,8 +1289,21 @@
     window.toggleNewYearTheme = () => { isNewYearTheme = !isNewYearTheme; localStorage.setItem(THEME_KEY, isNewYearTheme ? "1" : "0"); applyThemeState(); };
     window.openLanguageModal = () => { document.getElementById("langCloseRow").classList.add("visible"); document.getElementById("langOverlay").classList.add("open"); };
     window.closeLanguageModal = () => document.getElementById("langOverlay").classList.remove("open");
-    window.toggleSettings = () => document.getElementById("settingsPanel").classList.toggle("open");
     window.toggleFont = () => document.body.classList.toggle("large-font");
+
+    window.toggleSettings = function (syncHistory = true) {
+      const panel = document.getElementById("settingsPanel");
+      const isOpen = panel.classList.toggle("open");
+      if (syncHistory) {
+        if (isOpen) {
+          if (window.location.hash !== "#/settings") {
+            window.history.pushState({ settings: true }, "", "#/settings");
+          }
+        } else if (window.location.hash === "#/settings") {
+          clearUrlToHome();
+        }
+      }
+    };
 
     window.chooseLanguage = function (langCode) {
       if (!i18n[langCode]) return;
@@ -1249,6 +1392,7 @@
       document.getElementById("homeBtn").style.display = "none";
       if (syncHistory) clearUrlToHome();
       renderGamesGrid();
+      renderTopByReviews();
       window.scrollTo(0, 0);
     };
 
@@ -1258,6 +1402,7 @@
       selectedStars = 0;
       document.querySelectorAll("#starPicker .pick-star").forEach(el => el.classList.remove("active"));
       document.getElementById("reviewFormFields").classList.remove("open");
+      document.getElementById("settingsPanel").classList.remove("open");
 
       document.getElementById("homeView").style.display = "none";
       document.getElementById("detailView").style.display = "block";
@@ -1272,7 +1417,16 @@
     };
 
     function openGameFromHash() {
-      const match = window.location.hash.match(/#\/games\/(\d+)/);
+      const hash = window.location.hash;
+      const settingsPanel = document.getElementById("settingsPanel");
+
+      if (hash === "#/settings") {
+        settingsPanel.classList.add("open");
+        return;
+      }
+      settingsPanel.classList.remove("open");
+
+      const match = hash.match(/#\/games\/(\d+)/);
       if (match) {
         const game = GAMES_BY_NUMERIC_ID[match[1]];
         if (game) {
@@ -1321,6 +1475,7 @@
       document.getElementById("setFontDesc").textContent = tr.setFontDesc;
 
       document.getElementById("recommendTitle").textContent = tr.recommend;
+      document.getElementById("topReviewsTitle").textContent = tr.topReviewsTitle;
       document.getElementById("reviewsSectionTitle").textContent = tr.reviewsTitle;
       document.getElementById("reviewsNoteText").textContent = tr.reviewsNote;
       document.getElementById("rateBoxTitle").textContent = tr.rateTitle;
@@ -1335,6 +1490,7 @@
       });
 
       renderGamesGrid();
+      renderTopByReviews();
       if (document.getElementById("detailView").style.display === "block") {
         renderDetailHeader();
         renderDetailReviews();
@@ -1342,7 +1498,7 @@
     }
 
     applyTranslations();
-    subscribeHomeRatings();
+    subscribeAllGamesReviews();
     openGameFromHash();
     if (!localStorage.getItem(LANG_KEY)) {
       document.getElementById("langOverlay").classList.add("open");
