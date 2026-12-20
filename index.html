@@ -369,8 +369,8 @@
     .rev-stars { color: var(--blue); font-size: 0.9em; letter-spacing: 1px; }
     .rev-date { font-size: 0.84em; color: var(--muted); }
     .rev-text { margin: 0 0 14px; color: #202124; font-size: 0.96em; overflow-wrap: anywhere; }
-    .rev-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85em; color: var(--muted); }
-    .helpful-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+    .rev-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.85em; color: var(--muted); }
+    .helpful-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: 100%; }
     .thumb-btn { background: #fff; border: 1px solid var(--border); color: var(--text); font-size: 0.95em; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; font-weight: 600; }
     .thumb-btn.liked { color: var(--blue); background: rgba(26, 115, 232, 0.12); border-color: rgba(26, 115, 232, 0.35); }
     .reply-toggle-btn { background: #fff; border: 1px solid var(--border); border-radius: 999px; color: var(--blue); font-weight: 600; font-size: 0.9em; cursor: pointer; padding: 5px 12px; }
@@ -873,7 +873,7 @@
       const ranked = GAMES
         .map(game => ({ game, stats: computeStats(reviewsByGame[game.id] || []) }))
         .filter(item => item.stats.count > 0)
-        .sort((a, b) => (b.stats.avg - a.stats.avg) || (b.stats.count - a.stats.count));
+        .sort((a, b) => (b.stats.count - a.stats.count) || (b.stats.avg - a.stats.avg));
 
       if (!ranked.length) {
         shelf.classList.remove("visible");
