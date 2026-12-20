@@ -282,7 +282,6 @@
     .app-rate { margin-top: 3px; font-size: 0.82em; color: #8a8f98; display: flex; align-items: center; gap: 4px; font-weight: 600; flex-wrap: wrap; }
     .star-icon { color: var(--star); }
 
-    /* Топ по отзывам — в том же frame-стиле, что и «Рекомендовать» */
     .top-shelf { display: none; margin-top: 16px; padding-top: 18px; border-top: 1px solid var(--border); }
     .top-shelf.visible { display: block; }
     .top-rank-badge {
@@ -387,7 +386,6 @@
 
   <canvas id="nySnowCanvas" aria-hidden="true"></canvas>
 
-  <!-- Модальное окно «Тема Новый год» -->
   <div class="ny-overlay" id="nyModalOverlay" onclick="handleNyBackdropClick(event)">
     <div class="ny-modal-card">
       <button class="ny-close-x" onclick="closeNyModal()" aria-label="Close">✕</button>
@@ -408,7 +406,6 @@
     </div>
   </div>
 
-  <!-- Рамка выбора языка -->
   <div class="lang-overlay" id="langOverlay">
     <div class="lang-frame">
       <h2 id="langModalTitle">Выберите язык</h2>
@@ -468,7 +465,6 @@
       </div>
     </section>
 
-    <!-- Главный экран -->
     <section id="homeView" class="shelf">
       <div class="shelf-head">
         <h1 class="shelf-title" id="recommendTitle">Рекомендовать</h1>
@@ -476,7 +472,6 @@
       </div>
       <div class="icon-row" id="gamesGrid"></div>
 
-      <!-- Топ по отзывам в frame-стиле (только игры с count > 0) -->
       <div class="top-shelf" id="topReviewsShelf">
         <div class="shelf-head">
           <h2 class="shelf-title" id="topReviewsTitle">Топ по отзывам</h2>
@@ -485,7 +480,6 @@
       </div>
     </section>
 
-    <!-- Единый экран карточки любой игры -->
     <section id="detailView" class="detail-screen">
       <div class="detail-top">
         <div class="detail-icon-box" id="detailIconBox">🐦</div>
@@ -498,7 +492,7 @@
       <div class="detail-stats-row">
         <div class="stat-block">
           <div class="stat-main"><span id="topScoreText">0,0</span> <span class="blue-star">★</span></div>
-          <div class="stat-sub" id="topReviewsCount">0 отзывов</div>
+          <div class="stat-sub" id="topReviewsCount">0 отз.</div>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-block">
@@ -538,7 +532,7 @@
             <div class="rating-blue-stars" id="overviewStars">
               <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
             </div>
-            <div class="rating-total-count" id="exactTotalCount">0 отзывов</div>
+            <div class="rating-total-count" id="exactTotalCount">0 отз.</div>
           </div>
 
           <div class="rating-bars-col">
@@ -673,12 +667,7 @@
         confirmDeleteOwn: "Удалить ваш отзыв?", cantDeleteOther: "Удалить можно только свой отзыв.",
         replyPlaceholder: "Написать ответ на отзыв...", sendReplyBtn: "Отправить",
         defaultAuthor: "Пользователь", defaultText: "Хорошая игра!", defaultReplyAuthor: "Ответ",
-        reviewsWord: (n) => {
-          const m10 = n % 10, m100 = n % 100;
-          if (m10 === 1 && m100 !== 11) return `${n} отзыв`;
-          if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return `${n} отзыва`;
-          return `${n} отзывов`;
-        }
+        reviewsWord: (n) => `${n} отз.`
       },
       uk: {
         htmlLang: "uk", title: "Маркет ігор", brand: "Маркет ігор",
@@ -710,7 +699,7 @@
         confirmDeleteOwn: "Видалити відгук?", cantDeleteOther: "Лише свій відгук.",
         replyPlaceholder: "Написати відповідь...", sendReplyBtn: "Надіслати",
         defaultAuthor: "Користувач", defaultText: "Гарна гра!", defaultReplyAuthor: "Відповідь",
-        reviewsWord: (n) => `${n} відгуків`
+        reviewsWord: (n) => `${n} відг.`
       },
       kk: {
         htmlLang: "kk", title: "Ойындар маркеті", brand: "Ойындар маркеті",
@@ -774,7 +763,7 @@
         confirmDeleteOwn: "Delete review?", cantDeleteOther: "Own review only.",
         replyPlaceholder: "Write a reply...", sendReplyBtn: "Send",
         defaultAuthor: "Player", defaultText: "Nice game!", defaultReplyAuthor: "Reply",
-        reviewsWord: (n) => (n === 1 ? "1 review" : `${n} reviews`)
+        reviewsWord: (n) => (n === 1 ? "1 rev." : `${n} revs.`)
       }
     };
 
@@ -855,15 +844,25 @@
     }
 
     function computeStats(list) {
-      const count = list.length;
+      const valid = (Array.isArray(list) ? list : []).filter(r => r && typeof r === "object");
+      const count = valid.length;
       const countsByStar = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
       let sum = 0;
-      list.forEach(r => {
-        const s = Math.min(5, Math.max(1, Number(r.stars) || 5));
-        countsByStar[s] += 1; sum += s;
+
+      valid.forEach(r => {
+        const raw = Number(r.stars);
+        const s = Number.isFinite(raw) ? Math.min(5, Math.max(1, Math.round(raw))) : 5;
+        countsByStar[s] += 1;
+        sum += s;
       });
+
       const avg = count > 0 ? sum / count : 0;
-      return { count, countsByStar, avg, avgFormatted: avg.toFixed(1).replace(".", ",") };
+      return {
+        count,
+        countsByStar,
+        avg,
+        avgFormatted: avg.toFixed(1).replace(".", ",")
+      };
     }
 
     function renderTopReviews() {
