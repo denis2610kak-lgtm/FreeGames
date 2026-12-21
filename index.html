@@ -267,12 +267,14 @@
     .app-card:hover .app-icon { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12); }
 
     .ico-birds { background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 55%, #86efac 100%); }
+    .ico-birds3 { background: linear-gradient(180deg, #38bdf8 0%, #a5f3fc 55%, #4ade80 100%); }
     .ico-selfcare { background: linear-gradient(180deg, #fbcfe8 0%, #f5d0fe 55%, #e0e7ff 100%); }
     .ico-ny-tree { background: linear-gradient(180deg, #bbf7d0 0%, #dcfce7 55%, #fef08a 100%); }
     .ico-ny-tea { background: linear-gradient(180deg, #fed7aa 0%, #ffedd5 55%, #fecaca 100%); }
     .ico-ny-frost { background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 55%, #ddd6fe 100%); }
 
     body.ny-theme .ico-birds { background: linear-gradient(180deg, #93c5fd 0%, #e0f2fe 55%, #bbf7d0 100%); }
+    body.ny-theme .ico-birds3 { background: linear-gradient(180deg, #60a5fa 0%, #cffafe 55%, #86efac 100%); }
     body.ny-theme .ico-selfcare { background: linear-gradient(180deg, #f9a8d4 0%, #ede9fe 55%, #dbeafe 100%); }
 
     .card-badges { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; }
@@ -599,6 +601,7 @@
 
     const GAMES = [
       { id: "birds", numericId: "100001", slug: "bird-sort-2", icon: "🐦", iconClass: "ico-birds", playUrl: "https://denis2610kak-lgtm.github.io/Bird-Sort-2-color-puzzle/", preOrder: false },
+      { id: "birds3", numericId: "100006", slug: "bird-sort-3", icon: "🦜", iconClass: "ico-birds3", playUrl: "https://denis2610kak-lgtm.github.io/SORTINGBIRDCOLORPUZZLE3/", preOrder: false },
       { id: "selfcare", numericId: "100002", slug: "self-care", icon: "🧴", iconClass: "ico-selfcare", playUrl: "", preOrder: true },
       { id: "ny_tree", numericId: "100003", slug: "winter-christmas-tree", icon: "🎄", iconClass: "ico-ny-tree", playUrl: "https://denis2610kak-lgtm.github.io/Winter-Christmas-Tree/", releaseDate: "19 декабря 2026", preOrder: false },
       { id: "ny_tea", numericId: "100004", slug: "new-year-tea", icon: "🫖", iconClass: "ico-ny-tea", playUrl: "", preOrder: true },
@@ -656,6 +659,7 @@
         releaseDateLabel: "Дата",
         games: {
           birds: { title: "Сортировка Птиц 2 Головоломка", cat: "Головоломка • Семейная коллекция", desc: "Рассаживайте птичек по веточкам так, чтобы на каждой ветке оказались одинаковые птицы. Нажмите «Играть», чтобы открыть игру." },
+          birds3: { title: "Сортировка Птиц 3 Головоломка", cat: "Головоломка • Новинка", desc: "Новая часть головоломки про сортировку птиц по веточкам. Нажмите «Играть», чтобы открыть игру." },
           selfcare: { title: "Уход за собой", cat: "Симулятор • Предзаказ", desc: "Спокойная игра про уход за собой, спа-уход, маски и уютный отдых. Нажмите «Предзаказ», чтобы записаться на выход." },
           ny_tree: { title: "Зимняя Ёлочка", cat: "Новый год • 19 декабря 2026", desc: "«Зимняя Ёлочка» • 19 декабря 2026. Наряжайте ёлочку шариками, звёздочками и огоньками — нажмите «Играть»." },
           ny_tea: { title: "Новогодний Чай и Пряники", cat: "Новый год • Предзаказ", desc: "Тёплая новогодняя игра: заваривайте ароматный чай, раскладывайте пряники и мандарины на праздничном столе." },
@@ -689,6 +693,7 @@
         releaseDateLabel: "Дата",
         games: {
           birds: { title: "Сортування Птахів 2 Головоломка", cat: "Головоломка", desc: "Розсаджуйте пташок по гілочках." },
+          birds3: { title: "Сортування Птахів 3 Головоломка", cat: "Головоломка • Новинка", desc: "Нова частина головоломки про сортування птахів." },
           selfcare: { title: "Догляд за собою", cat: "Симулятор", desc: "Спокійна гра про догляд за собою." },
           ny_tree: { title: "Зимова Ялинка", cat: "Новий рік • 19 грудня 2026", desc: "«Зимова Ялинка» • 19 грудня 2026." },
           ny_tea: { title: "Новорічний Чай і Пряники", cat: "Новий рік", desc: "Затишна новорічна гра." },
@@ -721,6 +726,7 @@
         releaseDateLabel: "Күні",
         games: {
           birds: { title: "Құстарды Сұрыптау 2 Басқатырғыш", cat: "Басқатырғыш", desc: "Құстарды сұрыптаңыз." },
+          birds3: { title: "Құстарды Сұрыптау 3 Басқатырғыш", cat: "Басқатырғыш • Жаңа", desc: "Жаңа бөлім." },
           selfcare: { title: "Өзіне күтім жасау", cat: "Симулятор", desc: "Күтім ойыны." },
           ny_tree: { title: "Қысқы Шырша", cat: "Жаңа жыл • 19 декабря 2026", desc: "«Қысқы Шырша»." },
           ny_tea: { title: "Жаңа жылдық Шай және Пряниктер", cat: "Жаңа жыл", desc: "Ойын." },
@@ -753,6 +759,7 @@
         releaseDateLabel: "Date",
         games: {
           birds: { title: "Bird Sort 2 Color Puzzle", cat: "Puzzle", desc: "Sort the birds." },
+          birds3: { title: "Bird Sort 3 Color Puzzle", cat: "Puzzle • New", desc: "New bird sorting puzzle." },
           selfcare: { title: "Self-Care", cat: "Simulation", desc: "Self-care game." },
           ny_tree: { title: "Winter Christmas Tree", cat: "New Year • 19 декабря 2026", desc: "Winter Christmas Tree." },
           ny_tea: { title: "New Year Tea & Cookies", cat: "New Year", desc: "New Year game." },
